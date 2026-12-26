@@ -14,3 +14,6 @@
 - The review screen has no sign-in. It is bound to this computer only and must not be exposed.
 - History does not record who made a change, as there are no user accounts.
 - A failed extraction cannot be typed in by hand; upload the file again to retry.
+- The sender allow-list trusts the From address, which can be forged. It is a filter, not proof.
+- Every PDF or image attachment from an allowed sender is processed, including logos.
+- n8n checks mail and pending rows once a minute.

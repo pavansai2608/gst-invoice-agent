@@ -5,7 +5,7 @@ import uuid
 from collections.abc import Iterator
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, UploadFile
+from fastapi import APIRouter, Depends, Form, HTTPException, Query, Request, Response, UploadFile
 from fastapi.security import APIKeyHeader
 from pydantic import ValidationError
 from sqlalchemy import select
@@ -36,7 +36,10 @@ router = APIRouter(dependencies=[Depends(require_api_key)])
 
 
 def upload_invoice(
-    request: Request, response: Response, file: UploadFile, session: SessionDep
+    request: Request,
+    response: Response,
+    file: UploadFile,
+    session: SessionDep,
 ) -> Invoice:
     settings = request.app.state.settings
     data = file.file.read(settings.max_upload_bytes + 1)
@@ -55,6 +58,19 @@ def upload_invoice(
     else:
         response.status_code = 201 if is_new else 200
     return invoice
+
+
+def upload_email_invoice(
+    request: Request,
+    response: Response,
+    file: UploadFile,
+    session: SessionDep,
+    sender: Annotated[str, Form(max_length=320)] = "",
+) -> Invoice:
+    """Email intake. A missing, empty or unknown sender is refused before the file is read."""
+    if sender.strip().lower() not in request.app.state.settings.allowed_sender_set:
+        raise HTTPException(403, "This sender is not on the allow-list.")
+    return upload_invoice(request, response, file, session)
 
 
 def _find(session: Session, invoice_id: uuid.UUID) -> Invoice:

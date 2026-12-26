@@ -10,7 +10,7 @@ from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
 
-from backend.api import invoices
+from backend.api import exports, invoices
 from backend.api.schemas import InvoiceOut
 from backend.config import get_settings
 from backend.db.session import build_engine, database_is_up
@@ -57,13 +57,17 @@ def create_app() -> FastAPI:
         return JSONResponse({"status": "error", "database": "down"}, status_code=503)
 
     router = invoices.router
-    upload = limiter.limit(settings.upload_rate_limit)(invoices.upload_invoice)
-    app.add_api_route(
-        "/invoices",
-        upload,
-        methods=["POST"],
-        response_model=InvoiceOut,
-        dependencies=router.dependencies,
-    )
+    for path, endpoint in (
+        ("/invoices", invoices.upload_invoice),
+        ("/invoices/email", invoices.upload_email_invoice),
+    ):
+        app.add_api_route(
+            path,
+            limiter.limit(settings.upload_rate_limit)(endpoint),
+            methods=["POST"],
+            response_model=InvoiceOut,
+            dependencies=router.dependencies,
+        )
     app.include_router(router)
+    app.include_router(exports.router)
     return app

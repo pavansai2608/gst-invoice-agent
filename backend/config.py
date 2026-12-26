@@ -39,6 +39,10 @@ class Settings(BaseSettings):
     rounding_tolerance: Decimal = Field(default=Decimal("1.00"), ge=0, le=5)
     confidence_threshold: float = Field(default=0.8, ge=0, le=1)
 
+    # Email addresses whose invoices are accepted, comma-separated. Empty accepts no email.
+    allowed_senders: str = ""
+    google_sheet_id: str = ""
+
     llm_provider: Literal["gemini", "groq"] = "gemini"
     gemini_api_key: SecretStr = SecretStr("")
     gemini_model: str = "gemini-3.5-flash-lite"
@@ -65,6 +69,10 @@ class Settings(BaseSettings):
     @property
     def max_upload_bytes(self) -> int:
         return self.max_upload_mb * 1024 * 1024
+
+    @property
+    def allowed_sender_set(self) -> set[str]:
+        return {item.strip().lower() for item in self.allowed_senders.split(",") if item.strip()}
 
     @property
     def cors_origin_list(self) -> list[str]:

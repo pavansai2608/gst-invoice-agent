@@ -22,3 +22,8 @@
 - **The review screen only calls the API.** It gets no database password or model keys, and every rule
   lives in the backend.
 - **Approved and rejected invoices are final**, because an approved one may already be exported.
+- **Two n8n workflows.** Invoices approved later by a person still reach the sheet.
+- **The sheet is updated by invoice id**, so running the export again cannot add a second row. Values
+  are written raw, so invoice text cannot run as a formula.
+- **The sender allow-list is enforced by the backend**, which keeps addresses out of the workflow
+  files and lets it be tested. An empty list accepts no email.

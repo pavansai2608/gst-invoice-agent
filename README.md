@@ -3,7 +3,7 @@
 Invoices arrive by email, are extracted and checked against GST rules, go to a human only when
 unsure, and are saved to Google Sheets. Other agents can use the service through MCP.
 
-**Status:** upload, extraction, GST validation and the review screen work. Email and Sheets are not built yet. See `PLAN.md`.
+**Status:** upload, extraction, GST validation and the review screen work. Email intake and Sheet export are in `n8n/` ([setup](docs/SETUP_N8N.md)). See `PLAN.md`.
 
 ## Planned architecture
 
