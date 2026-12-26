@@ -13,6 +13,7 @@ TEST_ENV = {
     "API_KEY": "test-api-key-0123456789",
     "GEMINI_API_KEY": "",
     "GROQ_API_KEY": "",
+    "COMPANY_GSTIN": "36AAACS1234K1ZI",
 }
 
 

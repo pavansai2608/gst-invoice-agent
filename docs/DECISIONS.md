@@ -12,3 +12,10 @@
 - **Answers cached by file hash, model and prompt version.** Retries and re-evaluations cost nothing.
 - **Original files stored in Postgres.** One place to back up, and the review app needs them. Object
   storage would suit larger volumes.
+- **Confidence comes from evidence, not from the model.** A value is trusted when it is printed in the
+  document text and passes the checks.
+- **Rates are checked by invoice date.** 12% ended on 22 September 2025, and 28% remained for tobacco
+  until 1 February 2026. An unknown rate goes to review and is never rejected.
+- **Rounding tolerance is a setting** (default one rupee), since tax may be rounded to the rupee
+  (CGST Act section 170).
+- **The database blocks two approved copies** of one invoice, even if two uploads arrive together.

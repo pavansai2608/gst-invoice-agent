@@ -45,7 +45,7 @@ def upload_invoice(
         raise HTTPException(422, str(error)) from error
 
     invoice, is_new = process_invoice(
-        session, request.app.state.providers, document, file.filename or "invoice"
+        session, request.app.state.providers, document, file.filename or "invoice", settings
     )
     if invoice.status == FAILED:
         response.status_code = 502

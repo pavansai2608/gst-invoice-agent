@@ -6,6 +6,7 @@ Usage: uv run python -m finetune.data.generate --count 10
 import argparse
 import io
 import json
+import os
 import random
 from datetime import date, timedelta
 from decimal import ROUND_HALF_UP, Decimal
@@ -187,8 +188,9 @@ def main() -> None:
     parser.add_argument("--count", type=int, default=10)
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--out", type=Path, default=Path("finetune/data/out"))
+    parser.add_argument("--buyer-gstin", default=os.environ.get("COMPANY_GSTIN"))
     args = parser.parse_args()
-    paths = generate(args.out, args.count, args.seed)
+    paths = generate(args.out, args.count, args.seed, args.buyer_gstin)
     print(f"Wrote {len(paths)} synthetic invoices to {args.out}")
 
 

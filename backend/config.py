@@ -1,11 +1,14 @@
 """All settings come from environment variables (or .env for local runs)."""
 
+from decimal import Decimal
 from functools import lru_cache
 from typing import Literal
 
 from pydantic import Field, SecretStr, ValidationError, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import URL
+
+from backend.validation.gstin import is_valid_gstin
 
 
 class ConfigError(RuntimeError):
@@ -31,6 +34,11 @@ class Settings(BaseSettings):
     ocr_timeout_seconds: int = Field(default=60, ge=1)
     upload_rate_limit: str = "30/minute"
 
+    # The GSTIN of the business whose purchase invoices these are.
+    company_gstin: str
+    rounding_tolerance: Decimal = Field(default=Decimal("1.00"), ge=0, le=5)
+    confidence_threshold: float = Field(default=0.8, ge=0, le=1)
+
     llm_provider: Literal["gemini", "groq"] = "gemini"
     gemini_api_key: SecretStr = SecretStr("")
     gemini_model: str = "gemini-3.5-flash-lite"
@@ -45,6 +53,13 @@ class Settings(BaseSettings):
     def no_wildcard(cls, value: str) -> str:
         if "*" in value:
             raise ValueError("wildcard origins are not allowed")
+        return value
+
+    @field_validator("company_gstin")
+    @classmethod
+    def real_gstin_format(cls, value: str) -> str:
+        if not is_valid_gstin(value):
+            raise ValueError("is not a valid GSTIN")
         return value
 
     @property

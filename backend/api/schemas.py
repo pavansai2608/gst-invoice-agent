@@ -13,6 +13,8 @@ class InvoiceOut(BaseModel):
     filename: str
     status: str
     extraction: dict | None
+    issues: list | None
+    confidence: dict | None
     provider: str | None
     model: str | None
     error: str | None
