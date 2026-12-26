@@ -4,3 +4,4 @@
 !uv.lock
 !backend/
 **/__pycache__/
+!alembic.ini

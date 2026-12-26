@@ -3,7 +3,7 @@
 Invoices arrive by email, are extracted and checked against GST rules, go to a human only when
 unsure, and are saved to Google Sheets. Other agents can use the service through MCP.
 
-**Status:** project setup. Only the health endpoint and database exist so far. See `PLAN.md`.
+**Status:** upload and extraction work. Validation, review, email and Sheets are not built yet. See `PLAN.md`.
 
 ## Planned architecture
 
@@ -21,7 +21,8 @@ flowchart LR
 
 ## Setup
 
-Needs [uv](https://docs.astral.sh/uv/) and Docker.
+Needs [uv](https://docs.astral.sh/uv/), Docker, and Tesseract for local tests (`brew install tesseract`).
+You also need a Gemini API key, and optionally a Groq key for fallback.
 
 ```bash
 cp .env.example .env   # then fill in every value
@@ -34,6 +35,19 @@ Check it, using the `BACKEND_PORT` from your `.env`:
 ```bash
 curl -i http://127.0.0.1:<BACKEND_PORT>/health
 ```
+
+## Use
+
+Send `API_KEY` from your `.env` in the `X-API-Key` header.
+
+```bash
+uv run python -m finetune.data.generate --count 10   # synthetic sample invoices
+curl -H "X-API-Key: $API_KEY" -F file=@finetune/data/out/synthetic_0000.pdf \
+    http://127.0.0.1:8000/invoices
+curl -H "X-API-Key: $API_KEY" http://127.0.0.1:8000/invoices/<id>
+```
+
+PDF, PNG and JPEG are accepted. Sending the same file again returns the existing record.
 
 ## Tests
 

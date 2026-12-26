@@ -27,3 +27,6 @@ build/
 .DS_Store
 .vscode/
 .idea/
+
+# Generated synthetic invoices (recreate with finetune/data/generate.py)
+finetune/data/out/

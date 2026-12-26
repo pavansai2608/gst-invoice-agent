@@ -14,6 +14,7 @@ def build_engine(settings: Settings) -> Engine:
     return create_engine(
         settings.database_url,
         pool_pre_ping=True,
+        hide_parameters=True,  # keep invoice values out of database error messages
         connect_args={"connect_timeout": settings.db_connect_timeout_seconds},
     )
 

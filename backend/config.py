@@ -1,6 +1,7 @@
 """All settings come from environment variables (or .env for local runs)."""
 
 from functools import lru_cache
+from typing import Literal
 
 from pydantic import Field, SecretStr, ValidationError, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -24,12 +25,31 @@ class Settings(BaseSettings):
     cors_origins: str = ""
     log_level: str = "INFO"
 
+    api_key: SecretStr = Field(min_length=16)
+    max_upload_mb: int = Field(default=10, ge=1, le=50)
+    max_pdf_pages: int = Field(default=5, ge=1)
+    ocr_timeout_seconds: int = Field(default=60, ge=1)
+    upload_rate_limit: str = "30/minute"
+
+    llm_provider: Literal["gemini", "groq"] = "gemini"
+    gemini_api_key: SecretStr = SecretStr("")
+    gemini_model: str = "gemini-3.5-flash-lite"
+    groq_api_key: SecretStr = SecretStr("")
+    groq_model: str = "openai/gpt-oss-20b"
+    llm_timeout_seconds: int = Field(default=60, ge=1)
+    llm_max_retries: int = Field(default=2, ge=0, le=5)
+    llm_max_output_tokens: int = Field(default=8192, ge=256)
+
     @field_validator("cors_origins")
     @classmethod
     def no_wildcard(cls, value: str) -> str:
         if "*" in value:
             raise ValueError("wildcard origins are not allowed")
         return value
+
+    @property
+    def max_upload_bytes(self) -> int:
+        return self.max_upload_mb * 1024 * 1024
 
     @property
     def cors_origin_list(self) -> list[str]:
