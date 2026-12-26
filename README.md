@@ -5,7 +5,7 @@
 Invoices arrive by email, are extracted and checked against GST rules, go to a human only when
 unsure, and are saved to Google Sheets. Other agents can use the service through MCP.
 
-**Status:** upload, extraction, GST validation and the review screen work. Email and Sheets are not built yet. See `PLAN.md`.
+**Status:** upload, extraction, GST validation and the review screen work. Email and Sheets are in progress. See `PLAN.md`.
 
 ## Planned architecture
 
@@ -63,6 +63,23 @@ failed check and enough confidence in every field; otherwise it is `needs_review
 Open `http://127.0.0.1:<REVIEW_PORT>`. It lists flagged invoices with the original beside editable
 fields. Approving re-runs every check; if one still fails, an override reason is required. Rejecting
 needs a reason. Old and new values are kept and returned by `GET /invoices/{id}`.
+
+## MCP server
+
+Other agents can use the service through three tools: `process_invoice`, `get_invoice` and
+`list_flagged`. It runs over stdio and calls the backend API. Set `MCP_INBOX_DIR` in `.env`;
+`process_invoice` reads only files in that folder. Example client configuration:
+
+```json
+{
+  "mcpServers": {
+    "gst-invoices": {
+      "command": "uv",
+      "args": ["run", "--directory", "/path/to/gst-invoice-agent", "python", "-m", "mcp_server.server"]
+    }
+  }
+}
+```
 
 ## Tests and evals
 
