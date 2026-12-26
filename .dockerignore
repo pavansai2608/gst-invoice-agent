@@ -3,5 +3,6 @@
 !pyproject.toml
 !uv.lock
 !backend/
+!review_app/
 **/__pycache__/
 !alembic.ini

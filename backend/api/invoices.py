@@ -3,13 +3,16 @@
 import secrets
 import uuid
 from collections.abc import Iterator
-from typing import Annotated
+from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Request, Response, UploadFile
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, UploadFile
 from fastapi.security import APIKeyHeader
+from pydantic import ValidationError
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from backend.api.schemas import InvoiceOut
+from backend import review
+from backend.api.schemas import ApproveIn, InvoiceData, InvoiceDetail, InvoiceOut, RejectIn
 from backend.db.models import Invoice
 from backend.extraction.documents import DocumentError, load_document
 from backend.extraction.service import FAILED, process_invoice
@@ -54,9 +57,64 @@ def upload_invoice(
     return invoice
 
 
-@router.get("/invoices/{invoice_id}", response_model=InvoiceOut)
-def get_invoice(invoice_id: uuid.UUID, session: SessionDep) -> Invoice:
+def _find(session: Session, invoice_id: uuid.UUID) -> Invoice:
     invoice = session.get(Invoice, invoice_id)
     if invoice is None:
         raise HTTPException(404, "Invoice not found.")
     return invoice
+
+
+@router.get("/invoices", response_model=list[InvoiceOut])
+def list_invoices(
+    session: SessionDep,
+    status: Literal["approved", "needs_review", "rejected", "failed"] | None = None,
+    limit: Annotated[int, Query(ge=1, le=200)] = 50,
+) -> list[Invoice]:
+    query = select(Invoice).order_by(Invoice.created_at.desc()).limit(limit)
+    if status:
+        query = query.where(Invoice.status == status)
+    return list(session.scalars(query))
+
+
+@router.get("/invoices/{invoice_id}", response_model=InvoiceDetail)
+def get_invoice(invoice_id: uuid.UUID, session: SessionDep) -> Invoice:
+    return _find(session, invoice_id)
+
+
+@router.get("/invoices/{invoice_id}/file")
+def get_file(invoice_id: uuid.UUID, session: SessionDep) -> Response:
+    invoice = _find(session, invoice_id)
+    return Response(
+        invoice.content,
+        media_type=invoice.mime_type,
+        headers={"Content-Disposition": "attachment", "X-Content-Type-Options": "nosniff"},
+    )
+
+
+@router.post("/invoices/{invoice_id}/approve", response_model=InvoiceDetail)
+def approve_invoice(
+    invoice_id: uuid.UUID, body: ApproveIn, request: Request, session: SessionDep
+) -> Invoice:
+    invoice = _find(session, invoice_id)
+    try:
+        data = InvoiceData.model_validate(body.data)
+    except ValidationError as error:
+        fields = sorted({".".join(map(str, item["loc"])) for item in error.errors()})
+        raise HTTPException(422, f"Invalid fields: {', '.join(fields)}") from None
+    unreadable = review.unreadable_values(body.data, data)
+    if unreadable:
+        raise HTTPException(422, f"Could not read: {', '.join(unreadable)}")
+    try:
+        return review.approve(
+            session, invoice, data, body.override_reason, request.app.state.settings
+        )
+    except review.ReviewError as error:
+        raise HTTPException(409, {"message": str(error), "issues": error.issues}) from None
+
+
+@router.post("/invoices/{invoice_id}/reject", response_model=InvoiceDetail)
+def reject_invoice(invoice_id: uuid.UUID, body: RejectIn, session: SessionDep) -> Invoice:
+    try:
+        return review.reject(session, _find(session, invoice_id), body.reason)
+    except review.ReviewError as error:
+        raise HTTPException(409, {"message": str(error), "issues": []}) from None

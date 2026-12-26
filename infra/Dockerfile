@@ -11,6 +11,7 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev
 COPY alembic.ini ./
 COPY backend ./backend
+COPY review_app ./review_app
 RUN useradd --create-home --uid 10001 app
 USER app
 ENV PATH="/app/.venv/bin:$PATH" PYTHONUNBUFFERED=1

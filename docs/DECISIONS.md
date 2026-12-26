@@ -19,3 +19,6 @@
 - **Rounding tolerance is a setting** (default one rupee), since tax may be rounded to the rupee
   (CGST Act section 170).
 - **The database blocks two approved copies** of one invoice, even if two uploads arrive together.
+- **The review screen only calls the API.** It gets no database password or model keys, and every rule
+  lives in the backend.
+- **Approved and rejected invoices are final**, because an approved one may already be exported.
