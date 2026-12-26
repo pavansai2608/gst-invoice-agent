@@ -3,7 +3,7 @@
 Invoices arrive by email, are extracted and checked against GST rules, go to a human only when
 unsure, and are saved to Google Sheets. Other agents can use the service through MCP.
 
-**Status:** upload and extraction work. Validation, review, email and Sheets are not built yet. See `PLAN.md`.
+**Status:** upload, extraction and GST validation work. Review screen, email and Sheets are not built yet. See `PLAN.md`.
 
 ## Planned architecture
 
@@ -48,6 +48,13 @@ curl -H "X-API-Key: $API_KEY" http://127.0.0.1:8000/invoices/<id>
 ```
 
 PDF, PNG and JPEG are accepted. Sending the same file again returns the existing record.
+
+## Validation
+
+Checks run in plain Python: GSTIN format and check digit, CGST+SGST versus IGST by place of supply,
+line, tax and total arithmetic, GST rate by invoice date, buyer is our `COMPANY_GSTIN`, and
+duplicates by vendor, invoice number and financial year. An invoice is `approved` only with no
+failed check and enough confidence in every field; otherwise it is `needs_review` with reasons.
 
 ## Tests
 

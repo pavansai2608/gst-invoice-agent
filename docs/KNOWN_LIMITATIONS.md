@@ -1,6 +1,11 @@
 # Known limitations
 
-- No validation yet: every extracted invoice is marked `needs_review`.
+- Scans are often sent to review even when extraction is right, because OCR misreads GSTINs or
+  amounts and the value then cannot be confirmed.
+- A valid check digit does not prove that a GSTIN is registered.
+- Rate checks use the general slabs, not the HSN code, so a wrong but existing slab passes.
+- Compensation cess rates are not checked.
+- SEZ supplies, reverse charge, credit notes and e-invoice QR codes are not handled.
 - Extraction has only been tried on synthetic invoices, which are cleaner than real ones.
 - Groq receives OCR text only, so scans are only as good as the OCR.
 - Files are processed while the request waits. There is no queue.

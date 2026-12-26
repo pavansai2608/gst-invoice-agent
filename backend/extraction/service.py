@@ -8,17 +8,17 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from backend.config import Settings
 from backend.db.models import Invoice, LlmCache
 from backend.extraction.documents import Document
 from backend.extraction.prompt import PROMPT_VERSION
 from backend.extraction.providers import Provider, ProviderError
 from backend.extraction.schema import InvoiceData
+from backend.validation.apply import NEEDS_REVIEW, check
 
 logger = logging.getLogger(__name__)
 
 FAILED = "failed"
-# Until validation exists, every extracted invoice needs a human.
-NEEDS_REVIEW = "needs_review"
 
 
 def extract_with_cache(
@@ -49,7 +49,11 @@ def find_by_hash(session: Session, file_hash: str) -> Invoice | None:
 
 
 def process_invoice(
-    session: Session, providers: list[Provider], document: Document, filename: str
+    session: Session,
+    providers: list[Provider],
+    document: Document,
+    filename: str,
+    settings: Settings,
 ) -> tuple[Invoice, bool]:
     """Return the record and whether it is new. A file already processed is not sent again."""
     file_hash = hashlib.sha256(document.data).hexdigest()
@@ -74,21 +78,29 @@ def process_invoice(
             logger.warning("Extraction with %s failed: %s", provider.name, error)
             errors.append(str(error))
             continue
-        invoice.status = NEEDS_REVIEW
+        check(session, invoice, data, document.text, settings)
         invoice.extraction = data.model_dump(mode="json")
         invoice.provider, invoice.model, invoice.error = provider.name, provider.model, None
         break
     else:
         invoice.status, invoice.error = FAILED, " ".join(errors)
 
+    return _save(session, invoice, file_hash, is_new)
+
+
+def _save(session: Session, invoice: Invoice, file_hash: str, is_new: bool) -> tuple[Invoice, bool]:
     session.add(invoice)
     try:
         session.commit()
     except IntegrityError:
-        # The same file was saved by another request while we were calling the model.
         session.rollback()
+        # Either the same file was saved meanwhile, or another copy was approved meanwhile.
         existing = find_by_hash(session, file_hash)
-        if existing is None:
+        if existing is not None and existing is not invoice:
+            return existing, False
+        if invoice.status == NEEDS_REVIEW:
             raise
-        return existing, False
+        invoice.status = NEEDS_REVIEW
+        session.add(invoice)
+        session.commit()
     return invoice, is_new

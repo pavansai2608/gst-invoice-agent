@@ -6,11 +6,13 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
 
 from backend.api import main
 from backend.config import get_settings
-from backend.db.models import Base
+from backend.db.models import Base, Invoice
 from backend.extraction.documents import Document
 from backend.extraction.providers import (
     GeminiProvider,
@@ -19,14 +21,15 @@ from backend.extraction.providers import (
     build_providers,
 )
 from backend.extraction.schema import InvoiceData
-from finetune.data.generate import make_gstin, make_invoice, render_pdf
+from finetune.data.generate import make_invoice, render_pdf
+from tests.conftest import TEST_ENV
 
 HEADERS = {"X-API-Key": "test-api-key-0123456789"}
 
 
 def make_label(seed: int = 1) -> dict:
     rng = random.Random(seed)
-    return make_invoice(rng, seed, make_gstin(rng, "36"))
+    return make_invoice(rng, seed, TEST_ENV["COMPANY_GSTIN"])
 
 
 class FakeProvider:
@@ -66,7 +69,7 @@ def test_upload_extracts_and_can_be_read_back(client):
     created = upload(client, render_pdf(label, 0))
     assert created.status_code == 201
     body = created.json()
-    assert body["status"] == "needs_review"
+    assert body["status"] == "approved", body["issues"]
     assert body["extraction"]["total"] == label["total"]
     fetched = client.get(f"/invoices/{body['id']}", headers=HEADERS)
     assert fetched.json()["extraction"] == body["extraction"]
@@ -99,7 +102,7 @@ def test_all_providers_failing_is_recorded_and_retried(client):
     assert failed.json()["status"] == "failed"
     use(client, FakeProvider(answer=json.dumps(label)))
     retried = upload(client, pdf)
-    assert retried.json()["status"] == "needs_review"
+    assert retried.json()["status"] == "approved"
     assert retried.json()["id"] == failed.json()["id"]
 
 
@@ -178,3 +181,43 @@ def test_document_text_never_becomes_an_instruction(monkeypatch):
     assert attack not in system["content"]
     assert attack in user["content"]
     assert sent["response_format"]["json_schema"]["strict"] is True
+
+
+def test_wrong_total_goes_to_review_with_a_reason(client):
+    label = make_label()
+    wrong = label | {"total": "1.00"}
+    use(client, FakeProvider(answer=json.dumps(wrong)))
+    body = upload(client, render_pdf(label, 0)).json()
+    assert body["status"] == "needs_review"
+    assert "total_math" in {issue["code"] for issue in body["issues"]}
+
+
+def test_same_invoice_in_a_different_file_is_flagged(client):
+    label = make_label()
+    use(client, FakeProvider(answer=json.dumps(label)))
+    first = upload(client, render_pdf(label, 0)).json()
+    use(client, FakeProvider("other", json.dumps(label)))
+    second = upload(client, render_pdf(label, 1)).json()
+    assert first["status"] == "approved"
+    assert second["status"] == "needs_review"
+    assert second["issues"][0]["code"] == "duplicate"
+    assert first["id"] in second["issues"][0]["message"]
+
+
+def test_database_refuses_two_approved_copies(client):
+    def row(file_hash):
+        return Invoice(
+            file_hash=file_hash,
+            filename="a.pdf",
+            mime_type="application/pdf",
+            content=b"x",
+            status="approved",
+            dedupe_key="same",
+        )
+
+    with Session(client.app.state.engine) as session:
+        session.add(row("a"))
+        session.commit()
+        session.add(row("b"))
+        with pytest.raises(IntegrityError):
+            session.commit()
