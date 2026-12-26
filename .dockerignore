@@ -1,0 +1,6 @@
+# Allow only what the images need, so secrets can never enter a build.
+*
+!pyproject.toml
+!uv.lock
+!backend/
+**/__pycache__/

@@ -1,0 +1,24 @@
+import pytest
+
+from backend.config import get_settings
+
+# Port 1 has nothing listening, so database calls fail quickly.
+TEST_ENV = {
+    "POSTGRES_HOST": "127.0.0.1",
+    "POSTGRES_PORT": "1",
+    "POSTGRES_USER": "test",
+    "POSTGRES_PASSWORD": "test",
+    "POSTGRES_DB": "test",
+    "CORS_ORIGINS": "http://allowed.test",
+}
+
+
+@pytest.fixture(autouse=True)
+def test_env(monkeypatch, tmp_path):
+    """Give every test known settings and keep the real .env out of reach."""
+    monkeypatch.chdir(tmp_path)
+    for name, value in TEST_ENV.items():
+        monkeypatch.setenv(name, value)
+    get_settings.cache_clear()
+    yield
+    get_settings.cache_clear()
