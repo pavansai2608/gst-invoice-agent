@@ -1,0 +1,49 @@
+{
+  "supplier_gstin": "33ETMEK2048G1ZC",
+  "vendor_name": "Nilgiri Office Systems",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0007/258",
+  "invoice_date": "2025-11-07",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "18",
+      "unit_price": "560.54",
+      "taxable_value": "10089.72",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "18",
+      "unit_price": "723.49",
+      "taxable_value": "13022.82",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "11",
+      "unit_price": "668.39",
+      "taxable_value": "7352.29",
+      "tax_rate": "18"
+    },
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "6",
+      "unit_price": "443.34",
+      "taxable_value": "2660.04",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "33124.87",
+  "cgst": null,
+  "sgst": null,
+  "igst": "4305.01",
+  "cess": null,
+  "round_off": "0.12",
+  "total": "37430.00"
+}

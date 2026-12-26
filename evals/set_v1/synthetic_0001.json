@@ -1,0 +1,49 @@
+{
+  "supplier_gstin": "33YJKWV0519A1ZI",
+  "vendor_name": "Nilgiri Office Systems",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0001/584",
+  "invoice_date": "2026-09-30",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "11",
+      "unit_price": "786.03",
+      "taxable_value": "8646.33",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "8",
+      "unit_price": "293.28",
+      "taxable_value": "2346.24",
+      "tax_rate": "18"
+    },
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "8",
+      "unit_price": "297.14",
+      "taxable_value": "2377.12",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "19",
+      "unit_price": "526.27",
+      "taxable_value": "9999.13",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "23368.82",
+  "cgst": null,
+  "sgst": null,
+  "igst": "1782.48",
+  "cess": null,
+  "round_off": "-0.30",
+  "total": "25151.00"
+}

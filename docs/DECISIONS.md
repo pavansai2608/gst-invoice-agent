@@ -22,3 +22,7 @@
 - **The review screen only calls the API.** It gets no database password or model keys, and every rule
   lives in the backend.
 - **Approved and rejected invoices are final**, because an approved one may already be exported.
+- **No free-running agent.** The task has fixed steps, so a model choosing tools would only add
+  unpredictability. `extraction/harness.py` holds provider order, retries, a total step limit, the
+  cache and per-call logging.
+- **The eval set and gate are committed and frozen.** A test checks the files are unchanged.

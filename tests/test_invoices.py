@@ -15,6 +15,7 @@ from backend.config import get_settings
 from backend.db.models import Base, Invoice
 from backend.extraction.documents import Document
 from backend.extraction.providers import (
+    Completion,
     GeminiProvider,
     GroqProvider,
     ProviderError,
@@ -37,11 +38,11 @@ class FakeProvider:
         self.name, self.model = name, f"{name}-model"
         self.answer, self.error, self.calls = answer, error, 0
 
-    def extract(self, document: Document) -> str:
+    def extract(self, document: Document) -> Completion:
         self.calls += 1
         if self.error:
             raise ProviderError(self.error)
-        return self.answer
+        return Completion(self.answer, 100, 50)
 
 
 @pytest.fixture

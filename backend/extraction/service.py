@@ -1,47 +1,19 @@
 """Turn an uploaded file into a stored invoice record."""
 
 import hashlib
-import logging
 
-from pydantic import ValidationError
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from backend.config import Settings
-from backend.db.models import Invoice, LlmCache
+from backend.db.models import Invoice
+from backend.extraction import harness
 from backend.extraction.documents import Document
-from backend.extraction.prompt import PROMPT_VERSION
 from backend.extraction.providers import Provider, ProviderError
-from backend.extraction.schema import InvoiceData
 from backend.validation.apply import NEEDS_REVIEW, check
 
-logger = logging.getLogger(__name__)
-
 FAILED = "failed"
-
-
-def extract_with_cache(
-    session: Session, provider: Provider, document: Document, file_hash: str
-) -> InvoiceData:
-    key = (file_hash, provider.model, PROMPT_VERSION)
-    cached = session.get(LlmCache, key)
-    if cached:
-        return InvoiceData.model_validate_json(cached.response)
-    response = provider.extract(document)
-    try:
-        data = InvoiceData.model_validate_json(response)
-    except ValidationError as error:
-        raise ProviderError(f"{provider.name} returned data that does not fit.") from error
-    session.merge(
-        LlmCache(
-            file_hash=file_hash,
-            model=provider.model,
-            prompt_version=PROMPT_VERSION,
-            response=response,
-        )
-    )
-    return data
 
 
 def find_by_hash(session: Session, file_hash: str) -> Invoice | None:
@@ -70,20 +42,14 @@ def process_invoice(
             content=document.data,
         )
 
-    errors = []
-    for provider in providers:
-        try:
-            data = extract_with_cache(session, provider, document, file_hash)
-        except ProviderError as error:
-            logger.warning("Extraction with %s failed: %s", provider.name, error)
-            errors.append(str(error))
-            continue
-        check(session, invoice, data, document.text, settings)
-        invoice.extraction = data.model_dump(mode="json")
-        invoice.provider, invoice.model, invoice.error = provider.name, provider.model, None
-        break
+    try:
+        outcome = harness.run(providers, document, file_hash, settings, session)
+    except ProviderError as error:
+        invoice.status, invoice.error = FAILED, str(error)
     else:
-        invoice.status, invoice.error = FAILED, " ".join(errors)
+        check(session, invoice, outcome.data, document.text, settings)
+        invoice.extraction = outcome.data.model_dump(mode="json")
+        invoice.provider, invoice.model, invoice.error = outcome.provider, outcome.model, None
 
     return _save(session, invoice, file_hash, is_new)
 
