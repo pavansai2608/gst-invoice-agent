@@ -26,3 +26,6 @@
   unpredictability. `extraction/harness.py` holds provider order, retries, a total step limit, the
   cache and per-call logging.
 - **The eval set and gate are committed and frozen.** A test checks the files are unchanged.
+- **MCP over stdio, not a network port.** Only the program that starts the server can use it, so it
+  needs no extra authentication.
+- **MCP reads files only from one inbox folder.** An agent could be talked into asking for any path.

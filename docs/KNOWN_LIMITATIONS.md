@@ -14,3 +14,4 @@
 - The review screen has no sign-in. It is bound to this computer only and must not be exposed.
 - History does not record who made a change, as there are no user accounts.
 - A failed extraction cannot be typed in by hand; upload the file again to retry.
+- The MCP server is local only, and files must be copied into the inbox folder first.
