@@ -1,0 +1,226 @@
+# PLAN: GST Invoice Processing Agent
+
+Status: **approved**. Phases are built in order.
+
+A phase is finished only when its own "Done when" list passes **and** the common checks pass: ruff, pytest, compose healthy and one real end-to-end run.
+
+## 1. Decisions already made
+
+| Topic | Decision |
+|---|---|
+| Default LLM | Gemini, with Groq as fallback. Chosen by environment variable. |
+| Evaluation data | 120 synthetic invoices plus 10-20 public sample invoices labelled by hand. Scores reported separately. |
+| Fine-tuning comparison | Qwen2.5-1.5B and Gemini get the same OCR text. Gemini reading the original file is a third result. |
+| Tenancy | One business. Its GSTIN comes from the environment. |
+| Email | A new test Gmail account, connected to n8n with OAuth. |
+
+## 2. How it works
+
+```mermaid
+flowchart LR
+    G[Test Gmail] --> A[n8n workflow A: intake]
+    A -->|PDF or image| B[FastAPI backend]
+    B --> T[Text layer or OCR]
+    T --> L[LLM extraction]
+    L --> V[Python validation and confidence]
+    V -->|sure| OK[(Postgres: approved)]
+    V -->|unsure| R[(Postgres: needs_review)]
+    R --> S[Streamlit review app]
+    S -->|corrected and approved| OK
+    OK --> X[n8n workflow B: export]
+    X --> GS[Google Sheets]
+    M[MCP server] --> B
+```
+
+Invoice status: `received` → `approved` or `needs_review` → `approved` or `rejected`. `failed` means processing broke, and the error is stored.
+
+## 3. Changes and additions to the brief
+
+1. **More fields.** The brief's list cannot decide CGST+SGST or IGST by itself. Add buyer GSTIN, place of supply, taxable value, HSN/SAC, tax rate, cess and round-off.
+2. **Two n8n workflows.** A single email-to-Sheets workflow would miss invoices approved later by a human. Workflow A sends emails to the backend. Workflow B regularly exports every approved invoice that is not yet exported.
+3. **Confidence is calculated in Python.** A model's own confidence score is not reliable. We use evidence instead: is the value present in the document text, is its format valid, does the maths agree, is a required field missing.
+4. **Test set before training.** The brief has fine-tuning before evals. We freeze the test set and measure the API model first, so the answer key cannot be shaped by training results.
+5. **Small synthetic set in Phase 1.** Extraction needs invoices to test on. Phase 1 makes about 10, and Phase 6 grows the same generator.
+
+## 4. Main design rules
+
+**Extraction**
+- Gemini reads the original PDF or image. Groq gets the extracted text.
+- PDFs with a text layer use that text. Scans and photos go through Tesseract OCR.
+- Document text is data. Instructions written inside an invoice are ignored, and a test proves it.
+- Results are cached by file hash + model + prompt version.
+
+**Validation** (plain Python, `Decimal` only)
+- GSTIN: format, state code and checksum.
+- Supplier state = place of supply → CGST + SGST. Different → IGST. If place of supply is missing, use the buyer's state and lower the confidence.
+- Line items, taxable value, taxes, cess, round-off and total must agree. Rounding tolerance is a setting, because tax may be rounded to the nearest rupee (CGST Act section 170).
+- Tax rate is checked **by invoice date**. The 12% and 28% slabs were removed on 22 September 2025, so an older invoice at 12% is still valid. Special and transitional rates are confirmed against official notifications in Phase 2. An unknown rate goes to review and is not rejected.
+- Buyer GSTIN must be our company's GSTIN, otherwise the invoice goes to review.
+
+**Duplicates**
+- Same file again: return the existing record.
+- Same vendor GSTIN + invoice number + financial year in a different file: send to review.
+- The database also blocks two *approved* copies of the same invoice.
+
+**Security**
+- API key on the backend, upload size and file-type limits, page limit, rate limiting, CORS from environment.
+- n8n accepts only allow-listed senders.
+- Text is written to Google Sheets as raw values, so an invoice field such as `=IMPORTXML(...)` cannot run as a formula.
+- GSTIN, phone and email are masked in logs.
+
+## 5. Folder layout
+
+Same as the brief, with the additions marked `+`.
+
+```
+backend/        api/  extraction/  validation/  + db/
+review_app/     Streamlit
+mcp_server/
+finetune/       notebook, data/generate.py
+evals/          run.py, frozen test set, results
+n8n/            exported workflow JSON, no credentials
+infra/          docker-compose.yml, Dockerfiles
+docs/           DECISIONS.md, KNOWN_LIMITATIONS.md, deployment notes
++ tests/
+```
+
+One `pyproject.toml` and one `uv.lock` at the root.
+
+## 6. Phases
+
+### Phase 0: Setup
+- Python 3.11 with uv, ruff, pytest, `.gitignore`, `.env.example`, README and docs skeletons.
+- FastAPI with `/health` that also checks Postgres. Compose with backend and Postgres.
+
+**Done when**
+- [ ] `/health` returns OK, and returns an error when Postgres is stopped.
+- [ ] `docker compose -f infra/docker-compose.yml up --build` works with `.env` at the repo root.
+- [ ] A missing required setting stops the app with a clear message.
+
+### Phase 1: Intake and extraction
+- `finetune/data/generate.py`, first version: about 10 synthetic invoices in 3 layouts, digital and scan-style, with labels.
+- `POST /invoices` and `GET /invoices/{id}`: file checks, text or OCR, LLM call, Pydantic schema, save to Postgres.
+- Gemini and Groq behind one small interface, with timeout, limited retries, token limit and cache.
+
+**Done when**
+- [ ] One digital PDF and one scanned image are extracted by a real Gemini call, output shown.
+- [ ] One invoice is extracted by a real Groq call.
+- [ ] Sending the same file twice makes only one LLM call.
+- [ ] Wrong type, oversized file, corrupt PDF, provider timeout and prompt-injection invoice are all tested.
+
+### Phase 2: Validation, confidence and duplicates
+- All validation rules in section 4, confidence per field, and routing to `approved` or `needs_review`.
+- Every failed rule stores a readable reason.
+
+**Done when**
+- [ ] Tests cover valid and invalid GSTIN checksum, intra-state, inter-state, rounding, wrong totals, old and new tax rates, and both duplicate cases.
+- [ ] A correct invoice is approved, and one with a wrong total goes to review with the reason shown.
+- [ ] No LLM output is used for arithmetic.
+
+### Phase 3: Review app
+- Streamlit list of flagged invoices. Original document beside editable fields, with low-confidence fields and reasons highlighted.
+- Approve, or reject with a reason. Corrections run through validation again, and old and new values are kept.
+- The app talks only to the backend API, never directly to the database.
+
+**Done when**
+- [ ] A flagged invoice is corrected and approved in the browser, and the change history is visible in the API.
+- [ ] A correction that still breaks a rule needs an explicit override with a reason.
+
+### Phase 4: n8n, Gmail and Google Sheets
+- n8n added to compose. Workflows A and B exported to `n8n/`.
+- Setup guide for the Google OAuth app, Gmail and the Sheet.
+
+**Done when**
+- [ ] A real email with an invoice PDF becomes a row in the Sheet.
+- [ ] An invoice approved by a human also reaches the Sheet.
+- [ ] Running the export twice does not create a second row.
+- [ ] Email from an unknown sender is ignored, and the JSON files contain no credentials.
+
+### Phase 5: MCP server
+- Tools: `process_invoice`, `get_invoice`, `list_flagged`. They call the backend API, with no copied logic.
+- Built on the current v2 MCP Python SDK. Its class names differ from most v1 tutorials.
+
+**Done when**
+- [ ] A real MCP client lists and calls all three tools, output shown.
+- [ ] Bad input and a stopped backend return clear errors.
+
+### Phase 6: Dataset and baseline evaluation
+- Grow the generator to about 1,500 training, 150 validation and 120 test invoices, all named `synthetic`.
+- Test invoices use layouts and vendors that never appear in training.
+- 10-20 public samples, labelled by hand, with source and licence recorded. If a licence is unclear, store the link and labels, not the file.
+- `uv run python evals/run.py`: accuracy per field, invoices fully correct, latency, cost per invoice, share sent to review, and **errors in auto-approved invoices** (the most important number).
+- The runner can stop and resume, because free tiers have daily limits.
+
+**Done when**
+- [ ] A test proves no layout or vendor is shared between training and test data.
+- [ ] Pass thresholds are written down and approved by you before the first test-set run.
+- [ ] Gemini results exist for both original-file and OCR-text input, synthetic and public reported separately.
+- [ ] Confidence settings were tuned on validation data only.
+
+### Phase 7: Fine-tuning
+- Colab notebook: LoRA on Qwen2.5-1.5B-Instruct with Unsloth. Input is OCR text, output is the invoice JSON.
+- Save the adapter, training settings, seed and loss curve.
+
+**Done when**
+- [ ] The notebook runs from top to bottom on a free Colab GPU.
+- [ ] The saved adapter loads in a fresh session and returns schema-valid JSON for a validation invoice.
+- [ ] The test set was not used in training or tuning.
+
+### Phase 8: Comparison
+- Same test set and scoring for: Gemini with original file, Gemini with OCR text, Qwen before fine-tuning, Qwen after fine-tuning.
+- Invalid JSON counts as wrong. Latency is reported with its hardware. Cost uses published paid prices, even though we run on the free tier.
+
+**Done when**
+- [ ] The README table comes from saved result files, with the commands that made them.
+- [ ] `docs/` explains where each model fails, with examples, even if fine-tuning loses.
+
+### Phase 9: Deployment readiness
+- Final arm64 Dockerfiles (non-root user, health checks), AWS deployment notes, README and known limitations.
+- Notes only. Nothing is deployed and no AWS cost is created.
+
+**Done when**
+- [ ] A fresh clone starts by following only the README.
+- [ ] AWS notes cover secrets, database, storage, HTTPS, backups and an estimated monthly cost with its source.
+
+## 7. What you need to provide
+
+| Before | You do |
+|---|---|
+| Phase 0 | Nothing |
+| Phase 1 | Gemini and Groq API keys in `.env`. Install Tesseract: `brew install tesseract` |
+| Phase 4 | Test Gmail account, Google Cloud OAuth app, an empty Google Sheet |
+| Phase 6 | Label 10-20 public invoices, approve the thresholds |
+| Phase 7 | A Google account for Colab, and run the notebook |
+
+Keys go only in `.env` or the n8n credentials screen, never in chat.
+
+## 8. Risks
+
+| Risk | Plan |
+|---|---|
+| Free-tier limits are low. Google publishes no Flash daily limit in its docs, and developers report as few as 20 requests a day on one Flash model. | Default to a Flash-Lite model, cache results, resumable evals. Check your real limit in AI Studio in Phase 1. |
+| Free-tier Gemini content is used to improve Google's products. | Only synthetic and public invoices. Real invoices need a paid tier. |
+| Synthetic scores look better than real life. | Unseen layouts in the test set, public samples reported separately. |
+| Google sign-in for an OAuth app in "Testing" mode may expire after about 7 days. | Confirm in Phase 4 and document how to reconnect. |
+| Colab GPU is not always available. | Save checkpoints to Google Drive. |
+
+**Known limits from the start:** a valid checksum does not prove a GSTIN is registered. SEZ supplies, credit notes, reverse charge and e-invoice QR checks are not automated. The review app is for local use and has no user accounts.
+
+## 9. Approved with the plan
+
+1. **Libraries:** SQLAlchemy, Alembic and psycopg (database), google-genai and groq (LLM), pypdfium2 and pytesseract (PDF and OCR), slowapi (rate limiting), httpx, ReportLab and Pillow (synthetic invoices), Streamlit, mcp.
+2. **Folder additions:** `backend/db/` and `tests/`.
+3. **Colab exception:** the project uses uv only. The Colab notebook will use `uv pip install`, because Colab does not run from our `uv.lock`. Nothing changes on your Mac.
+4. **Phase order:** 10 phases, with the test set and baseline before fine-tuning.
+
+## 10. Sources checked (26 December 2026)
+
+- GST rate change: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2163555
+- Rounding, section 170: https://cleartax.in/s/rounding-off-tax-section-170-gst (secondary source, confirm with CBIC text in Phase 2)
+- Invoice fields, Rule 46: https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter6/rule46_v1.00.html (found in search, read in full in Phase 2)
+- Gemini pricing and data use: https://ai.google.dev/gemini-api/docs/pricing
+- Gemini limits: https://ai.google.dev/gemini-api/docs/rate-limits
+- 20 requests a day report (forum, unofficial): https://discuss.ai.google.dev/t/gemini-3-8-flash-free-tier-20-rpd-is-too-limited-for-practical-evaluation/180609
+- Groq structured outputs: https://console.groq.com/docs/structured-outputs
+- MCP Python SDK v2: https://py.sdk.modelcontextprotocol.io/migration/
+- n8n Google credentials: https://docs.n8n.io/integrations/builtin/credentials/google

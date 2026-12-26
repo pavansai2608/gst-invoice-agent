@@ -1,0 +1,38 @@
+[project]
+name = "gst-invoice-agent"
+version = "0.1.0"
+description = "Extracts, validates and reviews Indian GST invoices."
+readme = "README.md"
+requires-python = "==3.11.*"
+dependencies = [
+    "fastapi>=0.168.5",
+    "psycopg[binary]>=3.3.11",
+    "pydantic-settings>=2.16.4",
+    "sqlalchemy>=2.1.10",
+    "uvicorn>=0.58.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, import order, bugbear, bare/blind except, security, modern syntax
+select = ["E", "F", "I", "B", "BLE", "S", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106"] # asserts and fake passwords are normal in tests
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.2",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]

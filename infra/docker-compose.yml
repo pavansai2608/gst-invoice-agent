@@ -1,0 +1,6 @@
+# Loads the services with values from the root .env, so ports can be set there.
+name: gst-invoice-agent
+
+include:
+  - path: services.yml
+    env_file: ../.env

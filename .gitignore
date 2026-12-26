@@ -1,0 +1,29 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Frontend and builds
+node_modules/
+dist/
+build/
+
+# Data dumps and model weights
+*.dump
+*.sql.gz
+*.safetensors
+*.gguf
+*.pt
+*.bin
+
+# Local tools
+.DS_Store
+.vscode/
+.idea/
