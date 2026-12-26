@@ -10,6 +10,9 @@ TEST_ENV = {
     "POSTGRES_PASSWORD": "test",
     "POSTGRES_DB": "test",
     "CORS_ORIGINS": "http://allowed.test",
+    "API_KEY": "test-api-key-0123456789",
+    "GEMINI_API_KEY": "",
+    "GROQ_API_KEY": "",
 }
 
 

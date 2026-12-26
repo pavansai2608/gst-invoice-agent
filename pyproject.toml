@@ -5,9 +5,18 @@ description = "Extracts, validates and reviews Indian GST invoices."
 readme = "README.md"
 requires-python = "==3.11.*"
 dependencies = [
+    "alembic>=1.20.1",
     "fastapi>=0.168.5",
+    "google-genai>=3.12.0",
+    "groq>=1.7.0",
+    "pillow>=13.0.0",
     "psycopg[binary]>=3.3.11",
     "pydantic-settings>=2.16.4",
+    "pypdfium2>=5.16.0",
+    "pytesseract>=0.3.13",
+    "python-multipart>=0.0.37",
+    "reportlab>=5.2.0",
+    "slowapi>=0.1.10",
     "sqlalchemy>=2.1.10",
     "uvicorn>=0.58.0",
 ]
@@ -24,7 +33,7 @@ target-version = "py311"
 select = ["E", "F", "I", "B", "BLE", "S", "UP"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["S101", "S105", "S106"] # asserts and fake passwords are normal in tests
+"tests/*" = ["S101", "S105", "S106", "S311"] # asserts, fake secrets, seeded randomness
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
