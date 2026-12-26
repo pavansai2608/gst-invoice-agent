@@ -1,0 +1,41 @@
+{
+  "supplier_gstin": "33ZVNSH2489B1ZT",
+  "vendor_name": "Vindhya Hardware Traders",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0010/300",
+  "invoice_date": "2026-07-21",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "6",
+      "unit_price": "623.14",
+      "taxable_value": "3738.84",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "1",
+      "unit_price": "435.98",
+      "taxable_value": "435.98",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "20",
+      "unit_price": "867.91",
+      "taxable_value": "17358.20",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "21533.02",
+  "cgst": null,
+  "sgst": null,
+  "igst": "3875.94",
+  "cess": null,
+  "round_off": "0.04",
+  "total": "25409.00"
+}

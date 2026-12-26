@@ -1,0 +1,25 @@
+{
+  "supplier_gstin": "33EMBZE5320B1ZD",
+  "vendor_name": "Coromandel Packaging",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0008/787",
+  "invoice_date": "2026-09-21",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "16",
+      "unit_price": "871.95",
+      "taxable_value": "13951.20",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "13951.20",
+  "cgst": null,
+  "sgst": null,
+  "igst": "2511.22",
+  "cess": null,
+  "round_off": "-0.42",
+  "total": "16462.00"
+}

@@ -27,3 +27,7 @@
   are written raw, so invoice text cannot run as a formula.
 - **The sender allow-list is enforced by the backend**, which keeps addresses out of the workflow
   files and lets it be tested. An empty list accepts no email.
+- **No free-running agent.** The task has fixed steps, so a model choosing tools would only add
+  unpredictability. `extraction/harness.py` holds provider order, retries, a total step limit, the
+  cache and per-call logging.
+- **The eval set and gate are committed and frozen.** A test checks the files are unchanged.

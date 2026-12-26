@@ -1,0 +1,41 @@
+{
+  "supplier_gstin": "29XXKCT0554B1ZI",
+  "vendor_name": "Godavari Foods Supply",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0002/964",
+  "invoice_date": "2026-09-09",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "10",
+      "unit_price": "422.17",
+      "taxable_value": "4221.70",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "15",
+      "unit_price": "826.27",
+      "taxable_value": "12394.05",
+      "tax_rate": "18"
+    },
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "6",
+      "unit_price": "298.65",
+      "taxable_value": "1791.90",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "18407.65",
+  "cgst": null,
+  "sgst": null,
+  "igst": "2531.61",
+  "cess": null,
+  "round_off": "-0.26",
+  "total": "20939.00"
+}

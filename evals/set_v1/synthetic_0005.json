@@ -1,0 +1,49 @@
+{
+  "supplier_gstin": "29RSTPH1824C1Z9",
+  "vendor_name": "Asha Stationery Mart",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0005/933",
+  "invoice_date": "2026-06-01",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "20",
+      "unit_price": "41.69",
+      "taxable_value": "833.80",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "17",
+      "unit_price": "382.44",
+      "taxable_value": "6501.48",
+      "tax_rate": "18"
+    },
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "9",
+      "unit_price": "845.09",
+      "taxable_value": "7605.81",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "16",
+      "unit_price": "723.19",
+      "taxable_value": "11571.04",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "26512.13",
+  "cgst": null,
+  "sgst": null,
+  "igst": "3675.03",
+  "cess": null,
+  "round_off": "-0.16",
+  "total": "30187.00"
+}

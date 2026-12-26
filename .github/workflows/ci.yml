@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test # throwaway database that lives only for this job
+          POSTGRES_DB: test
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U test" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
+      - run: uv sync --frozen
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest
+      - run: uv run pytest -m integration -rs
+        env:
+          TEST_POSTGRES_PORT: "5432"
+
+  e2e-and-evals:
+    needs: checks
+    runs-on: ubuntu-24.04
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
+      - run: uv sync --frozen
+      - name: Write a throwaway .env
+        run: |
+          {
+            echo "POSTGRES_HOST=127.0.0.1"
+            echo "POSTGRES_PORT=5432"
+            echo "POSTGRES_USER=gst"
+            echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)"
+            echo "POSTGRES_DB=gst_invoices"
+            echo "BACKEND_PORT=8000"
+            echo "REVIEW_PORT=8501"
+            echo "N8N_PORT=5678"
+            echo "N8N_ENCRYPTION_KEY=$(openssl rand -hex 24)"
+            echo "API_KEY=$(openssl rand -hex 24)"
+            echo "COMPANY_GSTIN=36AAACS1234K1ZI"
+            echo "ALLOWED_SENDERS=e2e@example.com"
+            echo "GOOGLE_SHEET_ID=ci-placeholder-sheet"
+            echo "LLM_RETRY_DELAY_SECONDS=10"
+            echo "GEMINI_API_KEY=$GEMINI_API_KEY"
+          } > .env
+      - name: Build and start the services
+        run: docker compose -f infra/docker-compose.yml up --build -d --wait --wait-timeout 300
+      - name: Warn if real-model steps cannot run
+        if: env.GEMINI_API_KEY == ''
+        run: echo "::warning::GEMINI_API_KEY is not available. E2E tests and the eval gate are SKIPPED."
+      - run: uv run playwright install --with-deps chromium
+      - run: uv run pytest -m e2e -rs
+      - name: Eval gate
+        run: uv run python evals/run.py --no-record --skip-without-key
+      - name: Service logs
+        if: failure()
+        run: docker compose -f infra/docker-compose.yml logs --tail 100

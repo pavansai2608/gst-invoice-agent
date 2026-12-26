@@ -1,0 +1,41 @@
+{
+  "supplier_gstin": "36YEGCB2283C1Z3",
+  "vendor_name": "Nilgiri Office Systems",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0006/712",
+  "invoice_date": "2026-09-11",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "4",
+      "unit_price": "848.83",
+      "taxable_value": "3395.32",
+      "tax_rate": "18"
+    },
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "16",
+      "unit_price": "793.11",
+      "taxable_value": "12689.76",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "9",
+      "unit_price": "652.66",
+      "taxable_value": "5873.94",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "21959.02",
+  "cgst": "1594.51",
+  "sgst": "1594.51",
+  "igst": null,
+  "cess": null,
+  "round_off": "-0.04",
+  "total": "25148.00"
+}

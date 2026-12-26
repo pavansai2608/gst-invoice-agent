@@ -1,0 +1,25 @@
+{
+  "supplier_gstin": "33DJDXE9164A1Z6",
+  "vendor_name": "Nilgiri Office Systems",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0003/493",
+  "invoice_date": "2026-09-21",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "6",
+      "unit_price": "158.78",
+      "taxable_value": "952.68",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "952.68",
+  "cgst": null,
+  "sgst": null,
+  "igst": "171.48",
+  "cess": null,
+  "round_off": "-0.16",
+  "total": "1124.00"
+}
