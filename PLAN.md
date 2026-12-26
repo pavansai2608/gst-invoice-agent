@@ -182,6 +182,27 @@ One `pyproject.toml` and one `uv.lock` at the root.
 - [ ] A fresh clone starts by following only the README.
 - [ ] AWS notes cover secrets, database, storage, HTTPS, backups and an estimated monthly cost with its source.
 
+## 6a. Testing, evals and CI (added after Phase 3)
+
+Every phase from here is done only when the E2E tests, red-team tests and eval gate pass and
+GitHub Actions is green.
+
+| Item | What it is |
+|---|---|
+| Unit tests | Every module, model calls mocked. |
+| Integration tests | API and migrations against a real Postgres (`-m integration`). No vector store here. |
+| E2E tests | Upload to approval through the API, and Playwright on the review screen, with the real model (`-m e2e`). The email-to-sheet path joins after the Google setup. |
+| Agent harness | The project has no LLM agent. `backend/extraction/harness.py` owns provider choice, retries, fallback, step limit and caching, with tests. |
+| Red-team tests | Prompt injection, jailbreak, personal-data leak and off-topic cases. |
+| Eval gate | 12 frozen synthetic invoices (`evals/set_v1`). Fails below 95% of fields exactly right, or on any wrong auto-approval. |
+| Observability | Every model call logs latency, tokens and estimated cost. |
+| CI | GitHub Actions: ruff, unit, integration, Docker build, E2E and the eval gate. |
+
+**Phase 4b (tests and CI)** is built now, before Phase 5.
+
+**Done when**
+- [ ] All of the above run locally and in GitHub Actions, and the run is green.
+
 ## 7. What you need to provide
 
 | Before | You do |

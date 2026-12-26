@@ -1,0 +1,33 @@
+{
+  "supplier_gstin": "29JGFZS4529F1ZB",
+  "vendor_name": "Vindhya Hardware Traders",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0004/730",
+  "invoice_date": "2026-01-18",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "2",
+      "unit_price": "736.13",
+      "taxable_value": "1472.26",
+      "tax_rate": "5"
+    },
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "5",
+      "unit_price": "858.64",
+      "taxable_value": "4293.20",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "5765.46",
+  "cgst": null,
+  "sgst": null,
+  "igst": "846.39",
+  "cess": null,
+  "round_off": "0.15",
+  "total": "6612.00"
+}

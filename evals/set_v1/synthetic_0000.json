@@ -1,0 +1,33 @@
+{
+  "supplier_gstin": "29GKGFD4621C1Z1",
+  "vendor_name": "Godavari Foods Supply",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0000/437",
+  "invoice_date": "2026-03-08",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "13",
+      "unit_price": "608.42",
+      "taxable_value": "7909.46",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "14",
+      "unit_price": "66.32",
+      "taxable_value": "928.48",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "8837.94",
+  "cgst": null,
+  "sgst": null,
+  "igst": "441.90",
+  "cess": null,
+  "round_off": "0.16",
+  "total": "9280.00"
+}

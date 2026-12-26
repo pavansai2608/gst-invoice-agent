@@ -40,10 +40,14 @@ select = ["E", "F", "I", "B", "BLE", "S", "UP"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+# Integration and E2E tests need running services; select them with -m.
+addopts = "-m 'not integration and not e2e'"
+markers = ["integration: needs a real Postgres", "e2e: needs the running stack and a real model"]
 
 [dependency-groups]
 dev = [
     "httpx2>=2.18.2",
     "pytest>=9.2.0",
+    "pytest-playwright>=0.10.0",
     "ruff>=0.17.8",
 ]

@@ -1,5 +1,7 @@
 # GST Invoice Processing Agent
 
+[![CI](https://github.com/pavansai2608/gst-invoice-agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pavansai2608/gst-invoice-agent/actions/workflows/ci.yml)
+
 Invoices arrive by email, are extracted and checked against GST rules, go to a human only when
 unsure, and are saved to Google Sheets. Other agents can use the service through MCP.
 
@@ -62,10 +64,22 @@ Open `http://127.0.0.1:<REVIEW_PORT>`. It lists flagged invoices with the origin
 fields. Approving re-runs every check; if one still fails, an override reason is required. Rejecting
 needs a reason. Old and new values are kept and returned by `GET /invoices/{id}`.
 
-## Tests
+## Tests and evals
 
 ```bash
 uv run ruff check .
 uv run ruff format --check .
-uv run pytest
+uv run pytest                      # unit and red-team tests, model mocked
+uv run playwright install chromium # once
+uv run pytest -m e2e               # running stack and a real Gemini key
+uv run python evals/run.py         # eval gate; results in evals/results.md
+```
+
+Integration tests need a throwaway Postgres, because they reset its schema:
+
+```bash
+docker run -d --rm --name gst-test-db -p 127.0.0.1:55432:5432 \
+    -e POSTGRES_USER=test -e POSTGRES_PASSWORD=test -e POSTGRES_DB=test postgres:17-alpine
+TEST_POSTGRES_PORT=55432 uv run pytest -m integration
+docker stop gst-test-db
 ```
