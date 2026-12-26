@@ -32,5 +32,35 @@ services:
       timeout: 8s
       retries: 5
 
+  review:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    # Only what the screen needs: no database password and no model keys.
+    environment:
+      BACKEND_URL: http://backend:${BACKEND_PORT}
+      API_KEY: ${API_KEY:?set API_KEY in .env}
+      REVIEW_PORT: ${REVIEW_PORT:?set REVIEW_PORT in .env}
+    command:
+      - sh
+      - -c
+      - >
+        exec streamlit run review_app/app.py --server.port "$$REVIEW_PORT"
+        --server.address 0.0.0.0 --server.headless true --browser.gatherUsageStats false
+    ports:
+      - "127.0.0.1:${REVIEW_PORT}:${REVIEW_PORT}"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import os, urllib.request; urllib.request.urlopen(f\"http://127.0.0.1:{os.environ['REVIEW_PORT']}/_stcore/health\", timeout=5)"
+      interval: 10s
+      timeout: 8s
+      retries: 5
+
 volumes:
   postgres-data:
