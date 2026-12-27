@@ -1,0 +1,33 @@
+{
+  "supplier_gstin": "07CWNCU2276O1Z9",
+  "vendor_name": "Krishna Agencies Private Limited",
+  "buyer_gstin": null,
+  "invoice_number": "202526/02834",
+  "invoice_date": "2025-05-05",
+  "place_of_supply": "Delhi (07)",
+  "line_items": [
+    {
+      "description": "Leather Shoes",
+      "hsn_sac": "6403",
+      "quantity": "1.0",
+      "unit_price": "3367.0",
+      "taxable_value": "3367.0",
+      "tax_rate": "18.0"
+    },
+    {
+      "description": "Ceiling Fan 1200mm",
+      "hsn_sac": "8414",
+      "quantity": "10.0",
+      "unit_price": "2166.12",
+      "taxable_value": "21661.2",
+      "tax_rate": "18.0"
+    }
+  ],
+  "taxable_value": "25028.2",
+  "cgst": "2252.54",
+  "sgst": "2252.54",
+  "igst": "0.0",
+  "cess": null,
+  "round_off": "-0.28",
+  "total": "29533.0"
+}

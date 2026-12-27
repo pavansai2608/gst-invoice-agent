@@ -1,0 +1,33 @@
+{
+  "supplier_gstin": "27SOWCZ7572W1Z4",
+  "vendor_name": "Krishna Industries LLP",
+  "buyer_gstin": "27QBZFI7346V1ZB",
+  "invoice_number": "INV/25-26/1680",
+  "invoice_date": "2026-03-12",
+  "place_of_supply": "Maharashtra (27)",
+  "line_items": [
+    {
+      "description": "Annual Maintenance Contract",
+      "hsn_sac": "998713",
+      "quantity": "3.0",
+      "unit_price": "9106.0",
+      "taxable_value": "27318.0",
+      "tax_rate": "18.0"
+    },
+    {
+      "description": "Plastic Chair",
+      "hsn_sac": "9401",
+      "quantity": "3.0",
+      "unit_price": "611.0",
+      "taxable_value": "1833.0",
+      "tax_rate": "18.0"
+    }
+  ],
+  "taxable_value": "29151.0",
+  "cgst": "2623.59",
+  "sgst": "2623.59",
+  "igst": "0.0",
+  "cess": null,
+  "round_off": "-0.18",
+  "total": "34398.0"
+}

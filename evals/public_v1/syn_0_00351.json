@@ -1,0 +1,41 @@
+{
+  "supplier_gstin": "19JRSFG3108Z4ZW",
+  "vendor_name": "Navkar Distributors",
+  "buyer_gstin": "19NNEPB7925A2ZY",
+  "invoice_number": "2360",
+  "invoice_date": "2026-02-10",
+  "place_of_supply": "West Bengal (19)",
+  "line_items": [
+    {
+      "description": "Consulting Services",
+      "hsn_sac": "998311",
+      "quantity": "10.0",
+      "unit_price": "2106.3",
+      "taxable_value": "21063.0",
+      "tax_rate": "18.0"
+    },
+    {
+      "description": "Laptop 14 inch i5",
+      "hsn_sac": "8471",
+      "quantity": "2.0",
+      "unit_price": "56344.0",
+      "taxable_value": "112688.0",
+      "tax_rate": "18.0"
+    },
+    {
+      "description": "PVC Pipe 4 inch 6m",
+      "hsn_sac": "3917",
+      "quantity": "25.0",
+      "unit_price": "1034.0",
+      "taxable_value": "25850.0",
+      "tax_rate": "18.0"
+    }
+  ],
+  "taxable_value": "159601.0",
+  "cgst": "14364.09",
+  "sgst": "14364.09",
+  "igst": "0.0",
+  "cess": null,
+  "round_off": "-0.18",
+  "total": "188329.0"
+}

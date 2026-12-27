@@ -1,0 +1,57 @@
+{
+  "supplier_gstin": "33OTQFJ3983I4ZB",
+  "vendor_name": "Sai Corporation",
+  "buyer_gstin": "09GEDFX5199B1ZI",
+  "invoice_number": "202627/01273",
+  "invoice_date": "2026-05-29",
+  "place_of_supply": "Uttar Pradesh (09)",
+  "line_items": [
+    {
+      "description": "Freight Charges (GTA)",
+      "hsn_sac": "996511",
+      "quantity": "1.0",
+      "unit_price": "12430.31",
+      "taxable_value": "12430.31",
+      "tax_rate": "5.0"
+    },
+    {
+      "description": "Cotton Shirt",
+      "hsn_sac": "6205",
+      "quantity": "10.0",
+      "unit_price": "889.0",
+      "taxable_value": "8890.0",
+      "tax_rate": "5.0"
+    },
+    {
+      "description": "Leather Shoes",
+      "hsn_sac": "6403",
+      "quantity": "3.0",
+      "unit_price": "3288.0",
+      "taxable_value": "9864.0",
+      "tax_rate": "18.0"
+    },
+    {
+      "description": "Consulting Services",
+      "hsn_sac": "998311",
+      "quantity": "3.0",
+      "unit_price": "3160.0",
+      "taxable_value": "9480.0",
+      "tax_rate": "18.0"
+    },
+    {
+      "description": "Office Table",
+      "hsn_sac": "9403",
+      "quantity": "1.0",
+      "unit_price": "9803.0",
+      "taxable_value": "9803.0",
+      "tax_rate": "18.0"
+    }
+  ],
+  "taxable_value": "50467.31",
+  "cgst": "0.0",
+  "sgst": "0.0",
+  "igst": "6312.48",
+  "cess": null,
+  "round_off": "0.21",
+  "total": "56780.0"
+}

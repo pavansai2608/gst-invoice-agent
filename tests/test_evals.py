@@ -13,10 +13,19 @@ def test_frozen_set_is_unchanged():
         assert hashlib.sha256((SET / name).read_bytes()).hexdigest() == digest, name
 
 
+def test_public_answer_keys_are_unchanged():
+    folder = SET.parent / "public_v1"
+    for line in (folder / "MANIFEST.sha256").read_text().splitlines():
+        digest, name = line.split("  ")
+        if name.endswith(".json"):  # images are downloaded, not committed
+            assert hashlib.sha256((folder / name).read_bytes()).hexdigest() == digest, name
+
+
 def test_scoring_counts_missing_and_extra_lines():
     expected = {"total": "10", "line_items": [{"hsn_sac": "1"}]}
     assert field_matches(expected, expected) == [True, True]
     assert field_matches(expected, None) == [False, False]
+    assert field_matches({"igst": None, "line_items": []}, None) == [False]
     extra = {"total": "10", "line_items": [{"hsn_sac": "1"}, {"hsn_sac": "2"}]}
     assert field_matches(expected, extra) == [True, True, False]
 
