@@ -16,6 +16,9 @@
   mistake in line details or place of supply. The rules do not check descriptions or HSN codes, so a
   misread there passes.
 - No real business invoice has been evaluated.
+- The fine-tuning notebook's package versions are only partly pinned (as in Unsloth's notebook),
+  so a later run may differ. The versions used are saved with the results.
+- The trained adapter is not stored in the repository.
 - Files are processed while the request waits. There is no queue.
 - The rate limit is per server process and resets on restart.
 - One business only. There is no tenant separation and there are no user accounts.

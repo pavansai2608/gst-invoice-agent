@@ -11,7 +11,7 @@ from google.genai import errors, types
 
 from backend.config import Settings
 from backend.extraction.documents import Document
-from backend.extraction.prompt import SYSTEM_PROMPT
+from backend.extraction.prompt import SYSTEM_PROMPT, text_prompt
 from backend.extraction.schema import InvoiceData
 
 _RETRYABLE_STATUS = {408, 429, 500, 502, 503, 504}
@@ -113,7 +113,7 @@ class GroqProvider:
                     model=self.model,
                     messages=[
                         {"role": "system", "content": SYSTEM_PROMPT},
-                        {"role": "user", "content": f"Invoice text:\n<<<\n{document.text}\n>>>"},
+                        {"role": "user", "content": text_prompt(document.text)},
                     ],
                     response_format={"type": "json_schema", "json_schema": schema},
                     temperature=0,
