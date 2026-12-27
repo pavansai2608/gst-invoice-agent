@@ -1,0 +1,33 @@
+{
+  "supplier_gstin": "33BEXCD1779H1ZW",
+  "vendor_name": "Sabarmati Fasteners",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0024/845",
+  "invoice_date": "2026-03-19",
+  "place_of_supply": "36 - Telangana",
+  "line_items": [
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "1",
+      "unit_price": "357.90",
+      "taxable_value": "357.90",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "12",
+      "unit_price": "103.19",
+      "taxable_value": "1238.28",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "1596.18",
+  "cgst": null,
+  "sgst": null,
+  "igst": "240.79",
+  "cess": null,
+  "round_off": "0.03",
+  "total": "1837.00"
+}

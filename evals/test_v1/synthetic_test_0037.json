@@ -1,0 +1,33 @@
+{
+  "supplier_gstin": "33TZBKV0275F1Z9",
+  "vendor_name": "Periyar Plastic Industries",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0037/106",
+  "invoice_date": "2026-09-07",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "10",
+      "unit_price": "695.46",
+      "taxable_value": "6954.60",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "14",
+      "unit_price": "627.53",
+      "taxable_value": "8785.42",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "15740.02",
+  "cgst": null,
+  "sgst": null,
+  "igst": "2833.20",
+  "cess": null,
+  "round_off": "-0.22",
+  "total": "18573.00"
+}

@@ -1,0 +1,41 @@
+{
+  "supplier_gstin": "36GHVED1497E1ZK",
+  "vendor_name": "Zanskar Outdoor Equipment",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0089/976",
+  "invoice_date": "2025-12-13",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "9",
+      "unit_price": "336.24",
+      "taxable_value": "3026.16",
+      "tax_rate": "18"
+    },
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "10",
+      "unit_price": "877.08",
+      "taxable_value": "8770.80",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "19",
+      "unit_price": "394.09",
+      "taxable_value": "7487.71",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "19284.67",
+  "cgst": "1735.62",
+  "sgst": "1735.62",
+  "igst": null,
+  "cess": null,
+  "round_off": "0.09",
+  "total": "22756.00"
+}

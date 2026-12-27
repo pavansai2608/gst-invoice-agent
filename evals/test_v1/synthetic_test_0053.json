@@ -1,0 +1,33 @@
+{
+  "supplier_gstin": "29VGRKB7682E1ZO",
+  "vendor_name": "Ravi Medical Disposables",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0053/451",
+  "invoice_date": "2026-03-24",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "2",
+      "unit_price": "197.50",
+      "taxable_value": "395.00",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "19",
+      "unit_price": "558.52",
+      "taxable_value": "10611.88",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "11006.88",
+  "cgst": null,
+  "sgst": null,
+  "igst": "1981.24",
+  "cess": null,
+  "round_off": "-0.12",
+  "total": "12988.00"
+}

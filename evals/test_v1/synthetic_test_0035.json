@@ -1,0 +1,25 @@
+{
+  "supplier_gstin": "29VCFRY5909F1ZF",
+  "vendor_name": "Ravi Medical Disposables",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0035/475",
+  "invoice_date": "2026-07-29",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "14",
+      "unit_price": "813.72",
+      "taxable_value": "11392.08",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "11392.08",
+  "cgst": null,
+  "sgst": null,
+  "igst": "2050.57",
+  "cess": null,
+  "round_off": "0.35",
+  "total": "13443.00"
+}

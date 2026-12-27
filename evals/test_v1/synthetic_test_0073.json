@@ -1,0 +1,33 @@
+{
+  "supplier_gstin": "29GSZNR8096F1ZG",
+  "vendor_name": "Himalaya Scientific Co",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0073/496",
+  "invoice_date": "2026-01-23",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "19",
+      "unit_price": "581.13",
+      "taxable_value": "11041.47",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "15",
+      "unit_price": "331.86",
+      "taxable_value": "4977.90",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "16019.37",
+  "cgst": null,
+  "sgst": null,
+  "igst": "1448.10",
+  "cess": null,
+  "round_off": "-0.47",
+  "total": "17467.00"
+}

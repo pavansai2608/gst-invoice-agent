@@ -1,0 +1,33 @@
+{
+  "supplier_gstin": "36YZAFJ1669C1ZK",
+  "vendor_name": "Ravi Medical Disposables",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0043/994",
+  "invoice_date": "2025-11-05",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "1",
+      "unit_price": "276.98",
+      "taxable_value": "276.98",
+      "tax_rate": "5"
+    },
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "16",
+      "unit_price": "56.72",
+      "taxable_value": "907.52",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "1184.50",
+  "cgst": "88.60",
+  "sgst": "88.60",
+  "igst": null,
+  "cess": null,
+  "round_off": "0.30",
+  "total": "1362.00"
+}

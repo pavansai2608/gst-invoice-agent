@@ -1,0 +1,49 @@
+{
+  "supplier_gstin": "27LWRVS5018C1ZO",
+  "vendor_name": "Himalaya Scientific Co",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0042/371",
+  "invoice_date": "2026-01-02",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "17",
+      "unit_price": "781.07",
+      "taxable_value": "13278.19",
+      "tax_rate": "5"
+    },
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "11",
+      "unit_price": "361.11",
+      "taxable_value": "3972.21",
+      "tax_rate": "5"
+    },
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "18",
+      "unit_price": "314.53",
+      "taxable_value": "5661.54",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "11",
+      "unit_price": "470.87",
+      "taxable_value": "5179.57",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "28091.51",
+  "cgst": null,
+  "sgst": null,
+  "igst": "2813.92",
+  "cess": null,
+  "round_off": "-0.43",
+  "total": "30905.00"
+}

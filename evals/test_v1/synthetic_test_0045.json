@@ -1,0 +1,25 @@
+{
+  "supplier_gstin": "33EESWF6140D1ZA",
+  "vendor_name": "Tungabhadra Pipes and Fittings",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0045/539",
+  "invoice_date": "2026-06-25",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "3",
+      "unit_price": "39.74",
+      "taxable_value": "119.22",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "119.22",
+  "cgst": null,
+  "sgst": null,
+  "igst": "5.96",
+  "cess": null,
+  "round_off": "-0.18",
+  "total": "125.00"
+}

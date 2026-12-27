@@ -1,0 +1,41 @@
+{
+  "supplier_gstin": "27UFTPR3895F1Z2",
+  "vendor_name": "Himalaya Scientific Co",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0046/351",
+  "invoice_date": "2025-10-16",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "5",
+      "unit_price": "879.18",
+      "taxable_value": "4395.90",
+      "tax_rate": "18"
+    },
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "4",
+      "unit_price": "359.93",
+      "taxable_value": "1439.72",
+      "tax_rate": "18"
+    },
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "17",
+      "unit_price": "49.38",
+      "taxable_value": "839.46",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "6675.08",
+  "cgst": null,
+  "sgst": null,
+  "igst": "1092.38",
+  "cess": null,
+  "round_off": "-0.46",
+  "total": "7767.00"
+}

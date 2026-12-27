@@ -1,0 +1,49 @@
+{
+  "supplier_gstin": "36RUKRB1368F1Z8",
+  "vendor_name": "Brahmaputra Agro Inputs",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0059/218",
+  "invoice_date": "2025-11-27",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "6",
+      "unit_price": "308.57",
+      "taxable_value": "1851.42",
+      "tax_rate": "5"
+    },
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "4",
+      "unit_price": "444.01",
+      "taxable_value": "1776.04",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "15",
+      "unit_price": "722.90",
+      "taxable_value": "10843.50",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "14",
+      "unit_price": "885.31",
+      "taxable_value": "12394.34",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "26865.30",
+  "cgst": "1491.90",
+  "sgst": "1491.90",
+  "igst": null,
+  "cess": null,
+  "round_off": "-0.10",
+  "total": "29849.00"
+}

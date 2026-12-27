@@ -1,0 +1,25 @@
+{
+  "supplier_gstin": "33KHEAN6422G1Z6",
+  "vendor_name": "Zanskar Outdoor Equipment",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0094/878",
+  "invoice_date": "2025-10-15",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "8",
+      "unit_price": "364.23",
+      "taxable_value": "2913.84",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "2913.84",
+  "cgst": null,
+  "sgst": null,
+  "igst": "524.49",
+  "cess": null,
+  "round_off": "-0.33",
+  "total": "3438.00"
+}

@@ -1,0 +1,41 @@
+{
+  "supplier_gstin": "27YGSJF6496G1ZG",
+  "vendor_name": "Periyar Plastic Industries",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0054/167",
+  "invoice_date": "2026-08-17",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "16",
+      "unit_price": "347.47",
+      "taxable_value": "5559.52",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "8",
+      "unit_price": "170.80",
+      "taxable_value": "1366.40",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "19",
+      "unit_price": "672.56",
+      "taxable_value": "12778.64",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "19704.56",
+  "cgst": null,
+  "sgst": null,
+  "igst": "3546.82",
+  "cess": null,
+  "round_off": "-0.38",
+  "total": "23251.00"
+}

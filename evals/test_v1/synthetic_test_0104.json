@@ -1,0 +1,25 @@
+{
+  "supplier_gstin": "27NJLCE9827G1ZA",
+  "vendor_name": "Musi Electrical Stores",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0104/690",
+  "invoice_date": "2026-09-25",
+  "place_of_supply": "36 - Telangana",
+  "line_items": [
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "12",
+      "unit_price": "177.85",
+      "taxable_value": "2134.20",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "2134.20",
+  "cgst": null,
+  "sgst": null,
+  "igst": "384.16",
+  "cess": null,
+  "round_off": "-0.36",
+  "total": "2518.00"
+}

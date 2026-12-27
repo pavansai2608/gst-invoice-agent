@@ -1,0 +1,49 @@
+{
+  "supplier_gstin": "33YWUPM0210D1ZB",
+  "vendor_name": "Ravi Medical Disposables",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0004/194",
+  "invoice_date": "2026-11-13",
+  "place_of_supply": "36 - Telangana",
+  "line_items": [
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "6",
+      "unit_price": "158.36",
+      "taxable_value": "950.16",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "11",
+      "unit_price": "835.29",
+      "taxable_value": "9188.19",
+      "tax_rate": "18"
+    },
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "20",
+      "unit_price": "246.07",
+      "taxable_value": "4921.40",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "14",
+      "unit_price": "588.81",
+      "taxable_value": "8243.34",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "23303.09",
+  "cgst": null,
+  "sgst": null,
+  "igst": "4071.04",
+  "cess": null,
+  "round_off": "-0.13",
+  "total": "27374.00"
+}

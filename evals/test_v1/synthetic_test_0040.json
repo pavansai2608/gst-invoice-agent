@@ -1,0 +1,49 @@
+{
+  "supplier_gstin": "29BZVNM4995G1ZE",
+  "vendor_name": "Himalaya Scientific Co",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0040/618",
+  "invoice_date": "2026-07-30",
+  "place_of_supply": "36 - Telangana",
+  "line_items": [
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "19",
+      "unit_price": "455.37",
+      "taxable_value": "8652.03",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "12",
+      "unit_price": "776.59",
+      "taxable_value": "9319.08",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "7",
+      "unit_price": "762.51",
+      "taxable_value": "5337.57",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "3",
+      "unit_price": "644.08",
+      "taxable_value": "1932.24",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "25240.92",
+  "cgst": null,
+  "sgst": null,
+  "igst": "2638.00",
+  "cess": null,
+  "round_off": "0.08",
+  "total": "27879.00"
+}

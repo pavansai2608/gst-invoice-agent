@@ -1,0 +1,41 @@
+{
+  "supplier_gstin": "33PWZYD7010G1ZO",
+  "vendor_name": "Himalaya Scientific Co",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0028/878",
+  "invoice_date": "2025-12-19",
+  "place_of_supply": "36 - Telangana",
+  "line_items": [
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "3",
+      "unit_price": "494.99",
+      "taxable_value": "1484.97",
+      "tax_rate": "18"
+    },
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "4",
+      "unit_price": "426.85",
+      "taxable_value": "1707.40",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "6",
+      "unit_price": "36.42",
+      "taxable_value": "218.52",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "3410.89",
+  "cgst": null,
+  "sgst": null,
+  "igst": "613.96",
+  "cess": null,
+  "round_off": "0.15",
+  "total": "4025.00"
+}

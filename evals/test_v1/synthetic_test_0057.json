@@ -1,0 +1,49 @@
+{
+  "supplier_gstin": "33WXFWW9886A1Z0",
+  "vendor_name": "Brahmaputra Agro Inputs",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0057/431",
+  "invoice_date": "2026-10-24",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "7",
+      "unit_price": "814.46",
+      "taxable_value": "5701.22",
+      "tax_rate": "5"
+    },
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "19",
+      "unit_price": "313.34",
+      "taxable_value": "5953.46",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "11",
+      "unit_price": "222.47",
+      "taxable_value": "2447.17",
+      "tax_rate": "5"
+    },
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "11",
+      "unit_price": "214.70",
+      "taxable_value": "2361.70",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "16463.55",
+  "cgst": null,
+  "sgst": null,
+  "igst": "1597.13",
+  "cess": null,
+  "round_off": "0.32",
+  "total": "18061.00"
+}

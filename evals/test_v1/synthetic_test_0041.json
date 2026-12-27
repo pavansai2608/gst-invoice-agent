@@ -1,0 +1,49 @@
+{
+  "supplier_gstin": "27UTDDJ5077D1ZW",
+  "vendor_name": "Sabarmati Fasteners",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0041/540",
+  "invoice_date": "2026-02-16",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "3",
+      "unit_price": "368.08",
+      "taxable_value": "1104.24",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "5",
+      "unit_price": "830.57",
+      "taxable_value": "4152.85",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "19",
+      "unit_price": "331.09",
+      "taxable_value": "6290.71",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "12",
+      "unit_price": "360.22",
+      "taxable_value": "4322.64",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "15870.44",
+  "cgst": null,
+  "sgst": null,
+  "igst": "2151.18",
+  "cess": null,
+  "round_off": "0.38",
+  "total": "18022.00"
+}

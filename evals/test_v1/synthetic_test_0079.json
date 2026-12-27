@@ -1,0 +1,49 @@
+{
+  "supplier_gstin": "33LKLUF5229B1Z1",
+  "vendor_name": "Sabarmati Fasteners",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0079/794",
+  "invoice_date": "2026-10-12",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "12",
+      "unit_price": "881.94",
+      "taxable_value": "10583.28",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "10",
+      "unit_price": "109.06",
+      "taxable_value": "1090.60",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "3",
+      "unit_price": "306.55",
+      "taxable_value": "919.65",
+      "tax_rate": "5"
+    },
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "12",
+      "unit_price": "380.94",
+      "taxable_value": "4571.28",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "17164.81",
+  "cgst": null,
+  "sgst": null,
+  "igst": "1594.28",
+  "cess": null,
+  "round_off": "-0.09",
+  "total": "18759.00"
+}

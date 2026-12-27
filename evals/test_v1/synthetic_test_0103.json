@@ -1,0 +1,33 @@
+{
+  "supplier_gstin": "36ASJTN5631B1ZO",
+  "vendor_name": "Zanskar Outdoor Equipment",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0103/134",
+  "invoice_date": "2026-07-06",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "1",
+      "unit_price": "658.14",
+      "taxable_value": "658.14",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "10",
+      "unit_price": "683.45",
+      "taxable_value": "6834.50",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "7492.64",
+  "cgst": "230.10",
+  "sgst": "230.10",
+  "igst": null,
+  "cess": null,
+  "round_off": "0.16",
+  "total": "7953.00"
+}

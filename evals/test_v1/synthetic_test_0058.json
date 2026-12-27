@@ -1,0 +1,33 @@
+{
+  "supplier_gstin": "33EKFMH4469F1ZC",
+  "vendor_name": "Sabarmati Fasteners",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0058/482",
+  "invoice_date": "2026-08-21",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "4",
+      "unit_price": "458.07",
+      "taxable_value": "1832.28",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "10",
+      "unit_price": "595.66",
+      "taxable_value": "5956.60",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "7788.88",
+  "cgst": null,
+  "sgst": null,
+  "igst": "627.64",
+  "cess": null,
+  "round_off": "0.48",
+  "total": "8417.00"
+}

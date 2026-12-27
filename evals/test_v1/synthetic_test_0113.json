@@ -1,0 +1,41 @@
+{
+  "supplier_gstin": "36XBJJZ5242G1ZZ",
+  "vendor_name": "Periyar Plastic Industries",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0113/224",
+  "invoice_date": "2026-08-08",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "4",
+      "unit_price": "186.68",
+      "taxable_value": "746.72",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "11",
+      "unit_price": "760.72",
+      "taxable_value": "8367.92",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "11",
+      "unit_price": "669.12",
+      "taxable_value": "7360.32",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "16474.96",
+  "cgst": "890.29",
+  "sgst": "890.29",
+  "igst": null,
+  "cess": null,
+  "round_off": "0.46",
+  "total": "18256.00"
+}

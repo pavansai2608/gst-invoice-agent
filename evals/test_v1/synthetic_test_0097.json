@@ -1,0 +1,25 @@
+{
+  "supplier_gstin": "36YHGCR2954H1Z5",
+  "vendor_name": "Sabarmati Fasteners",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0097/141",
+  "invoice_date": "2026-05-30",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "20",
+      "unit_price": "649.93",
+      "taxable_value": "12998.60",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "12998.60",
+  "cgst": "324.97",
+  "sgst": "324.97",
+  "igst": null,
+  "cess": null,
+  "round_off": "0.46",
+  "total": "13649.00"
+}

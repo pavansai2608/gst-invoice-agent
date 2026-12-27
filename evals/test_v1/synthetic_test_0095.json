@@ -1,0 +1,41 @@
+{
+  "supplier_gstin": "36ESNUC2705B1ZW",
+  "vendor_name": "Himalaya Scientific Co",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0095/886",
+  "invoice_date": "2025-10-22",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "20",
+      "unit_price": "844.28",
+      "taxable_value": "16885.60",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "11",
+      "unit_price": "304.97",
+      "taxable_value": "3354.67",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "14",
+      "unit_price": "780.20",
+      "taxable_value": "10922.80",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "31163.07",
+  "cgst": "779.08",
+  "sgst": "779.08",
+  "igst": null,
+  "cess": null,
+  "round_off": "-0.23",
+  "total": "32721.00"
+}

@@ -1,0 +1,25 @@
+{
+  "supplier_gstin": "27VFMHP9550B1Z3",
+  "vendor_name": "Zanskar Outdoor Equipment",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0111/800",
+  "invoice_date": "2026-02-27",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "8",
+      "unit_price": "240.76",
+      "taxable_value": "1926.08",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "1926.08",
+  "cgst": null,
+  "sgst": null,
+  "igst": "96.30",
+  "cess": null,
+  "round_off": "-0.38",
+  "total": "2022.00"
+}
