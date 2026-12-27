@@ -41,6 +41,7 @@ class Outcome:
     provider: str
     model: str
     calls: list[Call]
+    reads_file: bool
 
 
 def cost_usd(settings: Settings, provider: str, completion: Completion) -> Decimal:
@@ -121,7 +122,7 @@ def run(
         cached = session.get(LlmCache, key) if session else None
         if cached:
             data = InvoiceData.model_validate_json(cached.response)
-            return Outcome(data, provider.name, provider.model, calls)
+            return Outcome(data, provider.name, provider.model, calls, provider.reads_file)
         for attempt in range(settings.llm_max_retries + 1):
             if len(calls) >= settings.llm_max_steps:
                 errors.append("Step limit reached.")
@@ -145,5 +146,5 @@ def run(
                         response=raw,
                     )
                 )
-            return Outcome(data, provider.name, provider.model, calls)
+            return Outcome(data, provider.name, provider.model, calls, provider.reads_file)
     raise ProviderError(" ".join(errors) or "No provider is configured.", retryable=False)

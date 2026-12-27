@@ -35,3 +35,6 @@
 - **Third-party answer keys are compared by value.** They format amounts and names differently from
   ours, so the public set ignores number formatting and capital letters in vendor names. The frozen
   test set is compared exactly.
+- **A text-only read is never auto-approved.** With only the text, 2 of 91 auto-approved test
+  invoices were wrong; with the original file, none. The cost is manual checking while the backup
+  model is in use.

@@ -57,6 +57,7 @@ Checks run in plain Python: GSTIN format and check digit, CGST+SGST versus IGST 
 line, tax and total arithmetic, GST rate by invoice date, buyer is our `COMPANY_GSTIN`, and
 duplicates by vendor, invoice number and financial year. An invoice is `approved` only with no
 failed check and enough confidence in every field; otherwise it is `needs_review` with reasons.
+A read by a model that sees only the text (the Groq backup) always goes to review.
 
 ## Review screen
 
