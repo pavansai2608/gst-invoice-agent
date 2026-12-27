@@ -41,3 +41,6 @@
 - **The local model is told the field names in its prompt.** Gemini and Groq get the schema through
   their APIs. Qwen will use the same prompt before and after fine-tuning.
 - **4-bit base model (QLoRA).** It is the path Unsloth's own notebook uses and fits a free T4.
+- **A text-only read is never auto-approved.** With only the text, 2 of 91 auto-approved test
+  invoices were wrong; with the original file, none. The cost is manual checking while the backup
+  model is in use.

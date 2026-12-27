@@ -35,6 +35,7 @@ class Completion:
 class Provider(Protocol):
     name: str
     model: str
+    reads_file: bool  # False: it sees only the extracted text, so a person must check
 
     def extract(self, document: Document) -> Completion: ...
 
@@ -43,6 +44,7 @@ class GeminiProvider:
     """Reads the original PDF or image."""
 
     name = "gemini"
+    reads_file = True
 
     def __init__(self, settings: Settings) -> None:
         self.model = settings.gemini_model
@@ -93,6 +95,7 @@ class GroqProvider:
     """Reads the extracted text only."""
 
     name = "groq"
+    reads_file = False
 
     def __init__(self, settings: Settings) -> None:
         self.model = settings.groq_model

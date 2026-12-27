@@ -18,9 +18,13 @@ def check(
     data: InvoiceData,
     document_text: str | None,
     settings: Settings,
+    text_only: bool = False,
 ) -> Result:
     """Validate, look for duplicates and store the outcome on the record."""
     result = validate(data, document_text, settings.company_gstin, settings.rounding_tolerance)
+    if text_only:
+        message = "Read from the text only, not the original file. Check it against the document."
+        result.issues.append(Issue("document", "text_only", message))
     invoice.dedupe_key = dedupe_key(data)
     if invoice.dedupe_key:
         with session.no_autoflush:

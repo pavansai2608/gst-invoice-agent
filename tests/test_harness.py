@@ -17,6 +17,8 @@ DOCUMENT = Document(b"%PDF-", "application/pdf", "text")
 class Scripted:
     """Returns or raises the next item on each call."""
 
+    reads_file = True
+
     def __init__(self, name, *script):
         self.name, self.model = name, f"{name}-model"
         self.script, self.calls = list(script), 0

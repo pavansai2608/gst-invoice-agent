@@ -47,7 +47,8 @@ def process_invoice(
     except ProviderError as error:
         invoice.status, invoice.error = FAILED, str(error)
     else:
-        check(session, invoice, outcome.data, document.text, settings)
+        text_only = not outcome.reads_file
+        check(session, invoice, outcome.data, document.text, settings, text_only)
         invoice.extraction = outcome.data.model_dump(mode="json")
         invoice.provider, invoice.model, invoice.error = outcome.provider, outcome.model, None
 

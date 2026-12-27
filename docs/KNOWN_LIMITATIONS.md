@@ -10,7 +10,8 @@
 - Groq receives OCR text only, so scans are only as good as the OCR.
 - Text-only extraction can auto-approve a wrong invoice. On the 120-invoice synthetic test set, a
   model given only the text (Gemini) got 2 of 91 auto-approved invoices wrong; given the original
-  file it got none wrong. The Groq fallback also reads only text and has not been measured.
+  file it got none wrong. So the app sends every text-only read (the Groq fallback, or Groq as
+  the main provider) to review. Groq itself has not been measured.
 - On 20 third-party synthetic invoice images read through OCR, all 6 auto-approved invoices had a
   mistake in line details or place of supply. The rules do not check descriptions or HSN codes, so a
   misread there passes.
