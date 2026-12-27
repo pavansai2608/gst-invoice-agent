@@ -13,7 +13,8 @@ from tests.test_invoices import make_label
 
 
 def answer(text: str) -> dict:
-    return {"file": "a.pdf", "date": "2026-12-27", "model": "m", "seconds": 36, "answer": text}
+    record = {"file": "a.pdf", "date": "2026-12-27", "model": "m", "gpu": "T4"}
+    return record | {"seconds": 36, "answer": text}
 
 
 def test_prompts_hold_the_text_but_never_the_answer(tmp_path):

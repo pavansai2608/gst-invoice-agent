@@ -167,6 +167,12 @@ def report(threshold: float) -> str:
         "| Wrong auto-approvals | Median seconds | USD per invoice |",
         "|---|---|---|---|---|---|---|---|",
     ]
+    if any(RESULTS.glob("*qwen*.jsonl")):
+        lines[7:7] = [
+            "Qwen rows: time is answer generation on the named GPU, without reading the file, and",
+            "cost is that time at the on-demand price in `evals/score_predictions.py` (no idle",
+            "time). Gemini times include the network; its cost is the list price per token.",
+        ]
     details = []
     for path in sorted(RESULTS.glob("*.jsonl")):
         records = load_records(path)
@@ -179,6 +185,8 @@ def report(threshold: float) -> str:
             f"| {s['seconds']:.1f} | {s['cost_per_invoice']:.5f} |"
         )
         models = ", ".join(sorted({r["model"] for r in records}))
+        gpus = ", ".join(sorted({r["gpu"] for r in records if "gpu" in r}))
+        models += f" on {gpus}" if gpus else ""
         dates = sorted({r["date"] for r in records})
         weak = {k: v for k, v in field_accuracy(records).items() if v < 1}
         details.append(

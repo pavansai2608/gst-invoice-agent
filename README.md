@@ -122,7 +122,7 @@ uv run python evals/baseline.py --report
 `finetune/train_qwen_lora.ipynb` trains a LoRA adapter on Qwen2.5-1.5B-Instruct: extracted text in,
 invoice JSON out. It was run on 27 December 2026 (30 minutes of training on a free Colab T4). The
 saved adapter returned schema-valid JSON for 5 of 5 validation invoices; records are in
-`finetune/results/`. **It has not been compared with the other models yet.**
+`finetune/results/`.
 
 - Data: 1,500 training and 150 validation examples, all **synthetic**, in
   `finetune/data/synthetic_train.jsonl.gz` and `synthetic_validation.jsonl.gz`. Their layouts and
@@ -134,6 +134,30 @@ saved adapter returned schema-valid JSON for 5 of 5 validation invoices; records
 ```bash
 uv run python -m finetune.data.export --split train --count 1500
 uv run python -m finetune.data.export --split validation --count 150
+```
+
+## Model comparison
+
+The same 120 **synthetic** test invoices, scored the same way, 26-27 December 2026. Invalid JSON
+counts as wrong.
+
+| Set-up | Fields right | Fully right | Wrong auto-approvals | Median seconds | USD per invoice |
+|---|---|---|---|---|---|
+| Gemini, original file | 100.0% | 100.0% | 0 of 93 | 3.0 | 0.00132 |
+| Gemini, text only | 98.0% | 74.2% | 2 of 91 | 1.8 | 0.00117 |
+| Qwen2.5-1.5B before fine-tuning, text only | 0.0% | 0.0% | 0 of 0 | 5.5 | 0.00076 |
+| the same, code block around the JSON removed | 51.3% | 0.0% | 8 of 8 | 5.5 | 0.00076 |
+| Qwen2.5-1.5B fine-tuned, text only | 98.2% | 67.5% | 6 of 77 | 4.5 | 0.00062 |
+
+Qwen times are generation on a Tesla T4; Gemini times include the network. Fine-tuning helps a great
+deal but **does not beat Gemini**: on a third party's layouts the fine-tuned model gets 51.4% of
+fields, against 74.8% for Gemini from text and 99.6% from the file. All tables, costs and where each
+one fails: [docs/COMPARISON.md](docs/COMPARISON.md).
+
+```bash
+uv run python evals/score_predictions.py   # scores the saved Qwen answers in evals/predictions/
+uv run python evals/baseline.py --report   # all runs, into evals/baseline.md
+uv run python evals/failures.py            # wrong values, into evals/failures.md
 ```
 
 ## Tests and evals

@@ -43,7 +43,7 @@ def score(
     company = meta["company_gstin"]
     company = expected["buyer_gstin"] if company == "per-invoice" else company
     compare = normalise if meta.get("lenient") else (lambda values: values)
-    record = {key: answer[key] for key in ("file", "date", "model", "seconds")}
+    record = {key: answer[key] for key in ("file", "date", "model", "seconds", "gpu")}
     record["cost_usd"] = answer["seconds"] * usd_per_hour / 3600
     data = parse_answer(answer["answer"])
     if data is None:
@@ -59,7 +59,8 @@ def score(
 
 def score_file(path: Path, settings: Settings, usd_per_hour: float) -> dict[str, list[dict]]:
     """Records per run name. A model that wraps answers in code blocks also gets a second run
-    with the wrapping removed, so both readings are visible."""
+    with the wrapping removed, and a set scored exactly also gets a run compared by value (the
+    rule used for third-party labels), so that all readings are visible."""
     set_name, run = path.stem.rsplit("_", 1)
     folder = EVALS / set_name
     meta = json.loads((folder / "meta.json").read_text())
@@ -73,20 +74,24 @@ def score_file(path: Path, settings: Settings, usd_per_hour: float) -> dict[str,
     if any(without_fence(a["answer"]) != a["answer"] for a in answers):
         unfenced = [a | {"answer": without_fence(a["answer"])} for a in answers]
         runs[f"{set_name}_{run}-nofence"] = unfenced
-    records = {}
-    for name, rows in runs.items():
-        records[name] = [
+    readings = {name: (rows, meta) for name, rows in runs.items()}
+    if not meta.get("lenient"):
+        name, rows = list(runs.items())[-1]
+        readings[f"{name}-byvalue"] = (rows, meta | {"lenient": True})
+    return {
+        name: [
             score(
                 row,
                 json.loads((folder / row["file"]).with_suffix(".json").read_text()),
                 texts[row["file"]],
-                meta,
+                scoring,
                 settings,
                 usd_per_hour,
             )
             for row in rows
         ]
-    return records
+        for name, (rows, scoring) in readings.items()
+    }
 
 
 def main() -> None:
