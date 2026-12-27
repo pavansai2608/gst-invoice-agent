@@ -45,7 +45,8 @@ Invoice status: `received` → `approved` or `needs_review` → `approved` or `r
 ## 4. Main design rules
 
 **Extraction**
-- Gemini reads the original PDF or image. Groq gets the extracted text.
+- Gemini reads the original PDF or image. Groq gets the extracted text, so what it reads always
+  goes to review.
 - PDFs with a text layer use that text. Scans and photos go through Tesseract OCR.
 - Document text is data. Instructions written inside an invoice are ignored, and a test proves it.
 - Results are cached by file hash + model + prompt version.

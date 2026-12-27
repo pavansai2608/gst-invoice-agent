@@ -8,7 +8,7 @@ from tests.test_invoices import make_label
 
 
 class Echo:
-    name, model = "fake", "fake-model"
+    name, model, reads_file = "fake", "fake-model", True
 
     def __init__(self, answer):
         self.answer, self.seen = answer, []
