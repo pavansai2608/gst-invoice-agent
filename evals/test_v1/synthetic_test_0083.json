@@ -1,0 +1,41 @@
+{
+  "supplier_gstin": "29WTJHK4919G1Z8",
+  "vendor_name": "Brahmaputra Agro Inputs",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0083/187",
+  "invoice_date": "2026-08-31",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "3",
+      "unit_price": "348.03",
+      "taxable_value": "1044.09",
+      "tax_rate": "5"
+    },
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "7",
+      "unit_price": "661.38",
+      "taxable_value": "4629.66",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "20",
+      "unit_price": "667.24",
+      "taxable_value": "13344.80",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "19018.55",
+  "cgst": null,
+  "sgst": null,
+  "igst": "2685.75",
+  "cess": null,
+  "round_off": "-0.30",
+  "total": "21704.00"
+}

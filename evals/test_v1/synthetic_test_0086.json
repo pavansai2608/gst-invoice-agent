@@ -1,0 +1,33 @@
+{
+  "supplier_gstin": "27FNRJC6179B1Z2",
+  "vendor_name": "Periyar Plastic Industries",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0086/942",
+  "invoice_date": "2026-05-29",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "1",
+      "unit_price": "286.22",
+      "taxable_value": "286.22",
+      "tax_rate": "18"
+    },
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "8",
+      "unit_price": "347.11",
+      "taxable_value": "2776.88",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "3063.10",
+  "cgst": null,
+  "sgst": null,
+  "igst": "551.36",
+  "cess": null,
+  "round_off": "-0.46",
+  "total": "3614.00"
+}

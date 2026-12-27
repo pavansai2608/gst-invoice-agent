@@ -1,0 +1,33 @@
+{
+  "supplier_gstin": "29LEBYT6292D1ZE",
+  "vendor_name": "Himalaya Scientific Co",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0065/767",
+  "invoice_date": "2026-01-16",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "15",
+      "unit_price": "143.70",
+      "taxable_value": "2155.50",
+      "tax_rate": "5"
+    },
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "8",
+      "unit_price": "278.16",
+      "taxable_value": "2225.28",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "4380.78",
+  "cgst": null,
+  "sgst": null,
+  "igst": "219.04",
+  "cess": null,
+  "round_off": "0.18",
+  "total": "4600.00"
+}

@@ -1,0 +1,25 @@
+{
+  "supplier_gstin": "29GZYTY7990F1ZJ",
+  "vendor_name": "Tungabhadra Pipes and Fittings",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0061/359",
+  "invoice_date": "2025-11-09",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "4",
+      "unit_price": "220.13",
+      "taxable_value": "880.52",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "880.52",
+  "cgst": null,
+  "sgst": null,
+  "igst": "44.03",
+  "cess": null,
+  "round_off": "0.45",
+  "total": "925.00"
+}

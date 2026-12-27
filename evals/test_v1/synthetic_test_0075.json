@@ -1,0 +1,25 @@
+{
+  "supplier_gstin": "29TXMXP7885H1ZH",
+  "vendor_name": "Zanskar Outdoor Equipment",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0075/339",
+  "invoice_date": "2026-11-25",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "2",
+      "unit_price": "296.97",
+      "taxable_value": "593.94",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "593.94",
+  "cgst": null,
+  "sgst": null,
+  "igst": "106.91",
+  "cess": null,
+  "round_off": "0.15",
+  "total": "701.00"
+}

@@ -1,0 +1,49 @@
+{
+  "supplier_gstin": "33RKSCJ7811A1ZN",
+  "vendor_name": "Zanskar Outdoor Equipment",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0106/691",
+  "invoice_date": "2026-06-01",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "19",
+      "unit_price": "801.56",
+      "taxable_value": "15229.64",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "1",
+      "unit_price": "88.70",
+      "taxable_value": "88.70",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "13",
+      "unit_price": "471.03",
+      "taxable_value": "6123.39",
+      "tax_rate": "5"
+    },
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "20",
+      "unit_price": "281.65",
+      "taxable_value": "5633.00",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "27074.73",
+  "cgst": null,
+  "sgst": null,
+  "igst": "3333.59",
+  "cess": null,
+  "round_off": "-0.32",
+  "total": "30408.00"
+}

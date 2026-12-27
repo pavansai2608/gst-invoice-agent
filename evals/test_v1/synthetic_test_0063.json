@@ -1,0 +1,25 @@
+{
+  "supplier_gstin": "29FHNKL1512A1ZV",
+  "vendor_name": "Musi Electrical Stores",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0063/127",
+  "invoice_date": "2026-10-17",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "3",
+      "unit_price": "815.05",
+      "taxable_value": "2445.15",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "2445.15",
+  "cgst": null,
+  "sgst": null,
+  "igst": "122.26",
+  "cess": null,
+  "round_off": "-0.41",
+  "total": "2567.00"
+}

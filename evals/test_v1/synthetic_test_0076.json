@@ -1,0 +1,41 @@
+{
+  "supplier_gstin": "27WAFFW7386B1ZA",
+  "vendor_name": "Ravi Medical Disposables",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0076/945",
+  "invoice_date": "2026-11-07",
+  "place_of_supply": "36 - Telangana",
+  "line_items": [
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "5",
+      "unit_price": "259.58",
+      "taxable_value": "1297.90",
+      "tax_rate": "5"
+    },
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "6",
+      "unit_price": "220.96",
+      "taxable_value": "1325.76",
+      "tax_rate": "5"
+    },
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "3",
+      "unit_price": "435.14",
+      "taxable_value": "1305.42",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "3929.08",
+  "cgst": null,
+  "sgst": null,
+  "igst": "366.16",
+  "cess": null,
+  "round_off": "-0.24",
+  "total": "4295.00"
+}

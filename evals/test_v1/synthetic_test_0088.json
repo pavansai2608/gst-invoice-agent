@@ -1,0 +1,49 @@
+{
+  "supplier_gstin": "29KJAYJ8335B1ZN",
+  "vendor_name": "Ravi Medical Disposables",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0088/801",
+  "invoice_date": "2026-11-18",
+  "place_of_supply": "36 - Telangana",
+  "line_items": [
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "9",
+      "unit_price": "597.73",
+      "taxable_value": "5379.57",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "18",
+      "unit_price": "715.86",
+      "taxable_value": "12885.48",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "15",
+      "unit_price": "638.34",
+      "taxable_value": "9575.10",
+      "tax_rate": "18"
+    },
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "1",
+      "unit_price": "324.52",
+      "taxable_value": "324.52",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "28164.67",
+  "cgst": null,
+  "sgst": null,
+  "igst": "4328.11",
+  "cess": null,
+  "round_off": "0.22",
+  "total": "32493.00"
+}

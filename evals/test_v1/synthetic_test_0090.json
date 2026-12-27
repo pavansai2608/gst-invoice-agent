@@ -1,0 +1,41 @@
+{
+  "supplier_gstin": "33PAZKM9290E1ZY",
+  "vendor_name": "Sabarmati Fasteners",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0090/998",
+  "invoice_date": "2025-12-19",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "6",
+      "unit_price": "752.60",
+      "taxable_value": "4515.60",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "10",
+      "unit_price": "765.82",
+      "taxable_value": "7658.20",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "9",
+      "unit_price": "638.68",
+      "taxable_value": "5748.12",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "17921.92",
+  "cgst": null,
+  "sgst": null,
+  "igst": "2478.69",
+  "cess": null,
+  "round_off": "0.39",
+  "total": "20401.00"
+}

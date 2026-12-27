@@ -1,0 +1,25 @@
+{
+  "supplier_gstin": "36UNKRR3293A1Z9",
+  "vendor_name": "Tungabhadra Pipes and Fittings",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0016/489",
+  "invoice_date": "2025-10-16",
+  "place_of_supply": "36 - Telangana",
+  "line_items": [
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "3",
+      "unit_price": "57.25",
+      "taxable_value": "171.75",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "171.75",
+  "cgst": "4.29",
+  "sgst": "4.29",
+  "igst": null,
+  "cess": null,
+  "round_off": "-0.33",
+  "total": "180.00"
+}

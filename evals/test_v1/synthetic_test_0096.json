@@ -1,0 +1,33 @@
+{
+  "supplier_gstin": "29TNXMM0606E1ZG",
+  "vendor_name": "Sabarmati Fasteners",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0096/801",
+  "invoice_date": "2026-11-20",
+  "place_of_supply": "36 - Telangana",
+  "line_items": [
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "3",
+      "unit_price": "834.39",
+      "taxable_value": "2503.17",
+      "tax_rate": "5"
+    },
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "11",
+      "unit_price": "538.12",
+      "taxable_value": "5919.32",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "8422.49",
+  "cgst": null,
+  "sgst": null,
+  "igst": "421.12",
+  "cess": null,
+  "round_off": "0.39",
+  "total": "8844.00"
+}

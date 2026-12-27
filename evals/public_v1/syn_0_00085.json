@@ -1,0 +1,49 @@
+{
+  "supplier_gstin": "29WSWFZ1708O2ZF",
+  "vendor_name": "Balaji Suppliers",
+  "buyer_gstin": "29NOAFH3663K1ZZ",
+  "invoice_number": "TI-1681",
+  "invoice_date": "2026-01-31",
+  "place_of_supply": "Karnataka (29)",
+  "line_items": [
+    {
+      "description": "Refined Sunflower Oil 15L",
+      "hsn_sac": "1512",
+      "quantity": "3.0",
+      "unit_price": "2253.0",
+      "taxable_value": "6759.0",
+      "tax_rate": "5.0"
+    },
+    {
+      "description": "A4 Copier Paper 75 GSM",
+      "hsn_sac": "4802",
+      "quantity": "6.0",
+      "unit_price": "266.0",
+      "taxable_value": "1596.0",
+      "tax_rate": "18.0"
+    },
+    {
+      "description": "Basmati Rice 25kg Bag",
+      "hsn_sac": "1006",
+      "quantity": "3.0",
+      "unit_price": "1740.85",
+      "taxable_value": "5222.55",
+      "tax_rate": "5.0"
+    },
+    {
+      "description": "TMT Steel Bar 12mm",
+      "hsn_sac": "7214",
+      "quantity": "12.0",
+      "unit_price": "75.0",
+      "taxable_value": "900.0",
+      "tax_rate": "18.0"
+    }
+  ],
+  "taxable_value": "14477.55",
+  "cgst": "524.17",
+  "sgst": "524.17",
+  "igst": "0.0",
+  "cess": null,
+  "round_off": "0.11",
+  "total": "15526.0"
+}

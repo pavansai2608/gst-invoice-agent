@@ -1,0 +1,33 @@
+{
+  "supplier_gstin": "36ZABLH8426H1ZB",
+  "vendor_name": "Brahmaputra Agro Inputs",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0048/124",
+  "invoice_date": "2026-06-23",
+  "place_of_supply": "36 - Telangana",
+  "line_items": [
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "15",
+      "unit_price": "40.27",
+      "taxable_value": "604.05",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "1",
+      "unit_price": "104.86",
+      "taxable_value": "104.86",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "708.91",
+  "cgst": "24.54",
+  "sgst": "24.54",
+  "igst": null,
+  "cess": null,
+  "round_off": "0.01",
+  "total": "758.00"
+}

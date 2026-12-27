@@ -1,0 +1,49 @@
+{
+  "supplier_gstin": "29ZTUGU5130B1Z7",
+  "vendor_name": "Zanskar Outdoor Equipment",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0033/426",
+  "invoice_date": "2026-03-18",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "15",
+      "unit_price": "220.11",
+      "taxable_value": "3301.65",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "19",
+      "unit_price": "215.32",
+      "taxable_value": "4091.08",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "10",
+      "unit_price": "69.56",
+      "taxable_value": "695.60",
+      "tax_rate": "5"
+    },
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "13",
+      "unit_price": "197.50",
+      "taxable_value": "2567.50",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "10655.83",
+  "cgst": null,
+  "sgst": null,
+  "igst": "1827.62",
+  "cess": null,
+  "round_off": "-0.45",
+  "total": "12483.00"
+}

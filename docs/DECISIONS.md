@@ -29,3 +29,9 @@
 - **MCP over stdio, not a network port.** Only the program that starts the server can use it, so it
   needs no extra authentication.
 - **MCP reads files only from one inbox folder.** An agent could be talked into asking for any path.
+- **Confidence threshold stays at 0.8.** On the 150 validation invoices every field was right and
+  no threshold from 0.5 to 1.0 approved a wrong one, so the data gives no reason to move it. The test
+  and public sets were not used to choose it.
+- **Third-party answer keys are compared by value.** They format amounts and names differently from
+  ours, so the public set ignores number formatting and capital letters in vendor names. The frozen
+  test set is compared exactly.

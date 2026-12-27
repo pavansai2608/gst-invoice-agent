@@ -1,0 +1,49 @@
+{
+  "supplier_gstin": "36HJSNJ1803A1ZI",
+  "vendor_name": "Musi Electrical Stores",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0001/993",
+  "invoice_date": "2026-08-18",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "2",
+      "unit_price": "438.52",
+      "taxable_value": "877.04",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "7",
+      "unit_price": "106.80",
+      "taxable_value": "747.60",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "4",
+      "unit_price": "876.57",
+      "taxable_value": "3506.28",
+      "tax_rate": "18"
+    },
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "8",
+      "unit_price": "692.12",
+      "taxable_value": "5536.96",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "10667.88",
+  "cgst": "960.11",
+  "sgst": "960.11",
+  "igst": null,
+  "cess": null,
+  "round_off": "-0.10",
+  "total": "12588.00"
+}

@@ -1,0 +1,49 @@
+{
+  "supplier_gstin": "33PKZGF2558A1ZC",
+  "vendor_name": "Ravi Medical Disposables",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0114/569",
+  "invoice_date": "2026-07-16",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "14",
+      "unit_price": "587.20",
+      "taxable_value": "8220.80",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "5",
+      "unit_price": "125.95",
+      "taxable_value": "629.75",
+      "tax_rate": "18"
+    },
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "4",
+      "unit_price": "751.39",
+      "taxable_value": "3005.56",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "20",
+      "unit_price": "621.14",
+      "taxable_value": "12422.80",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "24278.91",
+  "cgst": null,
+  "sgst": null,
+  "igst": "1295.81",
+  "cess": null,
+  "round_off": "0.28",
+  "total": "25575.00"
+}

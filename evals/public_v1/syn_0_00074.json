@@ -1,0 +1,41 @@
+{
+  "supplier_gstin": "33GTZCX8876R1ZD",
+  "vendor_name": "Shree Corporation LLP",
+  "buyer_gstin": "33LWSPH4936F4ZZ",
+  "invoice_number": "TI-4317",
+  "invoice_date": "2026-02-03",
+  "place_of_supply": "Tamil Nadu (33)",
+  "line_items": [
+    {
+      "description": "Cotton Shirt",
+      "hsn_sac": "6205",
+      "quantity": "6.0",
+      "unit_price": "713.0",
+      "taxable_value": "4278.0",
+      "tax_rate": "5.0"
+    },
+    {
+      "description": "TMT Steel Bar 12mm",
+      "hsn_sac": "7214",
+      "quantity": "20.0",
+      "unit_price": "75.0",
+      "taxable_value": "1500.0",
+      "tax_rate": "18.0"
+    },
+    {
+      "description": "PVC Pipe 4 inch 6m",
+      "hsn_sac": "3917",
+      "quantity": "12.0",
+      "unit_price": "1000.62",
+      "taxable_value": "12007.44",
+      "tax_rate": "18.0"
+    }
+  ],
+  "taxable_value": "17785.44",
+  "cgst": "1322.62",
+  "sgst": "1322.62",
+  "igst": "0.0",
+  "cess": null,
+  "round_off": "0.32",
+  "total": "20431.0"
+}

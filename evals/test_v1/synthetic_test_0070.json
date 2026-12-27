@@ -1,0 +1,41 @@
+{
+  "supplier_gstin": "27JNRNZ9541B1Z7",
+  "vendor_name": "Periyar Plastic Industries",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0070/115",
+  "invoice_date": "2026-10-02",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "8",
+      "unit_price": "350.32",
+      "taxable_value": "2802.56",
+      "tax_rate": "5"
+    },
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "2",
+      "unit_price": "398.32",
+      "taxable_value": "796.64",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "16",
+      "unit_price": "791.45",
+      "taxable_value": "12663.20",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "16262.40",
+  "cgst": null,
+  "sgst": null,
+  "igst": "916.68",
+  "cess": null,
+  "round_off": "-0.08",
+  "total": "17179.00"
+}

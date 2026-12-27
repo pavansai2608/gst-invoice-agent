@@ -30,3 +30,7 @@ build/
 
 # Generated synthetic invoices (recreate with finetune/data/generate.py)
 finetune/data/out/
+
+# third-party sample images, fetched by evals/fetch_public.py
+evals/public_v1/*.png
+evals/public_v1/*.jpg

@@ -1,0 +1,49 @@
+{
+  "supplier_gstin": "33HSPCS0751U1ZD",
+  "vendor_name": "Bharat Industries",
+  "buyer_gstin": "24WDOFK9634M3ZT",
+  "invoice_number": "INV/25-26/0692",
+  "invoice_date": "2026-01-26",
+  "place_of_supply": "Gujarat (24)",
+  "line_items": [
+    {
+      "description": "Masala Tea 1kg",
+      "hsn_sac": "0902",
+      "quantity": "3.0",
+      "unit_price": "391.0",
+      "taxable_value": "1173.0",
+      "tax_rate": "5.0"
+    },
+    {
+      "description": "Refined Sunflower Oil 15L",
+      "hsn_sac": "1512",
+      "quantity": "10.0",
+      "unit_price": "1811.32",
+      "taxable_value": "18113.2",
+      "tax_rate": "5.0"
+    },
+    {
+      "description": "Laptop 14 inch i5",
+      "hsn_sac": "8471",
+      "quantity": "1.0",
+      "unit_price": "46835.55",
+      "taxable_value": "46835.55",
+      "tax_rate": "18.0"
+    },
+    {
+      "description": "Cotton Shirt",
+      "hsn_sac": "6205",
+      "quantity": "10.0",
+      "unit_price": "952.0",
+      "taxable_value": "9520.0",
+      "tax_rate": "5.0"
+    }
+  ],
+  "taxable_value": "75641.75",
+  "cgst": "0.0",
+  "sgst": "0.0",
+  "igst": "9870.71",
+  "cess": null,
+  "round_off": "-0.46",
+  "total": "85512.0"
+}

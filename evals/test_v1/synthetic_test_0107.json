@@ -1,0 +1,25 @@
+{
+  "supplier_gstin": "29KCGWH2164D1Z7",
+  "vendor_name": "Brahmaputra Agro Inputs",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0107/774",
+  "invoice_date": "2026-08-27",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "1",
+      "unit_price": "334.29",
+      "taxable_value": "334.29",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "334.29",
+  "cgst": null,
+  "sgst": null,
+  "igst": "16.71",
+  "cess": null,
+  "round_off": "0.00",
+  "total": "351.00"
+}

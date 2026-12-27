@@ -1,0 +1,41 @@
+{
+  "supplier_gstin": "33RLJLJ5385G1ZQ",
+  "vendor_name": "Brahmaputra Agro Inputs",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0071/861",
+  "invoice_date": "2026-04-09",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "17",
+      "unit_price": "741.71",
+      "taxable_value": "12609.07",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "4",
+      "unit_price": "385.26",
+      "taxable_value": "1541.04",
+      "tax_rate": "18"
+    },
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "17",
+      "unit_price": "462.96",
+      "taxable_value": "7870.32",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "22020.43",
+  "cgst": null,
+  "sgst": null,
+  "igst": "2940.54",
+  "cess": null,
+  "round_off": "0.03",
+  "total": "24961.00"
+}

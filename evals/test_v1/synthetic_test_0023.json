@@ -1,0 +1,41 @@
+{
+  "supplier_gstin": "33ARUYH4179C1Z6",
+  "vendor_name": "Zanskar Outdoor Equipment",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0023/674",
+  "invoice_date": "2026-03-31",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "19",
+      "unit_price": "197.40",
+      "taxable_value": "3750.60",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "3",
+      "unit_price": "493.02",
+      "taxable_value": "1479.06",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "6",
+      "unit_price": "597.30",
+      "taxable_value": "3583.80",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "8813.46",
+  "cgst": null,
+  "sgst": null,
+  "igst": "1394.15",
+  "cess": null,
+  "round_off": "0.39",
+  "total": "10208.00"
+}

@@ -1,0 +1,41 @@
+{
+  "supplier_gstin": "27NLMRE3389H1ZB",
+  "vendor_name": "Musi Electrical Stores",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0038/653",
+  "invoice_date": "2026-04-29",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "1",
+      "unit_price": "53.34",
+      "taxable_value": "53.34",
+      "tax_rate": "5"
+    },
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "1",
+      "unit_price": "743.35",
+      "taxable_value": "743.35",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "1",
+      "unit_price": "509.74",
+      "taxable_value": "509.74",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "1306.43",
+  "cgst": null,
+  "sgst": null,
+  "igst": "228.22",
+  "cess": null,
+  "round_off": "0.35",
+  "total": "1535.00"
+}

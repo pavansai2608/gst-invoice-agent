@@ -1,0 +1,41 @@
+{
+  "supplier_gstin": "29SUCAE6563H1ZV",
+  "vendor_name": "Sabarmati Fasteners",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0069/317",
+  "invoice_date": "2026-09-02",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "7",
+      "unit_price": "278.25",
+      "taxable_value": "1947.75",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "14",
+      "unit_price": "620.06",
+      "taxable_value": "8680.84",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "19",
+      "unit_price": "198.60",
+      "taxable_value": "3773.40",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "14401.99",
+  "cgst": null,
+  "sgst": null,
+  "igst": "1210.64",
+  "cess": null,
+  "round_off": "0.37",
+  "total": "15613.00"
+}

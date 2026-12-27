@@ -25,7 +25,8 @@ EVALS = ROOT / "evals"
 
 def field_matches(expected: dict, actual: dict | None) -> list[bool]:
     """One True or False per header field and per line-item field, exact match only."""
-    actual = actual or {}
+    if actual is None:  # no usable answer: nothing counts, not even fields meant to be empty
+        return [False] * len(field_matches(expected, expected))
     matches = [actual.get(k) == v for k, v in expected.items() if k != "line_items"]
     lines = actual.get("line_items") or []
     for index, line in enumerate(expected["line_items"]):

@@ -1,0 +1,65 @@
+{
+  "supplier_gstin": "19GNDFN3422W1ZN",
+  "vendor_name": "Navkar Stores",
+  "buyer_gstin": "33CKFCE3287T4Z8",
+  "invoice_number": "202526/03686",
+  "invoice_date": "2026-03-29",
+  "place_of_supply": "Tamil Nadu (33)",
+  "line_items": [
+    {
+      "description": "Cotton Shirt",
+      "hsn_sac": "6205",
+      "quantity": "3.0",
+      "unit_price": "542.17",
+      "taxable_value": "1626.51",
+      "tax_rate": "5.0"
+    },
+    {
+      "description": "A4 Copier Paper 75 GSM",
+      "hsn_sac": "4802",
+      "quantity": "1.0",
+      "unit_price": "291.0",
+      "taxable_value": "291.0",
+      "tax_rate": "18.0"
+    },
+    {
+      "description": "Laptop 14 inch i5",
+      "hsn_sac": "8471",
+      "quantity": "2.0",
+      "unit_price": "64612.0",
+      "taxable_value": "129224.0",
+      "tax_rate": "18.0"
+    },
+    {
+      "description": "Corrugated Carton Box",
+      "hsn_sac": "4819",
+      "quantity": "20.0",
+      "unit_price": "52.0",
+      "taxable_value": "1040.0",
+      "tax_rate": "5.0"
+    },
+    {
+      "description": "Leather Shoes",
+      "hsn_sac": "6403",
+      "quantity": "50.0",
+      "unit_price": "969.0",
+      "taxable_value": "48450.0",
+      "tax_rate": "5.0"
+    },
+    {
+      "description": "Paracetamol 500mg Strip",
+      "hsn_sac": "3004",
+      "quantity": "5.0",
+      "unit_price": "29.0",
+      "taxable_value": "145.0",
+      "tax_rate": "5.0"
+    }
+  ],
+  "taxable_value": "180776.51",
+  "cgst": "0.0",
+  "sgst": "0.0",
+  "igst": "25875.78",
+  "cess": null,
+  "round_off": "-0.29",
+  "total": "206652.0"
+}

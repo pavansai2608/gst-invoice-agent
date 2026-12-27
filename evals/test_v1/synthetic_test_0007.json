@@ -1,0 +1,33 @@
+{
+  "supplier_gstin": "29LRFAB5524C1ZR",
+  "vendor_name": "Musi Electrical Stores",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0007/853",
+  "invoice_date": "2026-02-07",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "6",
+      "unit_price": "563.31",
+      "taxable_value": "3379.86",
+      "tax_rate": "5"
+    },
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "5",
+      "unit_price": "650.74",
+      "taxable_value": "3253.70",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "6633.56",
+  "cgst": null,
+  "sgst": null,
+  "igst": "754.66",
+  "cess": null,
+  "round_off": "-0.22",
+  "total": "7388.00"
+}
