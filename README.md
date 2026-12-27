@@ -120,7 +120,9 @@ uv run python evals/baseline.py --report
 ## Fine-tuning
 
 `finetune/train_qwen_lora.ipynb` trains a LoRA adapter on Qwen2.5-1.5B-Instruct: extracted text in,
-invoice JSON out. **It has not been run yet, so there are no fine-tuned results.**
+invoice JSON out. It was run on 27 December 2026 (30 minutes of training on a free Colab T4). The
+saved adapter returned schema-valid JSON for 5 of 5 validation invoices; records are in
+`finetune/results/`. **It has not been compared with the other models yet.**
 
 - Data: 1,500 training and 150 validation examples, all **synthetic**, in
   `finetune/data/synthetic_train.jsonl.gz` and `synthetic_validation.jsonl.gz`. Their layouts and

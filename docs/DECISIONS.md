@@ -44,3 +44,5 @@
 - **A text-only read is never auto-approved.** With only the text, 2 of 91 auto-approved test
   invoices were wrong; with the original file, none. The cost is manual checking while the backup
   model is in use.
+- **Unsloth's default packing was left on.** It was found during the first run and changes how
+  examples are batched; the run's records say what was actually used.

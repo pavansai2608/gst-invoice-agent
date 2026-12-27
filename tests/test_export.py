@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 
@@ -56,6 +57,12 @@ def test_committed_data_has_nothing_from_the_test_set(split, count):
     }
     assert len(test_invoices) == 120
     assert not test_invoices & {identity(answer_of(row)) for row in rows}
+
+
+def test_the_recorded_run_used_the_committed_data():
+    settings = json.loads((ROOT / "finetune" / "results" / "training_settings.json").read_text())
+    for name, digest in settings["data_sha256"].items():
+        assert hashlib.sha256((DATA / name).read_bytes()).hexdigest() == digest, name
 
 
 @pytest.mark.parametrize("text", ["not json", '```json\n{"total": "1"}\n```', '{"total": "1"}'])

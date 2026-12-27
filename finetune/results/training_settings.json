@@ -1,0 +1,29 @@
+{
+  "model": "unsloth/Qwen2.5-1.5B-Instruct-bnb-4bit",
+  "seed": 3407,
+  "max_length": 4096,
+  "epochs": 3,
+  "batch_size": 4,
+  "gradient_accumulation_steps": 2,
+  "learning_rate": 0.0002,
+  "lora_r": 16,
+  "lora_alpha": 16,
+  "gpu": "Tesla T4",
+  "train_seconds": 1771.2396,
+  "train_loss": 0.004212950300679577,
+  "last_validation_loss": 0.008158128708600998,
+  "commit": "5645d0017ebd36f9d6d27d4354103f8eb39dc11c",
+  "data_sha256": {
+    "synthetic_train.jsonl.gz": "27d440eaf7e8e639e5f842633b243177d21358f346292e2d111dbaf612fbf04f",
+    "synthetic_validation.jsonl.gz": "9863c7d474c6e76a502177774023e6158492bfc4dbf74cb2aa39f534ca995ad7"
+  },
+  "versions": {
+    "unsloth": "2026.12.16",
+    "trl": "0.22.2",
+    "transformers": "4.57.6",
+    "torch": "2.14.1+cu130",
+    "peft": "0.22.0",
+    "bitsandbytes": "0.51.0",
+    "datasets": "4.3.0"
+  }
+}
