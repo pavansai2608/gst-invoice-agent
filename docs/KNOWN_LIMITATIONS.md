@@ -8,6 +8,13 @@
 - SEZ supplies, reverse charge, credit notes and e-invoice QR codes are not handled.
 - Extraction has only been tried on synthetic invoices, which are cleaner than real ones.
 - Groq receives OCR text only, so scans are only as good as the OCR.
+- Text-only extraction can auto-approve a wrong invoice. On the 120-invoice synthetic test set, a
+  model given only the text (Gemini) got 2 of 91 auto-approved invoices wrong; given the original
+  file it got none wrong. The Groq fallback also reads only text and has not been measured.
+- On 20 third-party synthetic invoice images read through OCR, all 6 auto-approved invoices had a
+  mistake in line details or place of supply. The rules do not check descriptions or HSN codes, so a
+  misread there passes.
+- No real business invoice has been evaluated.
 - Files are processed while the request waits. There is no queue.
 - The rate limit is per server process and resets on restart.
 - One business only. There is no tenant separation and there are no user accounts.
@@ -15,3 +22,5 @@
 - History does not record who made a change, as there are no user accounts.
 - A failed extraction cannot be typed in by hand; upload the file again to retry.
 - The MCP server is local only, and files must be copied into the inbox folder first.
+- A model call that passes its deadline is abandoned, not cancelled: it can still finish on the
+  provider's side and count against the quota.

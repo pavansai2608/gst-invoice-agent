@@ -81,6 +81,41 @@ Other agents can use the service through three tools: `process_invoice`, `get_in
 }
 ```
 
+## Results
+
+Gemini `gemini-3.5-flash-lite` on 120 **synthetic** invoices whose layouts and vendors are not used
+for training data, run 26-27 December 2026:
+
+| Input | Fields right | Invoices fully right | Sent to review | Wrong auto-approvals |
+|---|---|---|---|---|
+| Original file | 100.0% | 100.0% | 22.5% | 0 of 93 |
+| Extracted text only | 98.0% | 74.2% | 24.2% | 2 of 91 |
+
+On 20 **synthetic** invoice images made by a third party
+([Divya52/indian-gst-invoices](https://huggingface.co/datasets/Divya52/indian-gst-invoices),
+CC BY 4.0), run 27 December 2026:
+
+| Input | Fields right | Invoices fully right | Sent to review | Wrong auto-approvals |
+|---|---|---|---|---|
+| Original file | 99.6% | 95.0% | 65.0% | 0 of 7 |
+| OCR text only | 74.8% | 0.0% | 70.0% | 6 of 6 |
+
+With OCR text only, every auto-approved invoice had a mistake: in line details (description, HSN,
+quantity, unit price) or place of supply. Totals, taxes and GSTINs were right on those six.
+
+The pass marks (at least 90% of fields, no wrong auto-approval on the 120 invoices) are met with the
+original file, which is what the app sends to Gemini, and **not met** with text only. Synthetic invoices are far cleaner
+than real ones, so do not read 100% as real-world accuracy. All runs: `evals/baseline.md`.
+
+```bash
+uv run python evals/baseline.py --set evals/test_v1 --provider gemini --input file --rpm 12
+uv run python evals/baseline.py --set evals/test_v1 --provider gemini --input text --rpm 12
+uv run python evals/fetch_public.py   # once, for the third-party images
+uv run python evals/baseline.py --set evals/public_v1 --provider gemini --input file --rpm 12
+uv run python evals/baseline.py --set evals/public_v1 --provider gemini --input text --rpm 12
+uv run python evals/baseline.py --report
+```
+
 ## Tests and evals
 
 ```bash
