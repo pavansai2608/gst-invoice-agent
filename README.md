@@ -116,6 +116,23 @@ uv run python evals/baseline.py --set evals/public_v1 --provider gemini --input 
 uv run python evals/baseline.py --report
 ```
 
+## Fine-tuning
+
+`finetune/train_qwen_lora.ipynb` trains a LoRA adapter on Qwen2.5-1.5B-Instruct: extracted text in,
+invoice JSON out. **It has not been run yet, so there are no fine-tuned results.**
+
+- Data: 1,500 training and 150 validation examples, all **synthetic**, in
+  `finetune/data/synthetic_train.jsonl.gz` and `synthetic_validation.jsonl.gz`. Their layouts and
+  vendors differ from the test set's.
+- Run: open the notebook in Google Colab, choose a T4 GPU and "Run all". It saves the adapter, the
+  settings, the seed and the loss curve, then loads the adapter in a new process.
+- Rebuild the data (needs Tesseract):
+
+```bash
+uv run python -m finetune.data.export --split train --count 1500
+uv run python -m finetune.data.export --split validation --count 150
+```
+
 ## Tests and evals
 
 ```bash

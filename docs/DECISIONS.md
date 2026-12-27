@@ -35,3 +35,9 @@
 - **Third-party answer keys are compared by value.** They format amounts and names differently from
   ours, so the public set ignores number formatting and capital letters in vendor names. The frozen
   test set is compared exactly.
+- **Training text is built here and committed.** It is made by the app's own text reading and the
+  same Tesseract version as the baseline runs, so the models in the comparison see the same kind of
+  text. Colab then only trains. The two files are small (about 300 KB compressed).
+- **The local model is told the field names in its prompt.** Gemini and Groq get the schema through
+  their APIs. Qwen will use the same prompt before and after fine-tuning.
+- **4-bit base model (QLoRA).** It is the path Unsloth's own notebook uses and fits a free T4.
