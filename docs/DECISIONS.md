@@ -52,3 +52,6 @@
   rerun without a GPU.
 - **Gemini stays the extractor.** The fine-tuned model does not beat it (docs/COMPARISON.md), so it
   is not wired into the app.
+- **Deployment plan: one small arm64 instance with a managed database.** The app has one business as
+  its user and keeps files in Postgres, so one instance plus RDS with automated backups is enough. The
+  review screen has no sign-in, so it is either not published or put behind the proxy's password.

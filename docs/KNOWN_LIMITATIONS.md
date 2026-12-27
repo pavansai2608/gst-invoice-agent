@@ -26,7 +26,9 @@
   so a later run may differ. The versions used are saved with the results.
 - The trained adapter is not stored in the repository.
 - Files are processed while the request waits. There is no queue.
-- The rate limit is per server process and resets on restart.
+- The rate limit is per server process and resets on restart. Behind a proxy all callers share it
+  unless `FORWARDED_ALLOW_IPS` names the proxy (docs/DEPLOYMENT.md).
+- The AWS notes have not been tried on AWS, and their cost figures are rough.
 - One business only. There is no tenant separation and there are no user accounts.
 - The review screen has no sign-in. It is bound to this computer only and must not be exposed.
 - History does not record who made a change, as there are no user accounts.
