@@ -159,14 +159,15 @@ def _confidence(data: InvoiceData, text: str | None, issues: list[Issue]) -> dic
             scores[field] = MISSING if absent_matters else CONFIRMED
         elif field in failed:
             scores[field] = FAILED_RULE
-        elif document is None or field == "line_items" or _printed(document, field, value):
+        elif document is None or field == "line_items" or printed(document, field, value):
             scores[field] = CONFIRMED
         else:
             scores[field] = NOT_IN_DOCUMENT
     return scores
 
 
-def _printed(document: DocumentText, field: str, value: object) -> bool:
+def printed(document: DocumentText, field: str, value: object) -> bool:
+    """Can the value be found in the document text?"""
     if isinstance(value, date):
         return document.has_date(value)
     if isinstance(value, Decimal):

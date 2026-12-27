@@ -16,6 +16,12 @@
   mistake in line details or place of supply. The rules do not check descriptions or HSN codes, so a
   misread there passes.
 - No real business invoice has been evaluated.
+- No rule checks that the supplier's GSTIN differs from ours. In the model comparison one answer gave
+  our own GSTIN as the supplier's and passed every rule.
+- A quantity or unit price read too high passes the line check, because a line value below
+  quantity x price is treated as a discount.
+- The fine-tuned local model is not used by the app. It is weak on layouts unlike the generator's
+  (51.4% of fields on third-party images).
 - The fine-tuning notebook's package versions are only partly pinned (as in Unsloth's notebook),
   so a later run may differ. The versions used are saved with the results.
 - The trained adapter is not stored in the repository.
