@@ -1,5 +1,6 @@
 import json
 import logging
+import threading
 from decimal import Decimal
 
 import pytest
@@ -69,3 +70,18 @@ def test_each_call_is_logged_with_tokens_and_cost(caplog):
     line = next(r.getMessage() for r in caplog.records if "llm_call" in r.getMessage())
     for part in ("ms=", "input_tokens=1000", "output_tokens=200", "cost_usd=0.000800"):
         assert part in line
+
+
+def test_a_call_past_the_deadline_is_abandoned_and_the_fallback_used():
+    release = threading.Event()
+
+    class Hanging(Scripted):
+        def extract(self, document):
+            release.wait(10)
+            return Completion(GOOD)
+
+    settings = get_settings().model_copy(update={"llm_timeout_seconds": 0.05, "llm_max_retries": 0})
+    outcome = harness.run([Hanging("gemini"), Scripted("groq", GOOD)], DOCUMENT, "h", settings)
+    release.set()
+    assert outcome.provider == "groq"
+    assert [call.ok for call in outcome.calls] == [False, True]

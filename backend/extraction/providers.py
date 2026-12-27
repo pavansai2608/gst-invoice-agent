@@ -5,6 +5,7 @@ from typing import Protocol
 
 import groq
 import httpx
+import httpx2
 from google import genai
 from google.genai import errors, types
 
@@ -71,7 +72,7 @@ class GeminiProvider:
                         max_output_tokens=self._max_tokens,
                     ),
                 )
-        except (errors.APIError, httpx.HTTPError) as error:
+        except (errors.APIError, httpx.HTTPError, httpx2.HTTPError) as error:
             code = getattr(error, "code", None)
             raise ProviderError(
                 f"Gemini call failed: {type(error).__name__} {code or ''}".strip(),
