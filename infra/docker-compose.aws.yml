@@ -1,0 +1,9 @@
+# The same services with a database that runs outside Compose (for example Amazon RDS).
+# Set POSTGRES_HOST in .env to the database's address. See docs/DEPLOYMENT.md.
+name: gst-invoice-agent
+
+include:
+  - path:
+      - services.yml
+      - external-database.yml
+    env_file: ../.env

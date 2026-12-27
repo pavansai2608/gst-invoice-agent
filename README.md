@@ -5,9 +5,12 @@
 Invoices arrive by email, are extracted and checked against GST rules, go to a human only when
 unsure, and are saved to Google Sheets. Other agents can use the service through MCP.
 
-**Status:** upload, extraction, GST validation and the review screen work. Email and Sheets are in progress. See `PLAN.md`.
+**Status:** upload, extraction, GST validation, the review screen and the MCP server work. Email
+intake and Google Sheets are built on a branch and not merged yet: they need a Google account set up.
+All evaluation data is synthetic. See `PLAN.md`, [known limitations](docs/KNOWN_LIMITATIONS.md),
+[design decisions](docs/DECISIONS.md) and the [AWS notes](docs/DEPLOYMENT.md) (nothing is deployed).
 
-## Planned architecture
+## Architecture (Gmail, n8n and Sheets are not merged yet)
 
 ```mermaid
 flowchart LR
@@ -23,30 +26,44 @@ flowchart LR
 
 ## Setup
 
-Needs [uv](https://docs.astral.sh/uv/), Docker, and Tesseract for local tests (`brew install tesseract`).
-You also need a Gemini API key, and optionally a Groq key for fallback.
+Needs [uv](https://docs.astral.sh/uv/) and Docker. Running the tests also needs Tesseract
+(`brew install tesseract`). Reading invoices needs a Gemini API key from
+[Google AI Studio](https://aistudio.google.com/apikey); a Groq key is an optional fallback.
 
 ```bash
-cp .env.example .env   # then fill in every value
+cp .env.example .env
+```
+
+Fill in these in `.env`. Everything else already has a working default or may stay empty.
+
+| Variable | What to put |
+|---|---|
+| `POSTGRES_HOST`, `POSTGRES_PORT` | `localhost` and `5432` (Compose sets the host inside the containers) |
+| `POSTGRES_USER`, `POSTGRES_DB` | any names, for example `gst` |
+| `POSTGRES_PASSWORD` | a long random string: `openssl rand -hex 24` |
+| `BACKEND_PORT`, `REVIEW_PORT` | two free ports, for example `8000` and `8501` |
+| `API_KEY` | at least 16 characters: `openssl rand -hex 32` |
+| `COMPANY_GSTIN` | your GSTIN; for the synthetic samples use `36AAACS1234K1ZI` |
+| `GEMINI_API_KEY` | your key; without it uploads are stored but not read |
+
+Then:
+
+```bash
 uv sync
-docker compose -f infra/docker-compose.yml up --build
+docker compose -f infra/docker-compose.yml up --build -d --wait
+set -a; source .env; set +a      # makes the values above available to the commands below
+curl -i http://127.0.0.1:$BACKEND_PORT/health
 ```
 
-Check it, using the `BACKEND_PORT` from your `.env`:
-
-```bash
-curl -i http://127.0.0.1:<BACKEND_PORT>/health
-```
+Stop with `docker compose -f infra/docker-compose.yml down` (the database is kept).
 
 ## Use
-
-Send `API_KEY` from your `.env` in the `X-API-Key` header.
 
 ```bash
 uv run python -m finetune.data.generate --count 10   # synthetic sample invoices
 curl -H "X-API-Key: $API_KEY" -F file=@finetune/data/out/synthetic_0000.pdf \
-    http://127.0.0.1:8000/invoices
-curl -H "X-API-Key: $API_KEY" http://127.0.0.1:8000/invoices/<id>
+    http://127.0.0.1:$BACKEND_PORT/invoices
+curl -H "X-API-Key: $API_KEY" http://127.0.0.1:$BACKEND_PORT/invoices/<id>
 ```
 
 PDF, PNG and JPEG are accepted. Sending the same file again returns the existing record.

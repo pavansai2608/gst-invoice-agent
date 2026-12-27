@@ -15,4 +15,7 @@ COPY review_app ./review_app
 RUN useradd --create-home --uid 10001 app
 USER app
 ENV PATH="/app/.venv/bin:$PATH" PYTHONUNBUFFERED=1
+# For the backend. Compose gives the review screen its own check.
+HEALTHCHECK --interval=10s --timeout=8s --start-period=20s --retries=5 \
+    CMD ["python", "-c", "import os, urllib.request; urllib.request.urlopen(f\"http://127.0.0.1:{os.environ['BACKEND_PORT']}/health\", timeout=5)"]
 CMD ["sh", "-c", "alembic upgrade head && exec uvicorn backend.api.main:create_app --factory --host 0.0.0.0 --port \"$BACKEND_PORT\""]
