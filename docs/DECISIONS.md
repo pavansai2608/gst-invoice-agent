@@ -73,6 +73,9 @@
 - **Deciding on an invoice locks its row**, so two people cannot approve and reject it at once.
 - **An unverified sender means review, not refusal.** Small vendors often have no DMARC record, so
   refusing their mail would lose real invoices, and approving it automatically would trust a forgery.
+- **Tally export is two XML files, built in Python.** TallyPrime imports ledgers and vouchers from
+  separate menu items. A voucher that does not balance within the rounding tolerance is left out and
+  listed, never forced to balance.
 - **The Render demo runs both programs in one container.** Free services there cannot receive private
   traffic, so a separate backend would have to be public. In one container only the screen is, and it
   refuses to start without a long password.

@@ -75,7 +75,7 @@ Same as the brief, with the additions marked `+`.
 
 ```
 backend/        api/  extraction/  validation/  + db/
-review_app/     Streamlit
+review_app/     Streamlit (replaced by frontend/ in Phase 11)
 mcp_server/
 finetune/       notebook, data/generate.py
 evals/          run.py, frozen test set, results
@@ -185,6 +185,38 @@ least 90% of fields exactly right and no wrong invoice auto-approved.
 **Done when**
 - [ ] A fresh clone starts by following only the README.
 - [ ] AWS notes cover secrets, database, storage, HTTPS, backups and an estimated monthly cost with its source.
+
+### Phase 10: Tally export
+Added on 28 December 2026 at the owner's request.
+
+- `GET /exports/tally`: TallyPrime import XML with one purchase voucher for each approved invoice in a
+  date range, plus the ledger masters those vouchers need.
+- Amounts are worked out in Python with `Decimal`. Ledger names come from the environment.
+- An invoice that cannot be written as a balanced voucher is left out and listed with its reason.
+
+**Done when**
+- [ ] The XML follows Tally's documented import format, with the source pages recorded.
+- [ ] Tests cover intra-state, inter-state, round-off, unbalanced invoices, special characters and
+  ledger names that clash.
+- [ ] Every voucher in the file balances to zero.
+- [ ] A real export from the running app is shown. Import into TallyPrime itself is checked only if
+  Tally is available, and the docs say so if it is not.
+
+### Phase 11: Web app redesign
+Added on 28 December 2026. The owner chose Next.js in place of the Streamlit screen.
+
+- `frontend/`: Next.js, TypeScript, Tailwind, shadcn/ui and Lucide icons.
+- Pages: sign in, review queue, one invoice, approved invoices with the Tally download.
+- The browser talks only to the Next.js server, which holds the API key and calls the backend.
+- One visual direction, recorded in `docs/DESIGN.md` before any page is built.
+- `review_app/` is removed. Docker Compose, the Render demo, CI and the tests move to the new app.
+
+**Done when**
+- [ ] `npm run lint`, `npx tsc --noEmit`, `npm test` and `npm run build` pass.
+- [ ] Playwright tests sign in, correct and approve an invoice, and download the Tally file.
+- [ ] Everything the Streamlit screen could do still works.
+- [ ] Desktop and mobile screenshots are reviewed against `docs/DESIGN.md` and shown to the owner.
+- [ ] Keyboard use, labels and contrast are checked.
 
 ## 6a. Testing, evals and CI (added after Phase 3)
 

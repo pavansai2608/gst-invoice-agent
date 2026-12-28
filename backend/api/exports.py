@@ -1,11 +1,14 @@
-"""Rows for the Google Sheet. n8n reads the pending ones and marks them once written."""
+"""Approved invoices going out: rows for the Google Sheet (read by n8n) and Tally XML files."""
 
 import uuid
-from datetime import UTC, datetime
+from dataclasses import asdict
+from datetime import UTC, date, datetime
+from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from sqlalchemy import select
 
+from backend import tally
 from backend.api.invoices import SessionDep, require_api_key
 from backend.db.models import Invoice
 from backend.validation.apply import APPROVED
@@ -50,3 +53,48 @@ def mark_exported(invoice_id: uuid.UUID, session: SessionDep) -> dict:
     session.commit()
     session.refresh(invoice)  # return what was stored
     return {"invoice_id": str(invoice.id), "exported_at": invoice.exported_at}
+
+
+From = Annotated[date | None, Query(alias="from")]
+To = Annotated[date | None, Query(alias="to")]
+
+
+def _tally_vouchers(
+    request: Request, session: SessionDep, start: date | None, end: date | None
+) -> tuple[list[tally.Voucher], list[tally.Skipped]]:
+    if start and end and start > end:
+        raise HTTPException(422, "The start date is after the end date.")
+    query = select(Invoice.id, Invoice.filename, Invoice.extraction).where(
+        Invoice.status == APPROVED
+    )
+    return tally.build_vouchers(
+        session.execute(query).all(), start, end, request.app.state.settings
+    )
+
+
+@router.get("/exports/tally/summary")
+def tally_summary(
+    request: Request, session: SessionDep, start: From = None, end: To = None
+) -> dict:
+    """What the two files would hold, and what is left out and why."""
+    vouchers, skipped = _tally_vouchers(request, session, start, end)
+    return {"included": len(vouchers), "skipped": [asdict(item) for item in skipped]}
+
+
+@router.get("/exports/tally")
+def tally_file(
+    request: Request,
+    session: SessionDep,
+    part: Literal["masters", "vouchers"],
+    start: From = None,
+    end: To = None,
+) -> Response:
+    vouchers, _ = _tally_vouchers(request, session, start, end)
+    if not vouchers:
+        raise HTTPException(404, "No approved invoice to export for these dates.")
+    build = tally.masters_xml if part == "masters" else tally.vouchers_xml
+    return Response(
+        build(vouchers, request.app.state.settings),
+        media_type="application/xml",
+        headers={"Content-Disposition": f'attachment; filename="tally-{part}.xml"'},
+    )
