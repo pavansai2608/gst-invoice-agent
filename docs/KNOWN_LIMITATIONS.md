@@ -5,7 +5,10 @@
 - A valid check digit does not prove that a GSTIN is registered.
 - Rate checks use the general slabs, not the HSN code, so a wrong but existing slab passes.
 - Compensation cess rates are not checked.
-- SEZ supplies, reverse charge, credit notes and e-invoice QR codes are not handled.
+- SEZ supplies, reverse charge and e-invoice QR codes are not handled.
+- Credit notes, debit notes and proforma invoices are only sent to review, not processed. They are
+  recognised by those words in the document text, so one that OCR misreads can be missed, and an
+  invoice that merely mentions a credit note is also sent to review.
 - Extraction has only been tried on synthetic invoices, which are cleaner than real ones.
 - Groq receives OCR text only, so scans are only as good as the OCR.
 - Text-only extraction can auto-approve a wrong invoice. On the 120-invoice synthetic test set, a
@@ -32,11 +35,17 @@
 - One business only. There is no tenant separation and there are no user accounts.
 - The review screen has no sign-in. It is bound to this computer only and must not be exposed.
 - History does not record who made a change, as there are no user accounts.
-- A failed extraction cannot be typed in by hand; upload the file again to retry.
+- A failed extraction cannot be typed in by hand. It is listed on the review screen, where it can be
+  read again; nothing retries it automatically.
+- An email whose file the backend refuses (damaged, too long or too large) shows only as a failed run
+  in n8n. Nobody is notified.
 - The MCP server is local only, and files must be copied into the inbox folder first.
 - A model call that passes its deadline is abandoned, not cancelled: it can still finish on the
   provider's side and count against the quota.
-- The sender allow-list trusts the From address, which can be forged. It is a filter, not proof.
+- The sender allow-list trusts the From address, which can be forged. Unless Gmail's own check (DMARC)
+  confirms the address, the invoice always goes to review. The workflow sees only the last copy of a
+  repeated header, so this relies on Gmail removing forged copies of its results header, which has
+  not been tested. Vendors whose domain has no DMARC record always go to review.
 - Every PDF or image attachment from an allowed sender is processed, including logos.
 - n8n checks mail and pending rows once a minute. Mail that arrived before the intake workflow's
   first check after publishing is skipped.

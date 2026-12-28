@@ -74,7 +74,8 @@ PDF, PNG and JPEG are accepted. Sending the same file again returns the existing
 ## Validation
 
 Checks run in plain Python: GSTIN format and check digit, CGST+SGST versus IGST by place of supply,
-line, tax and total arithmetic, GST rate by invoice date, buyer is our `COMPANY_GSTIN`, and
+line, tax and total arithmetic, GST rate by invoice date, buyer is our `COMPANY_GSTIN`, invoice
+number format, no future date or negative amount, no credit note, debit note or proforma, and
 duplicates by vendor, invoice number and financial year. An invoice is `approved` only with no
 failed check and enough confidence in every field; otherwise it is `needs_review` with reasons.
 A read by a model that sees only the text (the Groq backup) always goes to review.
@@ -83,7 +84,8 @@ A read by a model that sees only the text (the Groq backup) always goes to revie
 
 Open `http://127.0.0.1:<REVIEW_PORT>`. It lists flagged invoices with the original beside editable
 fields. Approving re-runs every check; if one still fails, an override reason is required. Rejecting
-needs a reason. Old and new values are kept and returned by `GET /invoices/{id}`.
+needs a reason. Old and new values are kept and returned by `GET /invoices/{id}`. Files that no model
+could read are listed at the top with a "Read again" button (`POST /invoices/{id}/retry`).
 
 ## MCP server
 
