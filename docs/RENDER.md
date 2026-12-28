@@ -5,8 +5,8 @@ temporary, and uploaded files are sent to the model providers.
 
 ## What runs
 
-One free web service and one free Postgres, described in `render.yaml`. The backend and the review
-screen share one container (`infra/render_start.py`). Only the screen is public, and it asks for a
+One free web service and one free Postgres, described in `render.yaml`. The backend and the web app
+share one container (`infra/render_start.py`). Only the web app is public, and it asks for a
 password. The backend listens inside the container, so its API cannot be reached from outside.
 
 Not included: email intake and the Google Sheet. n8n used about 600 MB of memory here and a free
@@ -20,7 +20,7 @@ service has 512 MB. Free services also sleep, so they could not check mail.
 3. Enter `GEMINI_API_KEY` and `GROQ_API_KEY` when asked, then apply.
 4. When the deploy is live, open the web service → **Environment** and copy `REVIEW_PASSWORD`, which
    Render generated.
-5. Open the service's address, sign in, and use "Add an invoice" with a synthetic file:
+5. Open the service's address, sign in, and use "Add invoice" with a synthetic file:
 
 ```bash
 uv run python -m finetune.data.generate --count 10 --buyer-gstin 36AAACS1234K1ZI

@@ -3,7 +3,10 @@
 !pyproject.toml
 !uv.lock
 !backend/
-!review_app/
+!frontend/
+frontend/node_modules/
+frontend/.next/
+frontend/.env*
 **/__pycache__/
 !alembic.ini
 !infra/render_start.py

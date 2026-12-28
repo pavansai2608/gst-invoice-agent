@@ -24,9 +24,20 @@ def test_database_address_is_split_into_settings():
         postgres_settings("")
 
 
-def test_the_public_screen_gets_no_database_or_model_secrets():
+def test_the_public_web_app_gets_no_database_or_model_secrets():
     backend, screen = environments(ENV)
-    assert set(screen) == {"PATH", "PYTHONUNBUFFERED", "BACKEND_URL", "API_KEY", "REVIEW_PASSWORD"}
+    assert set(screen) == {
+        "PATH",
+        "PORT",
+        "HOSTNAME",
+        "MAX_UPLOAD_MB",
+        "NODE_ENV",
+        "NEXT_TELEMETRY_DISABLED",
+        "BACKEND_URL",
+        "API_KEY",
+        "REVIEW_PASSWORD",
+    }
+    assert "GEMINI_API_KEY" not in screen and "POSTGRES_PASSWORD" not in screen
     assert backend["API_KEY"] == screen["API_KEY"] != environments(ENV)[0]["API_KEY"]
     assert "REVIEW_PASSWORD" not in backend
 

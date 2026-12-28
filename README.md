@@ -5,7 +5,7 @@
 Invoices arrive by email, are extracted and checked against GST rules, go to a human only when
 unsure, and are saved to Google Sheets. Other agents can use the service through MCP.
 
-**Status:** upload, extraction, GST validation, the review screen and the MCP server work. Email
+**Status:** upload, extraction, GST validation, the web app, the Tally export and the MCP server work. Email
 intake and Sheet export are in `n8n/` ([setup](docs/SETUP_N8N.md)), checked once with a test Google
 account: an emailed synthetic invoice became a sheet row. All evaluation data is synthetic. See `PLAN.md`,
 [known limitations](docs/KNOWN_LIMITATIONS.md), [design decisions](docs/DECISIONS.md) and the
@@ -20,7 +20,8 @@ flowchart LR
     B --> L[Text or OCR, then LLM extraction]
     L --> V[Python validation]
     V -->|sure| P[(Postgres)]
-    V -->|unsure| R[Review app] --> P
+    V -->|unsure| R[Web app, Next.js] --> P
+    P --> T[Tally XML]
     P --> S[Google Sheets]
     M[MCP server] --> B
 ```
@@ -42,7 +43,8 @@ Fill in these in `.env`. Everything else already has a working default or may st
 | `POSTGRES_HOST`, `POSTGRES_PORT` | `localhost` and `5432` (Compose sets the host inside the containers) |
 | `POSTGRES_USER`, `POSTGRES_DB` | any names, for example `gst` |
 | `POSTGRES_PASSWORD` | a long random string: `openssl rand -hex 24` |
-| `BACKEND_PORT`, `REVIEW_PORT` | two free ports, for example `8000` and `8501` |
+| `BACKEND_PORT`, `REVIEW_PORT` | two free ports, for example `8000` and `8501` (`REVIEW_PORT` is the web app) |
+| `REVIEW_PASSWORD` | optional; the web app asks for it. Needed to open the app from another address |
 | `API_KEY` | at least 16 characters: `openssl rand -hex 32` |
 | `COMPANY_GSTIN` | your GSTIN; for the synthetic samples use `36AAACS1234K1ZI` |
 | `GEMINI_API_KEY` | your key; without it uploads are stored but not read |
@@ -82,17 +84,26 @@ quantity x unit price, so discounted lines go to review. An invoice is `approved
 failed check and enough confidence in every field; otherwise it is `needs_review` with reasons.
 A read by a model that sees only the text (the Groq backup) always goes to review.
 
-## Review screen
+## Web app
 
-Open `http://127.0.0.1:<REVIEW_PORT>`. "Add an invoice" uploads a file. The screen lists flagged
-invoices with the original beside editable fields. Approving re-runs every check; if one still fails,
-an override reason is required. Rejecting needs a reason. Old and new values are kept and returned by
-`GET /invoices/{id}`. Files that no model could read are listed at the top with a "Read again" button
-(`POST /invoices/{id}/retry`).
+Open `http://127.0.0.1:<REVIEW_PORT>`. It is written in Next.js (TypeScript) with shadcn/ui, in
+`frontend/`; the design choices are in [docs/DESIGN.md](docs/DESIGN.md).
+
+- **To review** lists the flagged invoices and what to check. Files that no model could read are
+  listed first, with a "Read again" button. "Add invoice" uploads a file.
+- **An invoice** shows the original beside its values, with doubtful ones marked. Approving re-runs
+  every check; if one still fails, an override reason is required. Rejecting needs a reason. Old and
+  new values are kept and returned by `GET /invoices/{id}`.
+- **Approved** lists approved invoices and downloads the two Tally files for a date range.
+
+The browser talks only to the web app's own server, which holds the API key.
+
+![The invoice page on a desktop screen, with synthetic data](docs/screenshots/invoice_synthetic.png)
 
 ## Tally export
 
-Approved purchase invoices can be downloaded as two TallyPrime XML files:
+Approved purchase invoices can be downloaded as two TallyPrime XML files, from the Approved page or
+from the API:
 
 ```bash
 curl -H "X-API-Key: $API_KEY" -o tally-masters.xml \
@@ -212,6 +223,8 @@ uv run ruff check .
 uv run ruff format --check .
 uv run pytest                      # unit and red-team tests, model mocked
 uv run playwright install chromium # once
+(cd frontend && npm ci && npm run lint && npm run typecheck && npm test && npm run build)
+uv run pytest -m ui                # web app in a browser, real backend, fake model
 uv run pytest -m e2e               # running stack and a real Gemini key
 uv run python evals/run.py         # eval gate; results in evals/results.md
 ```

@@ -19,7 +19,7 @@
 - **Rounding tolerance is a setting** (default one rupee), since tax may be rounded to the rupee
   (CGST Act section 170).
 - **The database blocks two approved copies** of one invoice, even if two uploads arrive together.
-- **The review screen only calls the API.** It gets no database password or model keys, and every rule
+- **The web app only calls the API.** It gets no database password or model keys, and every rule
   lives in the backend.
 - **Approved and rejected invoices are final**, because an approved one may already be exported.
 - **Two n8n workflows.** Invoices approved later by a person still reach the sheet.
@@ -63,13 +63,13 @@
   On the 150 validation invoices it adds no review, but none of them has a discounted line.
 - **Deployment plan: one small arm64 instance with a managed database.** The app has one business as
   its user and keeps files in Postgres, so one instance plus RDS with automated backups is enough. The
-  review screen has no user accounts, so it is either not published or put behind the proxy's password.
+  web app has no user accounts, so it is either not published or put behind the proxy's password.
 - **PDF reading takes turns.** The PDF library (PDFium) is not thread-safe, and parallel uploads crashed
   the process in testing. A lock covers PDFium only; OCR still runs in parallel.
 - **Upload size is counted while the bytes arrive.** A request can leave out its length, and the body is
   read before the API key is checked.
 - **Unreadable invoices are shown, not hidden.** If every model is down, an emailed invoice is stored as
-  failed and listed on the review screen with a button to read it again.
+  failed and listed in the web app with a button to read it again.
 - **Deciding on an invoice locks its row**, so two people cannot approve and reject it at once.
 - **An unverified sender means review, not refusal.** Small vendors often have no DMARC record, so
   refusing their mail would lose real invoices, and approving it automatically would trust a forgery.
@@ -79,3 +79,17 @@
 - **The Render demo runs both programs in one container.** Free services there cannot receive private
   traffic, so a separate backend would have to be public. In one container only the screen is, and it
   refuses to start without a long password.
+- **Next.js with shadcn/ui and Tailwind replaced the Streamlit screen** (the owner's choice, instead
+  of the plain React and Vite first planned). Streamlit could not be laid out as a working register or
+  used comfortably on a phone.
+- **The browser talks only to the Next.js server**, which holds the API key and passes on a fixed list
+  of calls. The backend stays unreachable from the internet, and no CORS rule is needed.
+- **Sign-in is one password and a signed, expiring cookie.** There are no user accounts, so there is
+  nothing to store. Without a password the app answers only to localhost, which stops another website
+  from reaching it through the browser.
+- **Document pages are sent as pictures made by the backend.** Phones do not show PDFs inside a page,
+  and the browser then needs no PDF library.
+- **One image holds Python and the Node server.** Compose and Render run the same build.
+- **The Tally files follow Tally's help pages**, not guesswork:
+  <https://help.tallysolutions.com/sample-xml/>, <https://help.tallysolutions.com/xml-integration/> and
+  <https://help.tallysolutions.com/import-data-from-xml-or-json/>. They could not be tried in TallyPrime.

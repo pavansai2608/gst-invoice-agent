@@ -15,7 +15,7 @@ services:
     dockerfilePath: ./infra/Dockerfile
     dockerContext: .
     dockerCommand: python infra/render_start.py
-    healthCheckPath: /_stcore/health
+    healthCheckPath: /api/health
     autoDeployTrigger: checksPass
     envVars:
       - key: DATABASE_URL

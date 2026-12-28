@@ -21,7 +21,6 @@ dependencies = [
     "reportlab>=5.2.0",
     "slowapi>=0.1.10",
     "sqlalchemy>=2.1.10",
-    "streamlit>=1.69.0",
     "uvicorn>=0.58.0",
 ]
 
@@ -42,9 +41,13 @@ select = ["E", "F", "I", "B", "BLE", "S", "UP"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
-# Integration and E2E tests need running services; select them with -m.
-addopts = "-m 'not integration and not e2e'"
-markers = ["integration: needs a real Postgres", "e2e: needs the running stack and a real model"]
+# Integration, E2E and browser tests need running services or a built app; select them with -m.
+addopts = "-m 'not integration and not e2e and not ui'"
+markers = [
+    "integration: needs a real Postgres",
+    "e2e: needs the running stack and a real model",
+    "ui: needs the built web app and a browser",
+]
 
 [dependency-groups]
 dev = [

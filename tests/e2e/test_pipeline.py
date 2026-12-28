@@ -1,5 +1,6 @@
 import io
 import random
+from pathlib import Path
 
 import pytest
 from playwright.sync_api import expect
@@ -54,22 +55,26 @@ def test_correct_and_approve_on_the_review_screen(api, stack, seed, page):
 
     page.set_default_timeout(60_000)
     page.goto(stack["review"])
-    page.get_by_role("combobox").first.click()
-    page.get_by_role("option", name=name).click()
-    total = page.get_by_label("⚠️ total (check this)", exact=True)
+    if stack["password"]:
+        page.get_by_label("Password").fill(stack["password"])
+        page.get_by_role("button", name="Sign in").click()
+    expect(page.get_by_role("heading", name="To review")).to_be_visible()
+    page.goto(f"{stack['review']}/invoices/{flagged['id']}")
+    total = page.get_by_label("Total", exact=True)
     expect(total).to_have_value(wrong)
     total.fill(label["total"])
-    total.press("Tab")
     page.get_by_role("button", name="Approve").click()
-    expect(page.get_by_text("Saved.")).to_be_visible()
+    expect(page.get_by_text("Approved.")).to_be_visible()
 
     stored = api.get(f"/invoices/{flagged['id']}").json()
     assert stored["status"] == "approved"
     assert stored["history"][0]["changes"]["total"]["new"] == label["total"]
 
-    vouchers = api.get("/exports/tally", params={"part": "vouchers"})
-    assert vouchers.status_code == 200
-    assert f"<REFERENCE>{label['invoice_number']}</REFERENCE>" in vouchers.text
+    page.get_by_role("link", name="Approved").click()
+    with page.expect_download() as download:
+        page.get_by_role("link", name="Download purchase vouchers").click()
+    vouchers = Path(download.value.path()).read_text()
+    assert f"<REFERENCE>{label['invoice_number']}</REFERENCE>" in vouchers
 
 
 def test_email_intake_to_sheet_row(api, stack, seed):
