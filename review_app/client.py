@@ -45,6 +45,10 @@ def failed() -> list[dict]:
     return _call("GET", "/invoices", params={"status": "failed", "limit": 200}).json()
 
 
+def upload(name: str, data: bytes) -> dict:
+    return _call("POST", "/invoices", timeout=600, files={"file": (name, data)}).json()
+
+
 def retry(invoice_id: str) -> None:
     # Reading a scan and trying every model can take minutes.
     _call("POST", f"/invoices/{invoice_id}/retry", timeout=600)

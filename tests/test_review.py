@@ -115,7 +115,7 @@ def test_screen_marks_doubtful_fields_and_sends_corrections(screen):
     assert "check this" in total.label
     assert app.warning[0].value == "Totals do not add up."
     total.set_value("42.00")
-    app.button[0].click().run()
+    next(button for button in app.button if button.label == "Approve").click().run()
     invoice_id, data, reason = calls[0]
     assert data["total"] == "42.00"
     assert data["line_items"] == label["line_items"]
@@ -131,8 +131,43 @@ def test_screen_lists_unreadable_files_and_reads_them_again(screen, monkeypatch)
     monkeypatch.setattr(backend, "failed", lambda: [] if retried else [unread])
     monkeypatch.setattr(backend, "retry", retried.append)
     app.run()
-    assert name in app.expander[0].text[0].value
-    assert not app.expander[0].markdown
-    app.expander[0].button[0].click().run()
+    unread_list = next(box for box in app.expander if "could not be read" in box.label)
+    assert name in unread_list.text[0].value
+    assert not unread_list.markdown
+    unread_list.button[0].click().run()
     assert retried == ["99999999-aaaa"]
-    assert not app.expander
+    assert not any("could not be read" in box.label for box in app.expander)
+
+
+def test_screen_shows_nothing_until_the_password_is_right(screen, monkeypatch):
+    app, _, _ = screen
+    asked = []
+    monkeypatch.setenv("REVIEW_PASSWORD", "a-long-demo-password")
+    monkeypatch.setattr(backend, "flagged", lambda: asked.append(1) or [])
+    app.run()
+    assert [box.label for box in app.text_input] == ["Password"]
+    assert not app.selectbox and not app.expander and not app.warning
+    app.text_input[0].set_value("wrong")
+    app.button[0].click().run()
+    assert app.error[0].value == "Wrong password."
+    assert not asked and not app.expander
+    app.text_input[0].set_value("a-long-demo-password")
+    app.button[0].click().run()
+    assert asked
+    assert "Password" not in [box.label for box in app.text_input]
+
+
+def test_screen_uploads_a_file(screen, monkeypatch):
+    app, _, label = screen
+    sent = []
+
+    def upload_file(name, data):
+        sent.append((name, data))
+        return {"status": "approved", "extraction": label}
+
+    monkeypatch.setattr(backend, "upload", upload_file)
+    app.run()
+    app.file_uploader[0].set_value(("bill.pdf", b"%PDF-", "application/pdf"))
+    next(button for button in app.button if button.label == "Read it").click().run()
+    assert sent == [("bill.pdf", b"%PDF-")]
+    assert "every check passed" in app.info[0].value

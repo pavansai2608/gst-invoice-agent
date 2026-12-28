@@ -1,6 +1,9 @@
 """Review screen: original document on the left, editable fields on the right."""
 
+import os
+import secrets
 import sys
+import time
 from pathlib import Path
 
 import streamlit as st
@@ -16,6 +19,42 @@ HEADER_FIELDS = (
 )  # fmt: skip
 LINE_FIELDS = ("description", "hsn_sac", "quantity", "unit_price", "taxable_value", "tax_rate")
 LOW_CONFIDENCE = 0.8
+UPLOAD_RESULTS = {
+    "approved": "Approved automatically: every check passed.",
+    "needs_review": "Sent to review. It is in the list below.",
+    "rejected": "This file was already processed and rejected.",
+}
+
+
+def signed_in() -> bool:
+    """Ask for REVIEW_PASSWORD if one is set. Without one, the screen must stay on this computer."""
+    expected = os.environ.get("REVIEW_PASSWORD", "")
+    if not expected or st.session_state.get("signed_in"):
+        return True
+    with st.form("sign_in"):
+        typed = st.text_input("Password", type="password")
+        if st.form_submit_button("Sign in"):
+            if secrets.compare_digest(typed.encode(), expected.encode()):
+                st.session_state["signed_in"] = True
+                st.rerun()
+            time.sleep(1)  # slows down guessing
+            st.error("Wrong password.")
+    return False
+
+
+def upload_form() -> None:
+    with st.expander("Add an invoice"), st.form("upload", clear_on_submit=True):
+        file = st.file_uploader("PDF, PNG or JPEG", type=["pdf", "png", "jpg", "jpeg"])
+        if not st.form_submit_button("Read it") or file is None:
+            return
+        try:
+            with st.spinner("Reading. A scan can take a few minutes."):
+                invoice = client.upload(file.name, file.getvalue())
+        except client.BackendError as error:
+            st.error(str(error))
+            return
+        st.info(UPLOAD_RESULTS.get(invoice["status"], invoice["status"]))
+        st.json(invoice["extraction"] or {}, expanded=False)
 
 
 @st.cache_data(max_entries=5, show_spinner=False)
@@ -94,8 +133,11 @@ def act(action, *arguments) -> None:
 def main() -> None:
     st.set_page_config(page_title="Invoice review", layout="wide")
     st.title("Invoice review")
+    if not signed_in():
+        return
     if message := st.session_state.pop("done", None):
         st.success(message)
+    upload_form()
     try:
         invoices, unread = client.flagged(), client.failed()
     except client.BackendError as error:
