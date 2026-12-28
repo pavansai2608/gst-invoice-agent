@@ -84,6 +84,8 @@ def validate(
             fail(field, "gstin_invalid", f"{field} fails the format or check digit test.")
     if data.buyer_gstin and data.buyer_gstin != company_gstin:
         fail("buyer_gstin", "not_our_gstin", "The invoice is not addressed to our GSTIN.")
+    if data.supplier_gstin == company_gstin:
+        fail("supplier_gstin", "supplier_is_us", "The supplier's GSTIN is our own GSTIN.")
 
     _check_tax_type(data, fail, differs)
     _check_amounts(data, fail, differs)
@@ -120,9 +122,10 @@ def _check_amounts(data: InvoiceData, fail, differs) -> None:
     for number, line in enumerate(data.line_items, start=1):
         if line.quantity is not None and line.unit_price is not None:
             gross = line.quantity * line.unit_price
-            # A lower taxable value is a discount; a higher one cannot be right.
-            if line.taxable_value is not None and line.taxable_value - gross > Decimal("0.01"):
-                fail("line_items", "line_math", f"Line {number}: value exceeds quantity x rate.")
+            # A lower value may be a discount or a quantity read too high, so a person decides.
+            if line.taxable_value is not None and abs(line.taxable_value - gross) > Decimal("0.01"):
+                message = f"Line {number}: value is not quantity x rate (discount or misread)."
+                fail("line_items", "line_math", message)
         if line.tax_rate is not None and data.invoice_date is not None:
             if line.tax_rate not in allowed_rates(data.invoice_date):
                 fail(

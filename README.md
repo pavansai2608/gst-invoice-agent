@@ -74,9 +74,10 @@ PDF, PNG and JPEG are accepted. Sending the same file again returns the existing
 ## Validation
 
 Checks run in plain Python: GSTIN format and check digit, CGST+SGST versus IGST by place of supply,
-line, tax and total arithmetic, GST rate by invoice date, buyer is our `COMPANY_GSTIN`, invoice
-number format, no future date or negative amount, no credit note, debit note or proforma, and
-duplicates by vendor, invoice number and financial year. An invoice is `approved` only with no
+line, tax and total arithmetic, GST rate by invoice date, buyer is our `COMPANY_GSTIN` and the
+supplier is not, invoice number format, no future date or negative amount, no credit note, debit note
+or proforma, and duplicates by vendor, invoice number and financial year. Each line value must equal
+quantity x unit price, so discounted lines go to review. An invoice is `approved` only with no
 failed check and enough confidence in every field; otherwise it is `needs_review` with reasons.
 A read by a model that sees only the text (the Groq backup) always goes to review.
 
@@ -125,6 +126,9 @@ CC BY 4.0), run 27 December 2026:
 
 With OCR text only, every auto-approved invoice had a mistake: in line details (description, HSN,
 quantity, unit price) or place of supply. Totals, taxes and GSTINs were right on those six.
+
+These runs were scored before the supplier-is-us check and the stricter line check were added, so
+the review and auto-approval columns are not those of the current rules.
 
 The pass marks (at least 90% of fields, no wrong auto-approval on the 120 invoices) are met with the
 original file, which is what the app sends to Gemini, and **not met** with text only. Synthetic invoices are far cleaner

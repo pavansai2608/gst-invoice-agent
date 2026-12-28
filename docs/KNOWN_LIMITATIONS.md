@@ -19,10 +19,11 @@
   mistake in line details or place of supply. The rules do not check descriptions or HSN codes, so a
   misread there passes.
 - No real business invoice has been evaluated.
-- No rule checks that the supplier's GSTIN differs from ours. In the model comparison one answer gave
-  our own GSTIN as the supplier's and passed every rule.
-- A quantity or unit price read too high passes the line check, because a line value below
-  quantity x price is treated as a discount.
+- Every discounted line goes to review, because a line value must equal quantity x unit price (within
+  one paisa) and no discount field is read. A person approves it with an override reason. How often
+  real invoices have discounts has not been measured, and the synthetic data has none.
+- A line with no quantity or unit price is not checked this way, and neither is a misread quantity
+  that still multiplies out to the line value.
 - The fine-tuned local model is not used by the app. It is weak on layouts unlike the generator's
   (51.4% of fields on third-party images).
 - The fine-tuning notebook's package versions are only partly pinned (as in Unsloth's notebook),
