@@ -6,11 +6,12 @@ Invoices arrive by email, are extracted and checked against GST rules, go to a h
 unsure, and are saved to Google Sheets. Other agents can use the service through MCP.
 
 **Status:** upload, extraction, GST validation, the review screen and the MCP server work. Email
-intake and Google Sheets are built on a branch and not merged yet: they need a Google account set up.
-All evaluation data is synthetic. See `PLAN.md`, [known limitations](docs/KNOWN_LIMITATIONS.md),
-[design decisions](docs/DECISIONS.md) and the [AWS notes](docs/DEPLOYMENT.md) (nothing is deployed).
+intake and Sheet export are in `n8n/` ([setup](docs/SETUP_N8N.md)), checked once with a test Google
+account: an emailed synthetic invoice became a sheet row. All evaluation data is synthetic. See `PLAN.md`,
+[known limitations](docs/KNOWN_LIMITATIONS.md), [design decisions](docs/DECISIONS.md) and the
+[AWS notes](docs/DEPLOYMENT.md) (nothing is deployed).
 
-## Architecture (Gmail, n8n and Sheets are not merged yet)
+## Architecture
 
 ```mermaid
 flowchart LR
@@ -45,6 +46,8 @@ Fill in these in `.env`. Everything else already has a working default or may st
 | `API_KEY` | at least 16 characters: `openssl rand -hex 32` |
 | `COMPANY_GSTIN` | your GSTIN; for the synthetic samples use `36AAACS1234K1ZI` |
 | `GEMINI_API_KEY` | your key; without it uploads are stored but not read |
+| `N8N_PORT` | a free port for n8n, for example `5678`; not `5679`, which n8n uses itself |
+| `N8N_ENCRYPTION_KEY` | `openssl rand -hex 24`; keep it, it protects saved Google credentials |
 
 Then:
 
@@ -72,8 +75,9 @@ PDF, PNG and JPEG are accepted. Sending the same file again returns the existing
 
 Checks run in plain Python: GSTIN format and check digit, CGST+SGST versus IGST by place of supply,
 line, tax and total arithmetic, GST rate by invoice date, buyer is our `COMPANY_GSTIN` and the
-supplier is not, and duplicates by vendor, invoice number and financial year. Each line value must
-equal quantity x unit price, so discounted lines go to review. An invoice is `approved` only with no
+supplier is not, invoice number format, no future date or negative amount, no credit note, debit note
+or proforma, and duplicates by vendor, invoice number and financial year. Each line value must equal
+quantity x unit price, so discounted lines go to review. An invoice is `approved` only with no
 failed check and enough confidence in every field; otherwise it is `needs_review` with reasons.
 A read by a model that sees only the text (the Groq backup) always goes to review.
 
@@ -81,7 +85,8 @@ A read by a model that sees only the text (the Groq backup) always goes to revie
 
 Open `http://127.0.0.1:<REVIEW_PORT>`. It lists flagged invoices with the original beside editable
 fields. Approving re-runs every check; if one still fails, an override reason is required. Rejecting
-needs a reason. Old and new values are kept and returned by `GET /invoices/{id}`.
+needs a reason. Old and new values are kept and returned by `GET /invoices/{id}`. Files that no model
+could read are listed at the top with a "Read again" button (`POST /invoices/{id}/retry`).
 
 ## MCP server
 

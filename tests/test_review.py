@@ -100,6 +100,7 @@ def screen(monkeypatch):
     }
     calls = []
     monkeypatch.setattr(backend, "flagged", lambda: [invoice])
+    monkeypatch.setattr(backend, "failed", lambda: [])
     monkeypatch.setattr(backend, "original_file", lambda _: render_pdf(label, 0))
     monkeypatch.setattr(backend, "approve", lambda *args: calls.append(args))
     return AppTest.from_file(APP, default_timeout=30), calls, label
@@ -119,3 +120,19 @@ def test_screen_marks_doubtful_fields_and_sends_corrections(screen):
     assert data["total"] == "42.00"
     assert data["line_items"] == label["line_items"]
     assert reason is None
+
+
+def test_screen_lists_unreadable_files_and_reads_them_again(screen, monkeypatch):
+    app, _, _ = screen
+    name = "![x](https://example.com/x.png).pdf"
+    unread = {"id": "99999999-aaaa", "filename": name, "error": "Gemini call failed"}
+    retried = []
+    monkeypatch.setattr(backend, "flagged", lambda: [])
+    monkeypatch.setattr(backend, "failed", lambda: [] if retried else [unread])
+    monkeypatch.setattr(backend, "retry", retried.append)
+    app.run()
+    assert name in app.expander[0].text[0].value
+    assert not app.expander[0].markdown
+    app.expander[0].button[0].click().run()
+    assert retried == ["99999999-aaaa"]
+    assert not app.expander

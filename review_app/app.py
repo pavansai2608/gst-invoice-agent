@@ -3,12 +3,12 @@
 import sys
 from pathlib import Path
 
-import pypdfium2
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from review_app import client  # noqa: E402
+from review_app.rendering import pdf_pages  # noqa: E402
 
 HEADER_FIELDS = (
     "supplier_gstin", "vendor_name", "buyer_gstin", "invoice_number", "invoice_date",
@@ -18,13 +18,34 @@ LINE_FIELDS = ("description", "hsn_sac", "quantity", "unit_price", "taxable_valu
 LOW_CONFIDENCE = 0.8
 
 
+@st.cache_data(max_entries=5, show_spinner=False)
+def document_images(invoice_id: str) -> list:
+    """Kept for a while, because the whole script runs again after every edit."""
+    content = client.original_file(invoice_id)
+    return pdf_pages(content) if content.startswith(b"%PDF-") else [content]
+
+
 def show_document(invoice: dict) -> None:
-    content = client.original_file(invoice["id"])
-    if content.startswith(b"%PDF-"):
-        for page in pypdfium2.PdfDocument(content):
-            st.image(page.render(scale=1.6).to_pil())
-    else:
-        st.image(content)
+    try:
+        images = document_images(invoice["id"])
+    except client.BackendError as error:
+        st.error(f"Cannot show the document. {error}")
+        return
+    for image in images:
+        st.image(image)
+
+
+def show_failed(invoices: list[dict]) -> None:
+    """Without this, an emailed invoice that no model could read would go unnoticed."""
+    if not invoices:
+        return
+    with st.expander(f"⚠️ {len(invoices)} could not be read", expanded=True):
+        for invoice in invoices:
+            # Plain text: the sender chose the file name, so it must not be able to add links.
+            st.text(f"{invoice['filename']} ({invoice['id'][:8]}): {invoice['error']}")
+            if st.button("Read again", key=f"retry{invoice['id']}"):
+                with st.spinner("Reading..."):
+                    act(client.retry, invoice["id"])
 
 
 def edit_fields(invoice: dict) -> dict:
@@ -76,10 +97,11 @@ def main() -> None:
     if message := st.session_state.pop("done", None):
         st.success(message)
     try:
-        invoices = client.flagged()
+        invoices, unread = client.flagged(), client.failed()
     except client.BackendError as error:
         st.error(str(error))
         return
+    show_failed(unread)
     if not invoices:
         st.info("Nothing to review.")
         return

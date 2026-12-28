@@ -5,7 +5,7 @@ import uuid
 from collections.abc import Iterator
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, UploadFile
+from fastapi import APIRouter, Depends, Form, HTTPException, Query, Request, Response, UploadFile
 from fastapi.security import APIKeyHeader
 from pydantic import ValidationError
 from sqlalchemy import select
@@ -13,8 +13,9 @@ from sqlalchemy.orm import Session
 
 from backend import review
 from backend.api.schemas import ApproveIn, InvoiceData, InvoiceDetail, InvoiceOut, RejectIn
+from backend.config import Settings
 from backend.db.models import Invoice
-from backend.extraction.documents import DocumentError, load_document
+from backend.extraction.documents import Document, DocumentError, load_document
 from backend.extraction.service import FAILED, process_invoice
 
 _api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
@@ -35,20 +36,41 @@ SessionDep = Annotated[Session, Depends(get_session)]
 router = APIRouter(dependencies=[Depends(require_api_key)])
 
 
+def _load(data: bytes, settings: Settings) -> Document:
+    try:
+        return load_document(data, settings.max_pdf_pages, settings.ocr_timeout_seconds)
+    except DocumentError as error:
+        raise HTTPException(422, str(error)) from error
+
+
 def upload_invoice(
-    request: Request, response: Response, file: UploadFile, session: SessionDep
+    request: Request,
+    response: Response,
+    file: UploadFile,
+    session: SessionDep,
+) -> Invoice:
+    return _store(request, response, file, session)
+
+
+def _store(
+    request: Request,
+    response: Response,
+    file: UploadFile,
+    session: Session,
+    unverified_sender: bool = False,
 ) -> Invoice:
     settings = request.app.state.settings
     data = file.file.read(settings.max_upload_bytes + 1)
     if len(data) > settings.max_upload_bytes:
         raise HTTPException(413, f"File is larger than {settings.max_upload_mb} MB.")
-    try:
-        document = load_document(data, settings.max_pdf_pages, settings.ocr_timeout_seconds)
-    except DocumentError as error:
-        raise HTTPException(422, str(error)) from error
-
+    document = _load(data, settings)
     invoice, is_new = process_invoice(
-        session, request.app.state.providers, document, file.filename or "invoice", settings
+        session,
+        request.app.state.providers,
+        document,
+        file.filename or "invoice",
+        settings,
+        unverified_sender,
     )
     if invoice.status == FAILED:
         response.status_code = 502
@@ -57,8 +79,43 @@ def upload_invoice(
     return invoice
 
 
-def _find(session: Session, invoice_id: uuid.UUID) -> Invoice:
-    invoice = session.get(Invoice, invoice_id)
+def upload_email_invoice(
+    request: Request,
+    response: Response,
+    file: UploadFile,
+    session: SessionDep,
+    sender: Annotated[str, Form(max_length=320)] = "",
+    verified: Annotated[bool, Form()] = False,
+) -> Invoice:
+    """Email intake. A missing, empty or unknown sender is refused before the file is read.
+
+    `verified` says that the mail service confirmed the address. Without it a person must check the
+    invoice, because a From address is easy to forge.
+    """
+    if sender.strip().lower() not in request.app.state.settings.allowed_sender_set:
+        raise HTTPException(403, "This sender is not on the allow-list.")
+    return _store(request, response, file, session, unverified_sender=not verified)
+
+
+def retry_invoice(
+    request: Request, response: Response, invoice_id: uuid.UUID, session: SessionDep
+) -> Invoice:
+    """Read a stored file again after extraction failed, for example when the models were down."""
+    settings = request.app.state.settings
+    invoice = _find(session, invoice_id, lock=True)
+    if invoice.status != FAILED:
+        raise HTTPException(409, f"Only failed invoices can be read again, not {invoice.status}.")
+    document = _load(invoice.content, settings)
+    invoice, _ = process_invoice(
+        session, request.app.state.providers, document, invoice.filename, settings
+    )
+    response.status_code = 502 if invoice.status == FAILED else 200
+    return invoice
+
+
+def _find(session: Session, invoice_id: uuid.UUID, lock: bool = False) -> Invoice:
+    """`lock` makes a second change to the same invoice wait until the first one is saved."""
+    invoice = session.get(Invoice, invoice_id, with_for_update=lock or None)
     if invoice is None:
         raise HTTPException(404, "Invoice not found.")
     return invoice
@@ -95,7 +152,7 @@ def get_file(invoice_id: uuid.UUID, session: SessionDep) -> Response:
 def approve_invoice(
     invoice_id: uuid.UUID, body: ApproveIn, request: Request, session: SessionDep
 ) -> Invoice:
-    invoice = _find(session, invoice_id)
+    invoice = _find(session, invoice_id, lock=True)
     try:
         data = InvoiceData.model_validate(body.data)
     except ValidationError as error:
@@ -115,6 +172,6 @@ def approve_invoice(
 @router.post("/invoices/{invoice_id}/reject", response_model=InvoiceDetail)
 def reject_invoice(invoice_id: uuid.UUID, body: RejectIn, session: SessionDep) -> Invoice:
     try:
-        return review.reject(session, _find(session, invoice_id), body.reason)
+        return review.reject(session, _find(session, invoice_id, lock=True), body.reason)
     except review.ReviewError as error:
         raise HTTPException(409, {"message": str(error), "issues": []}) from None

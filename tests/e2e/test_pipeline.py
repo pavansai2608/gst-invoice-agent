@@ -66,3 +66,24 @@ def test_correct_and_approve_on_the_review_screen(api, stack, seed, page):
     stored = api.get(f"/invoices/{flagged['id']}").json()
     assert stored["status"] == "approved"
     assert stored["history"][0]["changes"]["total"]["new"] == label["total"]
+
+
+def test_email_intake_to_sheet_row(api, stack, seed):
+    """Everything up to the Google Sheets call, which needs a Google account."""
+    settings = stack["settings"]
+    if not (settings.allowed_sender_set and settings.google_sheet_id):
+        pytest.skip("SKIPPED: set ALLOWED_SENDERS and GOOGLE_SHEET_ID to run the email path.")
+    label, pdf = invoice(stack, seed)
+    files = {"file": (f"mail-{seed}.pdf", pdf)}
+    refused = api.post("/invoices/email", files=files, data={"sender": "stranger@example.com"})
+    assert refused.status_code == 403
+    sender = next(iter(settings.allowed_sender_set))
+    body = api.post(
+        "/invoices/email", files=files, data={"sender": sender, "verified": "true"}
+    ).json()
+    assert body["status"] == "approved", body["issues"]
+
+    rows = {row["invoice_id"]: row for row in api.get("/exports/pending").json()}
+    assert rows[body["id"]]["total"] == float(label["total"])
+    api.post(f"/invoices/{body['id']}/exported").raise_for_status()
+    assert body["id"] not in {row["invoice_id"] for row in api.get("/exports/pending").json()}

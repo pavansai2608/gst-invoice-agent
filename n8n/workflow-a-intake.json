@@ -1,0 +1,159 @@
+{
+  "id": "gstIntake000001",
+  "name": "Invoice intake from Gmail",
+  "nodes": [
+    {
+      "id": "a1",
+      "name": "New invoice email",
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "simple": false,
+        "filters": {
+          "q": "has:attachment"
+        },
+        "options": {
+          "downloadAttachments": true
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "name": "One item per attachment",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// One item per PDF or image attachment, with the sender's address.\n// Some mail programs label a PDF as plain binary data, so the file name counts too.\n// The backend checks what the file really is.\n//\n// A From address is easy to forge. Gmail records its own check (DMARC) in a header. If that does not\n// confirm the address, the backend sends the invoice to a person.\nfunction isVerified(header, address) {\n  const [server, ...results] = String(header ?? '').replace(/^authentication-results:/i, '').split(';').map((part) => part.trim().toLowerCase());\n  const dmarc = results.filter((part) => part.startsWith('dmarc='));\n  const domain = address.toLowerCase().split('@').pop();\n  return server === 'mx.google.com' && dmarc.length === 1 && dmarc[0].startsWith('dmarc=pass') && dmarc[0].split(/\\s+/).includes(`header.from=${domain}`);\n}\n\nconst out = [];\nfor (const item of $input.all()) {\n  const from = item.json.from?.value?.[0]?.address ?? '';\n  if (!from) continue;\n  const verified = isVerified(item.json.headers?.['authentication-results'], from);\n  for (const file of Object.values(item.binary ?? {})) {\n    const byType = /^(application\\/pdf|image\\/(png|jpe?g))$/i.test(file.mimeType ?? '');\n    const byName = /\\.(pdf|png|jpe?g)$/i.test(file.fileName ?? '');\n    if (byType || byName) {\n      out.push({ json: { sender: from, verified }, binary: { data: file } });\n    }\n  }\n}\nreturn out;"
+      }
+    },
+    {
+      "id": "a3",
+      "name": "Send to backend",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.BACKEND_URL }}/invoices/email",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "data"
+            },
+            {
+              "parameterType": "formData",
+              "name": "sender",
+              "value": "={{ $json.sender }}"
+            },
+            {
+              "parameterType": "formData",
+              "name": "verified",
+              "value": "={{ String($json.verified) }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 600000,
+          "response": {
+            "response": {
+              "neverError": true,
+              "fullResponse": true
+            }
+          },
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 2000
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "gstBackendKey001",
+          "name": "Invoice backend API key"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "a4",
+      "name": "Fail if a file was not accepted",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Shows the run as failed in n8n, so a lost invoice is noticed.\n// 403 is an unknown sender, which is refused on purpose.\nconst lost = $input.all().map((item) => item.json.statusCode).filter((code) => ![200, 201, 403].includes(code));\nif (lost.length) {\n  throw new Error(`${lost.length} attachment(s) not processed. Backend status: ${lost.join(', ')}`);\n}\nreturn $input.all();"
+      }
+    }
+  ],
+  "connections": {
+    "New invoice email": {
+      "main": [
+        [
+          {
+            "node": "One item per attachment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per attachment": {
+      "main": [
+        [
+          {
+            "node": "Send to backend",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send to backend": {
+      "main": [
+        [
+          {
+            "node": "Fail if a file was not accepted",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

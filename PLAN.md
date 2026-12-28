@@ -132,10 +132,10 @@ One `pyproject.toml` and one `uv.lock` at the root.
 - Setup guide for the Google OAuth app, Gmail and the Sheet.
 
 **Done when**
-- [ ] A real email with an invoice PDF becomes a row in the Sheet.
-- [ ] An invoice approved by a human also reaches the Sheet.
-- [ ] Running the export twice does not create a second row.
-- [ ] Email from an unknown sender is ignored, and the JSON files contain no credentials.
+- [x] A real email with an invoice PDF becomes a row in the Sheet.
+- [x] An invoice approved by a human also reaches the Sheet.
+- [x] Running the export twice does not create a second row.
+- [x] Email from an unknown sender is ignored, and the JSON files contain no credentials.
 
 ### Phase 5: MCP server
 - Tools: `process_invoice`, `get_invoice`, `list_flagged`. They call the backend API, with no copied logic.

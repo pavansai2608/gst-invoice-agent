@@ -1,6 +1,8 @@
 """Check an uploaded file and get its text (from the PDF text layer, or OCR)."""
 
 import io
+import threading
+from contextlib import closing
 from dataclasses import dataclass
 
 import pypdfium2
@@ -10,6 +12,9 @@ from PIL import Image, UnidentifiedImageError
 # A page with less text than this is treated as a scan.
 MIN_TEXT_LAYER_CHARS = 40
 MAX_IMAGE_PIXELS = 40_000_000
+# PDFium is not thread-safe: two uploads read at once can crash the whole process. Everything taken
+# from it is also closed while the lock is held, never left to garbage collection.
+_PDFIUM = threading.Lock()
 _MAGIC = {
     b"%PDF-": "application/pdf",
     b"\x89PNG\r\n\x1a\n": "image/png",
@@ -47,22 +52,37 @@ def load_document(data: bytes, max_pages: int, ocr_timeout: int) -> Document:
 
 def _pdf_text(data: bytes, max_pages: int, ocr_timeout: int) -> str:
     try:
-        pdf = pypdfium2.PdfDocument(data)
-        page_count = len(pdf)
-        if page_count > max_pages:
-            raise DocumentError(f"PDF has {page_count} pages; the limit is {max_pages}.")
-        pages = []
-        for page in pdf:
-            text = page.get_textpage().get_text_bounded()
-            if len(text.strip()) < MIN_TEXT_LAYER_CHARS:
-                width, height = page.get_size()
-                if width * height * 4 > MAX_IMAGE_PIXELS:
-                    raise DocumentError("PDF page is too large.")
-                text = _ocr(page.render(scale=2).to_pil(), ocr_timeout)
-            pages.append(text)
+        with _PDFIUM:
+            pdf = pypdfium2.PdfDocument(data)
+            page_count = len(pdf)
+        try:
+            if page_count > max_pages:
+                raise DocumentError(f"PDF has {page_count} pages; the limit is {max_pages}.")
+            pages = []
+            for index in range(page_count):
+                text, scan = _read_page(pdf, index)
+                # OCR is slow, so it runs outside the lock.
+                pages.append(_ocr(scan, ocr_timeout) if scan else text)
+        finally:
+            with _PDFIUM:
+                pdf.close()
     except pypdfium2.PdfiumError as error:
         raise DocumentError("The PDF is damaged or password protected.") from error
     return "\n".join(pages)
+
+
+def _read_page(pdf: pypdfium2.PdfDocument, index: int) -> tuple[str, Image.Image | None]:
+    """The page's text, and its picture if it has too little text and needs OCR."""
+    with _PDFIUM, closing(pdf[index]) as page:
+        with closing(page.get_textpage()) as text_page:
+            text = text_page.get_text_bounded()
+        if len(text.strip()) >= MIN_TEXT_LAYER_CHARS:
+            return text, None
+        width, height = page.get_size()
+        if width * height * 4 > MAX_IMAGE_PIXELS:
+            raise DocumentError("PDF page is too large.")
+        with closing(page.render(scale=2)) as bitmap:
+            return text, bitmap.to_pil().copy()  # the original shares PDFium's memory
 
 
 def _image_text(data: bytes, ocr_timeout: int) -> str:

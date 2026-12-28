@@ -11,22 +11,23 @@ class BackendError(Exception):
         self.issues = issues or []
 
 
-def _client() -> httpx.Client:
+def _client(timeout: float) -> httpx.Client:
     url, key = os.environ.get("BACKEND_URL"), os.environ.get("API_KEY")
     if not url or not key:
         raise BackendError("Set BACKEND_URL and API_KEY.")
-    return httpx.Client(base_url=url, headers={"X-API-Key": key}, timeout=30)
+    return httpx.Client(base_url=url, headers={"X-API-Key": key}, timeout=timeout)
 
 
-def _call(method: str, path: str, **kwargs) -> httpx.Response:
+def _call(method: str, path: str, timeout: float = 30, **kwargs) -> httpx.Response:
     try:
-        with _client() as client:
+        with _client(timeout) as client:
             response = client.request(method, path, **kwargs)
     except httpx.HTTPError as error:
         raise BackendError(f"Cannot reach the backend ({type(error).__name__}).") from error
     if response.is_error:
         try:
-            detail = response.json()["detail"]
+            body = response.json()
+            detail = body.get("detail") or body["error"]
         except (ValueError, KeyError):
             detail = f"HTTP {response.status_code}"
         if isinstance(detail, dict):
@@ -37,6 +38,16 @@ def _call(method: str, path: str, **kwargs) -> httpx.Response:
 
 def flagged() -> list[dict]:
     return _call("GET", "/invoices", params={"status": "needs_review", "limit": 200}).json()
+
+
+def failed() -> list[dict]:
+    """Stored files that no model could read."""
+    return _call("GET", "/invoices", params={"status": "failed", "limit": 200}).json()
+
+
+def retry(invoice_id: str) -> None:
+    # Reading a scan and trying every model can take minutes.
+    _call("POST", f"/invoices/{invoice_id}/retry", timeout=600)
 
 
 def original_file(invoice_id: str) -> bytes:

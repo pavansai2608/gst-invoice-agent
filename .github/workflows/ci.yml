@@ -59,6 +59,8 @@ jobs:
             echo "N8N_ENCRYPTION_KEY=$(openssl rand -hex 24)"
             echo "API_KEY=$(openssl rand -hex 24)"
             echo "COMPANY_GSTIN=36AAACS1234K1ZI"
+            echo "ALLOWED_SENDERS=e2e@example.com"
+            echo "GOOGLE_SHEET_ID=ci-placeholder-sheet"
             echo "LLM_RETRY_DELAY_SECONDS=10"
             echo "GEMINI_API_KEY=$GEMINI_API_KEY"
           } > .env

@@ -2,7 +2,8 @@
 
 **Nothing here has been deployed or tried on AWS.** These notes are a plan for one small business.
 The images were built and run locally on arm64, and the external-database Compose file was run
-against a Postgres outside Compose. The email intake (n8n) is not merged yet and is not covered.
+against a Postgres outside Compose. The email intake (n8n) is not
+covered: it has only been run on one computer, with a test Google account.
 
 ## Shape
 

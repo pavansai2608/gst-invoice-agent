@@ -1,7 +1,8 @@
 """GST checks and per-field confidence. Plain Python and Decimal only; no model involved."""
 
+import re
 from dataclasses import asdict, dataclass
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 
 from backend.extraction.schema import InvoiceData
@@ -25,6 +26,11 @@ REQUIRED_FIELDS = (
     "supplier_gstin", "vendor_name", "buyer_gstin", "invoice_number",
     "invoice_date", "taxable_value", "total",
 )  # fmt: skip
+# These look like invoices and their sums are right, but booking one as a purchase is wrong.
+_OTHER_DOCUMENT = re.compile(r"\b(credit\s+note|debit\s+note|pro[\s-]*forma)\b", re.IGNORECASE)
+# CGST Rule 46(b): at most 16 letters, digits, hyphens and slashes.
+_INVOICE_NUMBER = re.compile(r"[A-Za-z0-9/-]{1,16}")
+_NOT_NEGATIVE = ("taxable_value", "cgst", "sgst", "igst", "cess", "total")
 MISSING, FAILED_RULE, NOT_IN_DOCUMENT, CONFIRMED = 0.0, 0.3, 0.5, 1.0
 
 
@@ -83,6 +89,7 @@ def validate(
 
     _check_tax_type(data, fail, differs)
     _check_amounts(data, fail, differs)
+    _check_document(data, document_text, fail)
     return Result(issues, _confidence(data, document_text, issues))
 
 
@@ -148,6 +155,23 @@ def _check_amounts(data: InvoiceData, fail, differs) -> None:
         expected = data.taxable_value + taxes + (data.cess or zero) + round_off
         if differs(expected, data.total):
             fail("total", "total_math", "Taxable value plus taxes does not equal the total.")
+
+
+def _check_document(data: InvoiceData, document_text: str | None, fail) -> None:
+    """Is this a normal invoice at all?"""
+    if other := _OTHER_DOCUMENT.search(document_text or ""):
+        name = " ".join(other.group().lower().split())
+        fail("document", "not_an_invoice", f"The document mentions '{name}'. Is it an invoice?")
+    number = "".join((data.invoice_number or "").split())
+    if number and not _INVOICE_NUMBER.fullmatch(number):
+        message = "Invoice numbers have at most 16 letters, digits, hyphens and slashes."
+        fail("invoice_number", "number_format", message)
+    # One day of slack, because the server's clock may be in another time zone.
+    if data.invoice_date and data.invoice_date > date.today() + timedelta(days=1):
+        fail("invoice_date", "future_date", "The invoice date is in the future.")
+    for field in _NOT_NEGATIVE:
+        if (getattr(data, field) or 0) < 0:
+            fail(field, "negative", f"{field} is negative, as on a credit note.")
 
 
 def _confidence(data: InvoiceData, text: str | None, issues: list[Issue]) -> dict[str, float]:
