@@ -37,20 +37,20 @@ From [Render's documentation](https://render.com/docs/free), read on 27 December
   deleted. It has no backups.
 - 750 instance hours a month, 1 GB of database storage.
 
-Measured on 28 December 2026 in a container limited to the free plan's 0.1 processor and 512 MB. This
-ran on a Mac, not on Render, whose processors may be slower:
+Measured on 28 December 2026 with the Next.js web app, in a container limited to the free plan's 0.1
+processor and 512 MB. This ran on a Mac, not on Render, whose processors may be slower. One run:
 
 | Step | Result |
 |---|---|
-| Start until the screen answers | 149 s (Render allows 15 minutes) |
-| Read a digital synthetic PDF | 16 s |
-| Read a synthetic scan | 60 s |
-| Highest memory use | 322 MB |
-| Health checks failed while reading | 0 of 31 |
+| Start until the web app answers | 78 s (Render allows 15 minutes) |
+| Read a digital synthetic PDF | 6 s, approved automatically |
+| Read a synthetic scan | 39 s, sent to review |
+| Open the list of invoices | 5 s |
+| Highest memory use seen | 218 MiB |
+| Health checks failed while reading | 0 of 10 |
 
-Both files were read by the Groq fallback, because the daily Gemini limit was used up. Groq reads
-always go to review. In a second run with Gemini, without the processor limit, the digital PDF was
-approved automatically and the scan went to review because its supplier GSTIN was misread.
+Both files were read by Gemini. If the Gemini limit is used up, the Groq fallback reads them, and Groq
+reads always go to review.
 
 ## Stop it
 
