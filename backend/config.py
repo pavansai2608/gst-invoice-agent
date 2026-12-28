@@ -43,6 +43,15 @@ class Settings(BaseSettings):
     allowed_senders: str = ""
     google_sheet_id: str = ""
 
+    # Tally export. Empty company means the one that is open in Tally.
+    tally_company: str = Field(default="", max_length=100)
+    tally_purchase_ledger: str = Field(default="Purchase", min_length=1, max_length=100)
+    tally_cgst_ledger: str = Field(default="Input CGST", min_length=1, max_length=100)
+    tally_sgst_ledger: str = Field(default="Input SGST", min_length=1, max_length=100)
+    tally_igst_ledger: str = Field(default="Input IGST", min_length=1, max_length=100)
+    tally_cess_ledger: str = Field(default="Input Cess", min_length=1, max_length=100)
+    tally_round_off_ledger: str = Field(default="Round Off", min_length=1, max_length=100)
+
     llm_provider: Literal["gemini", "groq"] = "gemini"
     gemini_api_key: SecretStr = SecretStr("")
     gemini_model: str = "gemini-3.5-flash-lite"

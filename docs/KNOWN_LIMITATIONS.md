@@ -37,6 +37,14 @@
 - The review screen has one optional shared password (`REVIEW_PASSWORD`) and no user accounts. Without
   it, anyone who can open the screen can approve invoices, so it is bound to this computer only.
   Wrong passwords are slowed down but not locked out, so the password must be long and random.
+- The Tally export has not been imported into TallyPrime. Tally's help pages show no purchase voucher
+  sample, so the supplier-invoice fields, the Purchase voucher and re-import behaviour are unverified.
+  Try it on a backup company first.
+- Tally export: one purchase ledger for all rates, no GST details on ledgers or vouchers (so Tally's
+  GST returns will not pick them up as they are), and vendors with the same name share one ledger.
+  A vendor named like one of your own ledgers (a bank, say) would post to that ledger, so read the
+  list of ledgers in the masters file before importing it.
+  Importing the same file twice may add the vouchers twice unless Tally is set to overwrite them.
 - History does not record who made a change, as there are no user accounts.
 - A failed extraction cannot be typed in by hand. It is listed on the review screen, where it can be
   read again; nothing retries it automatically.

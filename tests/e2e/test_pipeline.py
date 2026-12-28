@@ -67,6 +67,10 @@ def test_correct_and_approve_on_the_review_screen(api, stack, seed, page):
     assert stored["status"] == "approved"
     assert stored["history"][0]["changes"]["total"]["new"] == label["total"]
 
+    vouchers = api.get("/exports/tally", params={"part": "vouchers"})
+    assert vouchers.status_code == 200
+    assert f"<REFERENCE>{label['invoice_number']}</REFERENCE>" in vouchers.text
+
 
 def test_email_intake_to_sheet_row(api, stack, seed):
     """Everything up to the Google Sheets call, which needs a Google account."""

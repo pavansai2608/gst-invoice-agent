@@ -90,6 +90,23 @@ an override reason is required. Rejecting needs a reason. Old and new values are
 `GET /invoices/{id}`. Files that no model could read are listed at the top with a "Read again" button
 (`POST /invoices/{id}/retry`).
 
+## Tally export
+
+Approved purchase invoices can be downloaded as two TallyPrime XML files:
+
+```bash
+curl -H "X-API-Key: $API_KEY" -o tally-masters.xml \
+    "http://127.0.0.1:$BACKEND_PORT/exports/tally?part=masters&from=2026-04-01&to=2026-04-30"
+curl -H "X-API-Key: $API_KEY" -o tally-vouchers.xml \
+    "http://127.0.0.1:$BACKEND_PORT/exports/tally?part=vouchers&from=2026-04-01&to=2026-04-30"
+```
+
+Back up the Tally company first. In TallyPrime press Alt+O, import `tally-masters.xml` under
+**Masters** with existing masters set to be ignored, then `tally-vouchers.xml` under
+**Transactions**. Set the ledger names with the `TALLY_*` variables to match your company.
+`GET /exports/tally/summary` lists approved invoices that are left out and why.
+**The files have not been imported into TallyPrime**; they follow Tally's published XML format.
+
 ## MCP server
 
 Other agents can use the service through three tools: `process_invoice`, `get_invoice` and
