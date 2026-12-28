@@ -1,11 +1,19 @@
+import io
 import random
 import subprocess
 import sys
 from pathlib import Path
 
+import pypdfium2
 import pytest
+from PIL import Image
 
-from backend.extraction.documents import DocumentError, load_document
+from backend.extraction.documents import (
+    MAX_IMAGE_PIXELS,
+    DocumentError,
+    load_document,
+    page_image,
+)
 from backend.validation.gstin import is_valid_gstin
 from finetune.data.generate import as_scan, make_gstin, make_invoice, render_pdf
 
@@ -58,9 +66,8 @@ def test_pdfs_read_at_the_same_time_do_not_crash_the_process():
     code = """
 import random
 from concurrent.futures import ThreadPoolExecutor
-from backend.extraction.documents import load_document
+from backend.extraction.documents import load_document, page_image
 from finetune.data.generate import make_gstin, make_invoice, render_pdf
-from review_app.rendering import pdf_pages
 rng = random.Random(1)
 files = [render_pdf(make_invoice(rng, n, make_gstin(rng, "36")), n % 2) for n in range(4)]
 def read(n):
@@ -68,9 +75,20 @@ def read(n):
 expected = [read(n) for n in range(4)]
 with ThreadPoolExecutor(16) as pool:
     assert list(pool.map(read, range(800))) == expected * 200
-    assert all(len(pages) == 1 for pages in pool.map(lambda n: pdf_pages(files[n % 4]), range(32)))
+    assert all(pool.map(lambda n: page_image(files[n % 4], 1), range(32)))
 """
     root = Path(__file__).resolve().parents[1]
     command = [sys.executable, "-c", code]
     done = subprocess.run(command, cwd=root, capture_output=True, text=True)  # noqa: S603 - fixed code
     assert done.returncode == 0, done.stderr[-500:]
+
+
+def test_a_huge_page_is_drawn_smaller():
+    pdf = pypdfium2.PdfDocument.new()
+    pdf.new_page(20_000, 20_000)
+    out = io.BytesIO()
+    pdf.save(out)
+    content, mime_type = page_image(out.getvalue(), 1)
+    width, height = Image.open(io.BytesIO(content)).size
+    assert mime_type == "image/png"
+    assert width * height <= MAX_IMAGE_PIXELS / 4 * 1.01

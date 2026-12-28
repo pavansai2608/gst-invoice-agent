@@ -50,6 +50,39 @@ def load_document(data: bytes, max_pages: int, ocr_timeout: int) -> Document:
     return Document(data=data, mime_type=mime_type, text=text)
 
 
+def page_count(data: bytes) -> int:
+    """How many pages of a stored file can be shown."""
+    if detect_mime_type(data) != "application/pdf":
+        return 1
+    try:
+        with _PDFIUM, closing(pypdfium2.PdfDocument(data)) as pdf:
+            return len(pdf)
+    except pypdfium2.PdfiumError as error:
+        raise DocumentError("The PDF is damaged or password protected.") from error
+
+
+def page_image(data: bytes, number: int) -> tuple[bytes, str] | None:
+    """One page as a picture and its type, so that any screen can show it. None if there is none."""
+    mime_type = detect_mime_type(data)
+    if mime_type != "application/pdf":
+        return (data, mime_type) if number == 1 else None
+    try:
+        with _PDFIUM, closing(pypdfium2.PdfDocument(data)) as pdf:
+            if number > len(pdf):
+                return None
+            with closing(pdf[number - 1]) as page:
+                width, height = page.get_size()
+                # A page can claim any size, so large ones are drawn smaller.
+                scale = min(1.6, (MAX_IMAGE_PIXELS / 4 / max(width * height, 1)) ** 0.5)
+                with closing(page.render(scale=scale)) as bitmap:
+                    image = bitmap.to_pil().copy()  # the original shares PDFium's memory
+    except pypdfium2.PdfiumError as error:
+        raise DocumentError("The PDF is damaged or password protected.") from error
+    buffer = io.BytesIO()
+    image.save(buffer, "PNG")
+    return buffer.getvalue(), "image/png"
+
+
 def _pdf_text(data: bytes, max_pages: int, ocr_timeout: int) -> str:
     try:
         with _PDFIUM:
