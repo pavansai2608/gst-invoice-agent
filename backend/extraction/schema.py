@@ -14,6 +14,8 @@ _DATE_FORMATS = (
     "%Y-%m-%d", "%d-%m-%Y", "%d/%m/%Y", "%d.%m.%Y",
     "%d-%b-%Y", "%d %b %Y", "%d %B %Y", "%d-%m-%y", "%d/%m/%y",
 )  # fmt: skip
+# Larger numbers are misreads. They would also break sums and the numbers sent to the sheet.
+_MAX_AMOUNT = Decimal(10) ** 12
 _NULLABLE_STRING = WithJsonSchema({"type": ["string", "null"]})
 
 
@@ -27,7 +29,7 @@ def parse_amount(value: object) -> Decimal | None:
         number = Decimal(text)
     except InvalidOperation:
         return None
-    return number if number.is_finite() else None
+    return number if number.is_finite() and abs(number) < _MAX_AMOUNT else None
 
 
 def parse_date(value: object) -> date | None:
