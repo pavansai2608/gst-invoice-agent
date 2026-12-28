@@ -71,9 +71,9 @@ review.example.com {
 }
 ```
 
-**The review screen has no sign-in of its own.** Anyone who can open it can approve invoices, so never
-publish it without the `basic_auth` block, and use a long random password: Caddy does not lock out
-repeated guesses. If only your own staff need it, do not publish it at all:
+**The review screen has only an optional shared password** (`REVIEW_PASSWORD`). Anyone who gets past it
+can approve invoices, so never publish it without the `basic_auth` block, and use a long random
+password: Caddy does not lock out repeated guesses. If only your own staff need it, do not publish it at all:
 open no inbound port for it and forward it to your computer:
 
 ```bash

@@ -6,3 +6,4 @@
 !review_app/
 **/__pycache__/
 !alembic.ini
+!infra/render_start.py

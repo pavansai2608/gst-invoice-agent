@@ -63,7 +63,7 @@
   On the 150 validation invoices it adds no review, but none of them has a discounted line.
 - **Deployment plan: one small arm64 instance with a managed database.** The app has one business as
   its user and keeps files in Postgres, so one instance plus RDS with automated backups is enough. The
-  review screen has no sign-in, so it is either not published or put behind the proxy's password.
+  review screen has no user accounts, so it is either not published or put behind the proxy's password.
 - **PDF reading takes turns.** The PDF library (PDFium) is not thread-safe, and parallel uploads crashed
   the process in testing. A lock covers PDFium only; OCR still runs in parallel.
 - **Upload size is counted while the bytes arrive.** A request can leave out its length, and the body is
@@ -73,3 +73,6 @@
 - **Deciding on an invoice locks its row**, so two people cannot approve and reject it at once.
 - **An unverified sender means review, not refusal.** Small vendors often have no DMARC record, so
   refusing their mail would lose real invoices, and approving it automatically would trust a forgery.
+- **The Render demo runs both programs in one container.** Free services there cannot receive private
+  traffic, so a separate backend would have to be public. In one container only the screen is, and it
+  refuses to start without a long password.

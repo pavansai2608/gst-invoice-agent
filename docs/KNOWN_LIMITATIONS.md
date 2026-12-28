@@ -34,7 +34,9 @@
   unless `FORWARDED_ALLOW_IPS` names the proxy (docs/DEPLOYMENT.md).
 - The AWS notes have not been tried on AWS, and their cost figures are rough.
 - One business only. There is no tenant separation and there are no user accounts.
-- The review screen has no sign-in. It is bound to this computer only and must not be exposed.
+- The review screen has one optional shared password (`REVIEW_PASSWORD`) and no user accounts. Without
+  it, anyone who can open the screen can approve invoices, so it is bound to this computer only.
+  Wrong passwords are slowed down but not locked out, so the password must be long and random.
 - History does not record who made a change, as there are no user accounts.
 - A failed extraction cannot be typed in by hand. It is listed on the review screen, where it can be
   read again; nothing retries it automatically.
