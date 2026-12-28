@@ -88,6 +88,22 @@ def test_rounding_within_tolerance_passes_and_beyond_fails():
     assert "round_off_large" in codes(label(round_off="5.00", total="1185.00"))
 
 
+@pytest.mark.parametrize(
+    ("quantity", "unit_price", "flagged"),
+    [
+        ("10", "100.001", False),  # a paisa of rounding, either way
+        ("10", "99.999", False),
+        ("49", "100.00", True),  # quantity read too high
+        ("10", "120.00", True),  # a discount: a person approves it
+        ("9", "100.00", True),  # quantity read too low
+    ],
+)
+def test_line_value_must_equal_quantity_times_rate(quantity, unit_price, flagged):
+    values = label()
+    values["line_items"][0] |= {"quantity": quantity, "unit_price": unit_price}
+    assert ("line_math" in codes(values)) is flagged
+
+
 def test_wrong_line_and_tax_totals():
     assert "lines_total" in codes(label(taxable_value="900.00", total="1080.00"))
     assert "tax_math" in codes(label(cgst="50.00", sgst="50.00", total="1100.00"))
@@ -116,6 +132,15 @@ def test_old_rate_on_an_old_invoice_is_accepted():
 def test_missing_and_foreign_buyer():
     assert "missing" in codes(label(total=None))
     assert "not_our_gstin" in codes(label(buyer_gstin=gstin("29")))
+
+
+def test_supplier_gstin_must_not_be_ours():
+    result = run(label(supplier_gstin=OUR_GSTIN))
+    assert [(issue.field, issue.code) for issue in result.issues] == [
+        ("supplier_gstin", "supplier_is_us")
+    ]
+    assert result.confidence["supplier_gstin"] == 0.3
+    assert not result.passed(0.8)
 
 
 def test_missing_place_of_supply_uses_buyer_state_and_lowers_confidence():
