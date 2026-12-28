@@ -80,8 +80,8 @@ Nothing wrong on `test_v1`. On `public_v1`, all three line quantities on one ima
 Mostly the text's fault. The right value was not in the extracted text for 55 of 68 wrong values on
 `test_v1` and 159 of 191 on `public_v1`. Typical: OCR adds or changes a character in a GSTIN
 (`synthetic_test_0002.jpg`). Its two wrong auto-approvals were quantities that OCR had misread
-upward (19 as 49, 11 as 14). A line value below quantity x price is treated as a discount, so no
-rule objects.
+upward (19 as 49, 11 as 14). A line value below quantity x price was treated as a discount then, so
+no rule objected. The two must now match.
 
 ### Qwen before fine-tuning
 
@@ -92,7 +92,7 @@ rule objects.
 - Makes things up. For `syn_0_00115.jpg` it returned a placeholder invoice from "XYZ Corporation"
   with GSTIN `1A2B3C4D5E6F7890`.
 - All 8 invoices it got past the rules had something wrong. In `synthetic_test_0016.pdf` it gave our
-  own GSTIN as the supplier's, and no rule objects to that.
+  own GSTIN as the supplier's, and no rule objected to that then. One does now.
 
 ### Qwen fine-tuned
 
@@ -132,3 +132,6 @@ uv run python evals/failures.py
 
 The Gemini runs are made with `evals/baseline.py` (commands in the README). Saved answers of the
 local model are in `evals/predictions/`, scored records in `evals/results/`.
+
+The tables were scored before the supplier-is-us check and the stricter line check were added.
+Scoring again applies the current rules, so the review and auto-approval columns can differ.

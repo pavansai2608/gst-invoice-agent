@@ -52,6 +52,10 @@
   rerun without a GPU.
 - **Gemini stays the extractor.** The fine-tuned model does not beat it (docs/COMPARISON.md), so it
   is not wired into the app.
+- **A line value must equal quantity x unit price.** Taking a lower value as a discount let a
+  quantity read too high pass (19 read as 49), so a person now decides. Accepting it only when the
+  invoice says "discount" was the other choice; this one is simpler and does not depend on the OCR.
+  On the 150 validation invoices it adds no review, but none of them has a discounted line.
 - **Deployment plan: one small arm64 instance with a managed database.** The app has one business as
   its user and keeps files in Postgres, so one instance plus RDS with automated backups is enough. The
   review screen has no sign-in, so it is either not published or put behind the proxy's password.
