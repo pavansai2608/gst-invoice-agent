@@ -15,3 +15,8 @@ Rules:
 - place_of_supply: the state name or code as printed.
 - tax_rate is the total GST percentage of the line (CGST + SGST, or IGST) only if printed.
 - total is the final amount payable."""
+
+
+def text_prompt(document_text: str) -> str:
+    """The user message for models that get the extracted text instead of the file."""
+    return f"Invoice text:\n<<<\n{document_text}\n>>>"

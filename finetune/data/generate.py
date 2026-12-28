@@ -18,6 +18,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen.canvas import Canvas
 
 from backend.validation.gstin import check_digit
+from finetune.data.layouts import LAYOUTS
 
 STATES = {"36": "Telangana", "29": "Karnataka", "27": "Maharashtra", "33": "Tamil Nadu"}
 BUYER_STATE = "36"
@@ -42,7 +43,9 @@ def make_gstin(rng: random.Random, state: str) -> str:
     return body + check_digit(body)
 
 
-def make_invoice(rng: random.Random, index: int, buyer_gstin: str) -> dict:
+def make_invoice(
+    rng: random.Random, index: int, buyer_gstin: str, vendors: tuple[str, ...] = tuple(VENDORS)
+) -> dict:
     """Build the label. All amounts are calculated here, in Python."""
     state = rng.choice(list(STATES))
     lines, tax_total, taxable_total = [], Decimal(0), Decimal(0)
@@ -70,7 +73,7 @@ def make_invoice(rng: random.Random, index: int, buyer_gstin: str) -> dict:
     total = money(exact.quantize(Decimal(1), rounding=ROUND_HALF_UP))
     return {
         "supplier_gstin": make_gstin(rng, state),
-        "vendor_name": rng.choice(VENDORS),
+        "vendor_name": rng.choice(vendors),
         "buyer_gstin": buyer_gstin,
         "invoice_number": f"SYN/{index:04d}/{rng.randint(100, 999)}",
         "invoice_date": str(date(2025, 10, 1) + timedelta(days=rng.randint(0, 420))),
@@ -94,54 +97,83 @@ def _totals(label: dict) -> list[tuple[str, str]]:
     return [(title, label[key]) for title, key in names if label[key] is not None]
 
 
+def indian_grouping(value: str) -> str:
+    """123456.50 -> 1,23,456.50"""
+    sign, value = ("-", value[1:]) if value.startswith("-") else ("", value)
+    whole, _, paise = value.partition(".")
+    head, tail = whole[:-3], whole[-3:]
+    while len(head) > 2:
+        head, tail = head[:-2], f"{head[-2:]},{tail}"
+    grouped = f"{head},{tail}" if head else tail
+    return f"{sign}{grouped}.{paise}" if paise else f"{sign}{grouped}"
+
+
+_WIDTHS = {
+    "description": 160, "hsn_sac": 60, "quantity": 55, "unit_price": 75,
+    "taxable_value": 95, "tax_rate": 55,
+}  # fmt: skip
+_AMOUNTS = {"unit_price", "taxable_value"}
+
+
 def render_pdf(label: dict, layout: int, note: str | None = None) -> bytes:
-    """Draw the invoice in one of three layouts. `note` adds free text, used for tests."""
+    """Draw the invoice in one of the layouts. `note` adds free text, used for tests."""
+    style = LAYOUTS[layout]
     buffer = io.BytesIO()
-    canvas = Canvas(buffer, pagesize=A4)
+    canvas = Canvas(buffer, pagesize=A4, invariant=1)
     width, height = A4
-    font = ("Helvetica", "Times-Roman", "Courier")[layout]
-    bold = ("Helvetica-Bold", "Times-Bold", "Courier-Bold")[layout]
     left, y = 40, height - 50
 
-    def write(text: str, x: float = left, size: int = 10, face: str = font) -> None:
+    def write(text: str, x: float = left, size: int = 10, face: str = style.font) -> None:
         canvas.setFont(face, size)
         canvas.drawString(x, y, text)
 
-    write("TAX INVOICE", x=(left, width / 2 - 40, width - 170)[layout], size=14, face=bold)
+    def amount(value: str) -> str:
+        return indian_grouping(value) if style.group_digits else value
+
+    write(style.title, x=style.title_x, size=14, face=style.bold)
     y -= 26
-    write(label["vendor_name"], size=12, face=bold)
+    top = y
+    write(label["vendor_name"], size=12, face=style.bold)
     y -= 15
     write(f"GSTIN: {label['supplier_gstin']}")
     y -= 24
-    shown_date = date.fromisoformat(label["invoice_date"]).strftime(
-        ("%d-%m-%Y", "%d/%m/%Y", "%d %b %Y")[layout]
+    shown_date = date.fromisoformat(label["invoice_date"]).strftime(style.date_format)
+    meta = (
+        f"{style.number_label}: {label['invoice_number']}",
+        f"{style.date_label}: {shown_date}",
+        f"{style.buyer_label}: {label['buyer_gstin']}",
+        f"{style.place_label}: {label['place_of_supply']}",
     )
-    for line in (
-        f"Invoice No: {label['invoice_number']}",
-        f"Invoice Date: {shown_date}",
-        f"Buyer GSTIN: {label['buyer_gstin']}",
-        f"Place of Supply: {label['place_of_supply']}",
-    ):
-        write(line)
+    meta_x, below = left, None
+    if style.meta_on_right:
+        meta_x, below, y = 320, y, top
+    for line in meta:
+        write(line, x=meta_x)
         y -= 15
+    y = min(y, below) if below is not None else y
     y -= 12
-    columns = (40, 200, 260, 320, 400, 500)
-    headings = ("Description", "HSN", "Qty", "Rate", "Taxable", "GST %")
-    for x, heading in zip(columns, headings, strict=True):
-        write(heading, x=x, face=bold)
+    positions, x = [], left
+    for key in style.columns:
+        positions.append(x)
+        x += _WIDTHS[key]
+    for x, heading in zip(positions, style.headings, strict=True):
+        write(heading, x=x, face=style.bold)
     y -= 6
     canvas.line(left, y, width - 40, y)
     y -= 14
-    keys = ("description", "hsn_sac", "quantity", "unit_price", "taxable_value", "tax_rate")
     for item in label["line_items"]:
-        for x, key in zip(columns, keys, strict=True):
-            write(item[key], x=x)
+        for x, key in zip(positions, style.columns, strict=True):
+            text = amount(item[key]) if key in _AMOUNTS else item[key]
+            if key == "tax_rate" and style.percent_sign:
+                text = f"{text}%"
+            write(text, x=x)
         y -= 16
     y -= 12
-    label_x = (340, 340, 40)[layout]
     for title, value in _totals(label):
-        write(title, x=label_x, face=bold if title == "Total amount" else font)
-        write(value, x=label_x + 130)
+        is_total = title == "Total amount"
+        write(style.total_label if is_total else title, x=style.totals_x,
+              face=style.bold if is_total else style.font)  # fmt: skip
+        write(amount(value), x=style.totals_x + 140)
         y -= 16
     if note:
         y -= 20

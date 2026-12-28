@@ -1,0 +1,33 @@
+{
+  "supplier_gstin": "29SJJMA3284F1ZX",
+  "vendor_name": "Brahmaputra Agro Inputs",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0018/772",
+  "invoice_date": "2026-02-18",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "7",
+      "unit_price": "315.94",
+      "taxable_value": "2211.58",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "15",
+      "unit_price": "667.18",
+      "taxable_value": "10007.70",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "12219.28",
+  "cgst": null,
+  "sgst": null,
+  "igst": "898.47",
+  "cess": null,
+  "round_off": "0.25",
+  "total": "13118.00"
+}

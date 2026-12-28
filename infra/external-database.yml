@@ -1,0 +1,17 @@
+# Override for docker-compose.aws.yml: no local Postgres or n8n, and restart after a reboot.
+services:
+  postgres:
+    profiles: [local-database]
+
+  backend:
+    restart: unless-stopped
+    depends_on: !reset {}
+    environment:
+      POSTGRES_HOST: ${POSTGRES_HOST:?set POSTGRES_HOST in .env to the database address}
+
+  review:
+    restart: unless-stopped
+
+  # Email intake is not part of the AWS notes.
+  n8n:
+    profiles: [email-intake]

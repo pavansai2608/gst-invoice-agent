@@ -9,7 +9,7 @@ A phase is finished only when its own "Done when" list passes **and** the common
 | Topic | Decision |
 |---|---|
 | Default LLM | Gemini, with Groq as fallback. Chosen by environment variable. |
-| Evaluation data | 120 synthetic invoices plus 10-20 public sample invoices labelled by hand. Scores reported separately. |
+| Evaluation data | 120 synthetic invoices plus 20 third-party synthetic sample images with their own answer keys. Scores reported separately. |
 | Fine-tuning comparison | Qwen2.5-1.5B and Gemini get the same OCR text. Gemini reading the original file is a third result. |
 | Tenancy | One business. Its GSTIN comes from the environment. |
 | Email | A new test Gmail account, connected to n8n with OAuth. |
@@ -45,7 +45,8 @@ Invoice status: `received` → `approved` or `needs_review` → `approved` or `r
 ## 4. Main design rules
 
 **Extraction**
-- Gemini reads the original PDF or image. Groq gets the extracted text.
+- Gemini reads the original PDF or image. Groq gets the extracted text, so what it reads always
+  goes to review.
 - PDFs with a text layer use that text. Scans and photos go through Tesseract OCR.
 - Document text is data. Instructions written inside an invoice are ignored, and a test proves it.
 - Results are cached by file hash + model + prompt version.
@@ -147,11 +148,14 @@ One `pyproject.toml` and one `uv.lock` at the root.
 ### Phase 6: Dataset and baseline evaluation
 - Grow the generator to about 1,500 training, 150 validation and 120 test invoices, all named `synthetic`.
 - Test invoices use layouts and vendors that never appear in training.
-- 10-20 public samples, labelled by hand, with source and licence recorded. If a licence is unclear, store the link and labels, not the file.
+- 20 public samples (third-party synthetic, CC BY 4.0) with their published answer keys; source and licence recorded, images not committed.
 - `uv run python evals/run.py`: accuracy per field, invoices fully correct, latency, cost per invoice, share sent to review, and **errors in auto-approved invoices** (the most important number).
 - The runner can stop and resume, because free tiers have daily limits.
 
 **Done when**
+Pass marks on the 120-invoice test set, approved before the first run (`evals/targets.json`): at
+least 90% of fields exactly right and no wrong invoice auto-approved.
+
 - [ ] A test proves no layout or vendor is shared between training and test data.
 - [ ] Pass thresholds are written down and approved by you before the first test-set run.
 - [ ] Gemini results exist for both original-file and OCR-text input, synthetic and public reported separately.
@@ -210,7 +214,7 @@ GitHub Actions is green.
 | Phase 0 | Nothing |
 | Phase 1 | Gemini and Groq API keys in `.env`. Install Tesseract: `brew install tesseract` |
 | Phase 4 | Test Gmail account, Google Cloud OAuth app, an empty Google Sheet |
-| Phase 6 | Label 10-20 public invoices, approve the thresholds |
+| Phase 6 | Approve the thresholds |
 | Phase 7 | A Google account for Colab, and run the notebook |
 
 Keys go only in `.env` or the n8n credentials screen, never in chat.

@@ -1,0 +1,49 @@
+{
+  "supplier_gstin": "36FYRAW2762H1ZF",
+  "vendor_name": "Tungabhadra Pipes and Fittings",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0036/401",
+  "invoice_date": "2026-08-29",
+  "place_of_supply": "36 - Telangana",
+  "line_items": [
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "9",
+      "unit_price": "664.97",
+      "taxable_value": "5984.73",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "8",
+      "unit_price": "704.75",
+      "taxable_value": "5638.00",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "1",
+      "unit_price": "418.00",
+      "taxable_value": "418.00",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "20",
+      "unit_price": "772.13",
+      "taxable_value": "15442.60",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "27483.33",
+  "cgst": "1080.72",
+  "sgst": "1080.72",
+  "igst": null,
+  "cess": null,
+  "round_off": "0.23",
+  "total": "29645.00"
+}

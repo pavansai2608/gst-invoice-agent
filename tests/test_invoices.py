@@ -34,8 +34,8 @@ def make_label(seed: int = 1) -> dict:
 
 
 class FakeProvider:
-    def __init__(self, name="fake", answer=None, error=None):
-        self.name, self.model = name, f"{name}-model"
+    def __init__(self, name="fake", answer=None, error=None, reads_file=True):
+        self.name, self.model, self.reads_file = name, f"{name}-model", reads_file
         self.answer, self.error, self.calls = answer, error, 0
 
     def extract(self, document: Document) -> Completion:
@@ -92,6 +92,28 @@ def test_fallback_is_used_when_first_provider_fails(client):
     use(client, FakeProvider("one", error="timeout"), FakeProvider("two", json.dumps(label)))
     body = upload(client, render_pdf(label, 0)).json()
     assert body["provider"] == "two"
+
+
+def test_a_text_only_read_goes_to_review_and_a_person_can_approve_it(client):
+    label = make_label()
+    backup = FakeProvider("two", json.dumps(label), reads_file=False)
+    use(client, FakeProvider("one", error="timeout"), backup)
+    body = upload(client, render_pdf(label, 0)).json()
+    assert body["status"] == "needs_review"
+    assert [issue["code"] for issue in body["issues"]] == ["text_only"]
+    # A person has seen the document, so approving needs no override.
+    approved = client.post(
+        f"/invoices/{body['id']}/approve",
+        json={"data": body["extraction"]},
+        headers=HEADERS,
+    )
+    assert approved.status_code == 200
+    assert approved.json()["status"] == "approved"
+
+
+def test_only_gemini_reads_the_original_file():
+    assert GeminiProvider.reads_file
+    assert not GroqProvider.reads_file
 
 
 def test_all_providers_failing_is_recorded_and_retried(client):

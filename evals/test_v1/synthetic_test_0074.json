@@ -1,0 +1,25 @@
+{
+  "supplier_gstin": "29WVZSG3280H1Z7",
+  "vendor_name": "Periyar Plastic Industries",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0074/329",
+  "invoice_date": "2026-05-21",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "15",
+      "unit_price": "539.64",
+      "taxable_value": "8094.60",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "8094.60",
+  "cgst": null,
+  "sgst": null,
+  "igst": "404.73",
+  "cess": null,
+  "round_off": "-0.33",
+  "total": "8499.00"
+}

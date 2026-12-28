@@ -1,0 +1,41 @@
+{
+  "supplier_gstin": "29MEGLD8244B1ZM",
+  "vendor_name": "Tungabhadra Pipes and Fittings",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0072/265",
+  "invoice_date": "2026-07-11",
+  "place_of_supply": "36 - Telangana",
+  "line_items": [
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "5",
+      "unit_price": "453.98",
+      "taxable_value": "2269.90",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "16",
+      "unit_price": "553.73",
+      "taxable_value": "8859.68",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "4",
+      "unit_price": "845.66",
+      "taxable_value": "3382.64",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "14512.22",
+  "cgst": null,
+  "sgst": null,
+  "igst": "1460.44",
+  "cess": null,
+  "round_off": "0.34",
+  "total": "15973.00"
+}

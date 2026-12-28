@@ -1,0 +1,33 @@
+{
+  "supplier_gstin": "27LECYJ9565D1ZL",
+  "vendor_name": "Himalaya Scientific Co",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0055/244",
+  "invoice_date": "2026-02-14",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "1",
+      "unit_price": "672.20",
+      "taxable_value": "672.20",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "11",
+      "unit_price": "874.27",
+      "taxable_value": "9616.97",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "10289.17",
+  "cgst": null,
+  "sgst": null,
+  "igst": "601.84",
+  "cess": null,
+  "round_off": "-0.01",
+  "total": "10891.00"
+}

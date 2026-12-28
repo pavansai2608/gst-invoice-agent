@@ -1,0 +1,25 @@
+{
+  "supplier_gstin": "29FXBMS8440G1Z6",
+  "vendor_name": "Zanskar Outdoor Equipment",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0099/357",
+  "invoice_date": "2026-03-17",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "7",
+      "unit_price": "768.67",
+      "taxable_value": "5380.69",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "5380.69",
+  "cgst": null,
+  "sgst": null,
+  "igst": "269.03",
+  "cess": null,
+  "round_off": "0.28",
+  "total": "5650.00"
+}

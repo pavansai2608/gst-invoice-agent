@@ -5,12 +5,13 @@ from typing import Protocol
 
 import groq
 import httpx
+import httpx2
 from google import genai
 from google.genai import errors, types
 
 from backend.config import Settings
 from backend.extraction.documents import Document
-from backend.extraction.prompt import SYSTEM_PROMPT
+from backend.extraction.prompt import SYSTEM_PROMPT, text_prompt
 from backend.extraction.schema import InvoiceData
 
 _RETRYABLE_STATUS = {408, 429, 500, 502, 503, 504}
@@ -34,6 +35,7 @@ class Completion:
 class Provider(Protocol):
     name: str
     model: str
+    reads_file: bool  # False: it sees only the extracted text, so a person must check
 
     def extract(self, document: Document) -> Completion: ...
 
@@ -42,6 +44,7 @@ class GeminiProvider:
     """Reads the original PDF or image."""
 
     name = "gemini"
+    reads_file = True
 
     def __init__(self, settings: Settings) -> None:
         self.model = settings.gemini_model
@@ -71,7 +74,7 @@ class GeminiProvider:
                         max_output_tokens=self._max_tokens,
                     ),
                 )
-        except (errors.APIError, httpx.HTTPError) as error:
+        except (errors.APIError, httpx.HTTPError, httpx2.HTTPError) as error:
             code = getattr(error, "code", None)
             raise ProviderError(
                 f"Gemini call failed: {type(error).__name__} {code or ''}".strip(),
@@ -92,6 +95,7 @@ class GroqProvider:
     """Reads the extracted text only."""
 
     name = "groq"
+    reads_file = False
 
     def __init__(self, settings: Settings) -> None:
         self.model = settings.groq_model
@@ -109,7 +113,7 @@ class GroqProvider:
                     model=self.model,
                     messages=[
                         {"role": "system", "content": SYSTEM_PROMPT},
-                        {"role": "user", "content": f"Invoice text:\n<<<\n{document.text}\n>>>"},
+                        {"role": "user", "content": text_prompt(document.text)},
                     ],
                     response_format={"type": "json_schema", "json_schema": schema},
                     temperature=0,

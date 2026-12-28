@@ -1,0 +1,33 @@
+{
+  "supplier_gstin": "36VZAYK9691F1ZZ",
+  "vendor_name": "Tungabhadra Pipes and Fittings",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0022/729",
+  "invoice_date": "2026-01-04",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "17",
+      "unit_price": "752.46",
+      "taxable_value": "12791.82",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "10",
+      "unit_price": "784.68",
+      "taxable_value": "7846.80",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "20638.62",
+  "cgst": "1347.43",
+  "sgst": "1347.43",
+  "igst": null,
+  "cess": null,
+  "round_off": "-0.48",
+  "total": "23333.00"
+}

@@ -1,0 +1,25 @@
+{
+  "supplier_gstin": "36AKJWS6365H1Z8",
+  "vendor_name": "Ravi Medical Disposables",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0002/908",
+  "invoice_date": "2026-04-02",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "3",
+      "unit_price": "176.83",
+      "taxable_value": "530.49",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "530.49",
+  "cgst": "47.74",
+  "sgst": "47.74",
+  "igst": null,
+  "cess": null,
+  "round_off": "0.03",
+  "total": "626.00"
+}

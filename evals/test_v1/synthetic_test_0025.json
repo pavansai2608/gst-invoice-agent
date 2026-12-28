@@ -1,0 +1,41 @@
+{
+  "supplier_gstin": "29RGMDL9256G1Z0",
+  "vendor_name": "Musi Electrical Stores",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0025/674",
+  "invoice_date": "2026-06-12",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "15",
+      "unit_price": "805.47",
+      "taxable_value": "12082.05",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "1",
+      "unit_price": "245.28",
+      "taxable_value": "245.28",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "17",
+      "unit_price": "532.29",
+      "taxable_value": "9048.93",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "21376.26",
+  "cgst": null,
+  "sgst": null,
+  "igst": "1068.81",
+  "cess": null,
+  "round_off": "-0.07",
+  "total": "22445.00"
+}

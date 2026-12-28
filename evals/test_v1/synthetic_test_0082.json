@@ -1,0 +1,25 @@
+{
+  "supplier_gstin": "27WHNMX0330B1Z2",
+  "vendor_name": "Tungabhadra Pipes and Fittings",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0082/871",
+  "invoice_date": "2026-01-09",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "2",
+      "unit_price": "692.37",
+      "taxable_value": "1384.74",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "1384.74",
+  "cgst": null,
+  "sgst": null,
+  "igst": "249.25",
+  "cess": null,
+  "round_off": "0.01",
+  "total": "1634.00"
+}

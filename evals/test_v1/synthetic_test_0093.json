@@ -1,0 +1,49 @@
+{
+  "supplier_gstin": "27GSXFD4931C1Z3",
+  "vendor_name": "Musi Electrical Stores",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0093/767",
+  "invoice_date": "2026-01-13",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "7",
+      "unit_price": "123.94",
+      "taxable_value": "867.58",
+      "tax_rate": "18"
+    },
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "8",
+      "unit_price": "784.66",
+      "taxable_value": "6277.28",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "5",
+      "unit_price": "456.81",
+      "taxable_value": "2284.05",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "3",
+      "unit_price": "271.60",
+      "taxable_value": "814.80",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "10243.71",
+  "cgst": null,
+  "sgst": null,
+  "igst": "921.90",
+  "cess": null,
+  "round_off": "0.39",
+  "total": "11166.00"
+}

@@ -1,0 +1,41 @@
+{
+  "supplier_gstin": "29UUEFL0258F1ZQ",
+  "vendor_name": "Zanskar Outdoor Equipment",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0101/810",
+  "invoice_date": "2026-05-23",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "9",
+      "unit_price": "528.28",
+      "taxable_value": "4754.52",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "4",
+      "unit_price": "545.99",
+      "taxable_value": "2183.96",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "8",
+      "unit_price": "735.93",
+      "taxable_value": "5887.44",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "12825.92",
+  "cgst": null,
+  "sgst": null,
+  "igst": "1406.66",
+  "cess": null,
+  "round_off": "0.42",
+  "total": "14233.00"
+}

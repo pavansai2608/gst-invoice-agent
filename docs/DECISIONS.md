@@ -31,3 +31,32 @@
   unpredictability. `extraction/harness.py` holds provider order, retries, a total step limit, the
   cache and per-call logging.
 - **The eval set and gate are committed and frozen.** A test checks the files are unchanged.
+- **MCP over stdio, not a network port.** Only the program that starts the server can use it, so it
+  needs no extra authentication.
+- **MCP reads files only from one inbox folder.** An agent could be talked into asking for any path.
+- **Confidence threshold stays at 0.8.** On the 150 validation invoices every field was right and
+  no threshold from 0.5 to 1.0 approved a wrong one, so the data gives no reason to move it. The test
+  and public sets were not used to choose it.
+- **Third-party answer keys are compared by value.** They format amounts and names differently from
+  ours, so the public set ignores number formatting and capital letters in vendor names. The frozen
+  test set is compared exactly. The local model writes amounts as numbers, so its runs are also
+  saved compared by value; the exact reading stays the headline.
+- **Training text is built here and committed.** It is made by the app's own text reading and the
+  same Tesseract version as the baseline runs, so the models in the comparison see the same kind of
+  text. Colab then only trains. The two files are small (about 300 KB compressed).
+- **The local model is told the field names in its prompt.** Gemini and Groq get the schema through
+  their APIs. Qwen will use the same prompt before and after fine-tuning.
+- **4-bit base model (QLoRA).** It is the path Unsloth's own notebook uses and fits a free T4.
+- **A text-only read is never auto-approved.** With only the text, 2 of 91 auto-approved test
+  invoices were wrong; with the original file, none. The cost is manual checking while the backup
+  model is in use.
+- **Unsloth's default packing was left on.** It was found during the first run and changes how
+  examples are batched; the run's records say what was actually used.
+- **The local model runs on the GPU, scoring runs here.** The GPU gets prompts without answers and
+  sends back raw answers, which are committed. Scoring is then the same code as for Gemini and can be
+  rerun without a GPU.
+- **Gemini stays the extractor.** The fine-tuned model does not beat it (docs/COMPARISON.md), so it
+  is not wired into the app.
+- **Deployment plan: one small arm64 instance with a managed database.** The app has one business as
+  its user and keeps files in Postgres, so one instance plus RDS with automated backups is enough. The
+  review screen has no sign-in, so it is either not published or put behind the proxy's password.

@@ -1,0 +1,49 @@
+{
+  "supplier_gstin": "33JEDKK7715G1ZQ",
+  "vendor_name": "Tungabhadra Pipes and Fittings",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0056/611",
+  "invoice_date": "2026-06-13",
+  "place_of_supply": "36 - Telangana",
+  "line_items": [
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "12",
+      "unit_price": "610.42",
+      "taxable_value": "7325.04",
+      "tax_rate": "18"
+    },
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "6",
+      "unit_price": "235.14",
+      "taxable_value": "1410.84",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "19",
+      "unit_price": "138.69",
+      "taxable_value": "2635.11",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "15",
+      "unit_price": "757.94",
+      "taxable_value": "11369.10",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "22740.09",
+  "cgst": null,
+  "sgst": null,
+  "igst": "3567.24",
+  "cess": null,
+  "round_off": "-0.33",
+  "total": "26307.00"
+}

@@ -1,0 +1,41 @@
+{
+  "supplier_gstin": "33AGKYJ1954G1Z0",
+  "vendor_name": "Musi Electrical Stores",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0112/207",
+  "invoice_date": "2025-12-10",
+  "place_of_supply": "36 - Telangana",
+  "line_items": [
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "19",
+      "unit_price": "850.15",
+      "taxable_value": "16152.85",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "5",
+      "unit_price": "486.01",
+      "taxable_value": "2430.05",
+      "tax_rate": "5"
+    },
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "16",
+      "unit_price": "605.93",
+      "taxable_value": "9694.88",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "28277.78",
+  "cgst": null,
+  "sgst": null,
+  "igst": "1413.89",
+  "cess": null,
+  "round_off": "0.33",
+  "total": "29692.00"
+}

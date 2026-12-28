@@ -1,0 +1,33 @@
+{
+  "supplier_gstin": "33TXCMV3319A1ZJ",
+  "vendor_name": "Zanskar Outdoor Equipment",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0085/972",
+  "invoice_date": "2026-06-19",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "3",
+      "unit_price": "616.01",
+      "taxable_value": "1848.03",
+      "tax_rate": "18"
+    },
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "20",
+      "unit_price": "499.08",
+      "taxable_value": "9981.60",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "11829.63",
+  "cgst": null,
+  "sgst": null,
+  "igst": "2129.33",
+  "cess": null,
+  "round_off": "0.04",
+  "total": "13959.00"
+}

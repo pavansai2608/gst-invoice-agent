@@ -1,0 +1,33 @@
+{
+  "supplier_gstin": "27JHCXE9624E1ZU",
+  "vendor_name": "Zanskar Outdoor Equipment",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0044/381",
+  "invoice_date": "2025-11-08",
+  "place_of_supply": "36 - Telangana",
+  "line_items": [
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "19",
+      "unit_price": "615.70",
+      "taxable_value": "11698.30",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "17",
+      "unit_price": "176.51",
+      "taxable_value": "3000.67",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "14698.97",
+  "cgst": null,
+  "sgst": null,
+  "igst": "734.95",
+  "cess": null,
+  "round_off": "0.08",
+  "total": "15434.00"
+}

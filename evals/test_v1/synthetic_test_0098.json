@@ -1,0 +1,25 @@
+{
+  "supplier_gstin": "29TGUNS2168A1ZL",
+  "vendor_name": "Periyar Plastic Industries",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0098/294",
+  "invoice_date": "2026-04-18",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "20",
+      "unit_price": "684.66",
+      "taxable_value": "13693.20",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "13693.20",
+  "cgst": null,
+  "sgst": null,
+  "igst": "2464.78",
+  "cess": null,
+  "round_off": "0.02",
+  "total": "16158.00"
+}

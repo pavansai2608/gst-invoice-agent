@@ -1,0 +1,49 @@
+{
+  "supplier_gstin": "33UCDNX9324B1Z9",
+  "vendor_name": "Tungabhadra Pipes and Fittings",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0010/196",
+  "invoice_date": "2026-07-17",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "9",
+      "unit_price": "306.33",
+      "taxable_value": "2756.97",
+      "tax_rate": "5"
+    },
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "4",
+      "unit_price": "234.91",
+      "taxable_value": "939.64",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "13",
+      "unit_price": "451.87",
+      "taxable_value": "5874.31",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "6",
+      "unit_price": "576.37",
+      "taxable_value": "3458.22",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "13029.14",
+  "cgst": null,
+  "sgst": null,
+  "igst": "1415.12",
+  "cess": null,
+  "round_off": "-0.26",
+  "total": "14444.00"
+}

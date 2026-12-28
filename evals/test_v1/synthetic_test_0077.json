@@ -1,0 +1,33 @@
+{
+  "supplier_gstin": "27LTYAF4346G1ZU",
+  "vendor_name": "Ravi Medical Disposables",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0077/342",
+  "invoice_date": "2025-10-26",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "4",
+      "unit_price": "819.36",
+      "taxable_value": "3277.44",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "17",
+      "unit_price": "722.64",
+      "taxable_value": "12284.88",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "15562.32",
+  "cgst": null,
+  "sgst": null,
+  "igst": "1204.18",
+  "cess": null,
+  "round_off": "0.50",
+  "total": "16767.00"
+}

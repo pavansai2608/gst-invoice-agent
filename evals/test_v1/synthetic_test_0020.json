@@ -1,0 +1,33 @@
+{
+  "supplier_gstin": "33PKULG8074B1ZW",
+  "vendor_name": "Periyar Plastic Industries",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0020/510",
+  "invoice_date": "2026-11-19",
+  "place_of_supply": "36 - Telangana",
+  "line_items": [
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "10",
+      "unit_price": "737.86",
+      "taxable_value": "7378.60",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "1",
+      "unit_price": "716.31",
+      "taxable_value": "716.31",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "8094.91",
+  "cgst": null,
+  "sgst": null,
+  "igst": "1363.96",
+  "cess": null,
+  "round_off": "0.13",
+  "total": "9459.00"
+}

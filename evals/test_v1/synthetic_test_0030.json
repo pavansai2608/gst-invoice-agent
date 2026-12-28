@@ -1,0 +1,41 @@
+{
+  "supplier_gstin": "33UCCYC9568H1ZJ",
+  "vendor_name": "Sabarmati Fasteners",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0030/674",
+  "invoice_date": "2026-01-11",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "12",
+      "unit_price": "531.67",
+      "taxable_value": "6380.04",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "14",
+      "unit_price": "339.95",
+      "taxable_value": "4759.30",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "20",
+      "unit_price": "329.21",
+      "taxable_value": "6584.20",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "17723.54",
+  "cgst": null,
+  "sgst": null,
+  "igst": "886.18",
+  "cess": null,
+  "round_off": "0.28",
+  "total": "18610.00"
+}

@@ -1,0 +1,25 @@
+{
+  "supplier_gstin": "27KRVLG0805G1ZQ",
+  "vendor_name": "Tungabhadra Pipes and Fittings",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0092/743",
+  "invoice_date": "2026-06-01",
+  "place_of_supply": "36 - Telangana",
+  "line_items": [
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "15",
+      "unit_price": "802.86",
+      "taxable_value": "12042.90",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "12042.90",
+  "cgst": null,
+  "sgst": null,
+  "igst": "2167.72",
+  "cess": null,
+  "round_off": "0.38",
+  "total": "14211.00"
+}

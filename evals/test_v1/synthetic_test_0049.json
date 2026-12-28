@@ -1,0 +1,25 @@
+{
+  "supplier_gstin": "29URNVT3743B1ZM",
+  "vendor_name": "Sabarmati Fasteners",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0049/701",
+  "invoice_date": "2026-02-10",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "7",
+      "unit_price": "371.72",
+      "taxable_value": "2602.04",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "2602.04",
+  "cgst": null,
+  "sgst": null,
+  "igst": "130.10",
+  "cess": null,
+  "round_off": "-0.14",
+  "total": "2732.00"
+}

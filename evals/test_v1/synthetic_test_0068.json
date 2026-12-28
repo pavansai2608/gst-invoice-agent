@@ -1,0 +1,33 @@
+{
+  "supplier_gstin": "36VLUFV0248F1ZO",
+  "vendor_name": "Sabarmati Fasteners",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0068/424",
+  "invoice_date": "2025-12-13",
+  "place_of_supply": "36 - Telangana",
+  "line_items": [
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "11",
+      "unit_price": "98.24",
+      "taxable_value": "1080.64",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "11",
+      "unit_price": "842.03",
+      "taxable_value": "9262.33",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "10342.97",
+  "cgst": "328.82",
+  "sgst": "328.82",
+  "igst": null,
+  "cess": null,
+  "round_off": "0.39",
+  "total": "11001.00"
+}

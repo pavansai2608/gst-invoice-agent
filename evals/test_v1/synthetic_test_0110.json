@@ -1,0 +1,49 @@
+{
+  "supplier_gstin": "33UNYJR6799C1ZW",
+  "vendor_name": "Periyar Plastic Industries",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0110/194",
+  "invoice_date": "2026-08-25",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "9",
+      "unit_price": "400.12",
+      "taxable_value": "3601.08",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "5",
+      "unit_price": "540.00",
+      "taxable_value": "2700.00",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "19",
+      "unit_price": "818.25",
+      "taxable_value": "15546.75",
+      "tax_rate": "5"
+    },
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "13",
+      "unit_price": "50.45",
+      "taxable_value": "655.85",
+      "tax_rate": "5"
+    }
+  ],
+  "taxable_value": "22503.68",
+  "cgst": null,
+  "sgst": null,
+  "igst": "1476.18",
+  "cess": null,
+  "round_off": "0.14",
+  "total": "23980.00"
+}

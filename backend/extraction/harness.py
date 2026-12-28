@@ -1,11 +1,12 @@
 """The one place that decides how a model is called.
 
-Provider choice and order, retries, the total step limit, the answer cache and per-call logging
-all live here. Timeouts are set on each provider's client from LLM_TIMEOUT_SECONDS.
+Provider choice and order, retries, the total step limit, timeouts, the answer cache and per-call
+logging all live here.
 There is no free-running agent: the steps are fixed and every call is counted.
 """
 
 import logging
+import threading
 import time
 from dataclasses import dataclass
 from decimal import Decimal
@@ -40,6 +41,7 @@ class Outcome:
     provider: str
     model: str
     calls: list[Call]
+    reads_file: bool
 
 
 def cost_usd(settings: Settings, provider: str, completion: Completion) -> Decimal:
@@ -54,11 +56,32 @@ def cost_usd(settings: Settings, provider: str, completion: Completion) -> Decim
     return spent / Decimal(1_000_000)
 
 
+def _extract_in_time(provider: Provider, document: Document, seconds: float) -> Completion:
+    """A hard deadline for the whole call. Client timeouts only limit each wait for data, so a
+    server that answers slowly can run far past them."""
+    result: list = []
+
+    def work() -> None:
+        try:
+            result.append(provider.extract(document))
+        except BaseException as error:  # noqa: BLE001 - handed to the caller below
+            result.append(error)
+
+    thread = threading.Thread(target=work, daemon=True)
+    thread.start()
+    thread.join(seconds)
+    if not result:
+        raise ProviderError(f"{provider.name} did not answer within {seconds:g} seconds.")
+    if isinstance(result[0], BaseException):
+        raise result[0]
+    return result[0]
+
+
 def _call(provider: Provider, document: Document, settings: Settings, calls: list[Call]):
     started = time.monotonic()
     completion, data, failure = Completion(""), None, None
     try:
-        completion = provider.extract(document)
+        completion = _extract_in_time(provider, document, settings.llm_timeout_seconds)
         data = InvoiceData.model_validate_json(completion.text)
     except ProviderError as error:
         failure = error
@@ -99,7 +122,7 @@ def run(
         cached = session.get(LlmCache, key) if session else None
         if cached:
             data = InvoiceData.model_validate_json(cached.response)
-            return Outcome(data, provider.name, provider.model, calls)
+            return Outcome(data, provider.name, provider.model, calls, provider.reads_file)
         for attempt in range(settings.llm_max_retries + 1):
             if len(calls) >= settings.llm_max_steps:
                 errors.append("Step limit reached.")
@@ -123,5 +146,5 @@ def run(
                         response=raw,
                     )
                 )
-            return Outcome(data, provider.name, provider.model, calls)
+            return Outcome(data, provider.name, provider.model, calls, provider.reads_file)
     raise ProviderError(" ".join(errors) or "No provider is configured.", retryable=False)

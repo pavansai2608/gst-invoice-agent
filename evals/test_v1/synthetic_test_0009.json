@@ -1,0 +1,33 @@
+{
+  "supplier_gstin": "29WTGJH7126D1ZI",
+  "vendor_name": "Tungabhadra Pipes and Fittings",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0009/920",
+  "invoice_date": "2026-05-21",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "3",
+      "unit_price": "837.23",
+      "taxable_value": "2511.69",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "7",
+      "unit_price": "281.38",
+      "taxable_value": "1969.66",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "4481.35",
+  "cgst": null,
+  "sgst": null,
+  "igst": "806.64",
+  "cess": null,
+  "round_off": "0.01",
+  "total": "5288.00"
+}

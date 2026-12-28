@@ -1,0 +1,41 @@
+{
+  "supplier_gstin": "36TPXLP3608B1ZE",
+  "vendor_name": "Ravi Medical Disposables",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0051/414",
+  "invoice_date": "2025-12-25",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "9",
+      "unit_price": "621.99",
+      "taxable_value": "5597.91",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Corrugated carton",
+      "hsn_sac": "4819",
+      "quantity": "12",
+      "unit_price": "671.05",
+      "taxable_value": "8052.60",
+      "tax_rate": "5"
+    },
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "19",
+      "unit_price": "847.80",
+      "taxable_value": "16108.20",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "29758.71",
+  "cgst": "1791.00",
+  "sgst": "1791.00",
+  "igst": null,
+  "cess": null,
+  "round_off": "0.29",
+  "total": "33341.00"
+}

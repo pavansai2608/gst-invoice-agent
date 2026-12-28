@@ -1,0 +1,49 @@
+{
+  "supplier_gstin": "29RHCHH8121H1ZG",
+  "vendor_name": "Zanskar Outdoor Equipment",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0006/307",
+  "invoice_date": "2025-11-12",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "8",
+      "unit_price": "167.76",
+      "taxable_value": "1342.08",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "12",
+      "unit_price": "136.30",
+      "taxable_value": "1635.60",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "10",
+      "unit_price": "60.66",
+      "taxable_value": "606.60",
+      "tax_rate": "5"
+    },
+    {
+      "description": "LED tube light",
+      "hsn_sac": "9405",
+      "quantity": "1",
+      "unit_price": "672.21",
+      "taxable_value": "672.21",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "4256.49",
+  "cgst": null,
+  "sgst": null,
+  "igst": "687.31",
+  "cess": null,
+  "round_off": "0.20",
+  "total": "4944.00"
+}

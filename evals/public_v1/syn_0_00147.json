@@ -1,0 +1,65 @@
+{
+  "supplier_gstin": "27HCWFK7461H4Z9",
+  "vendor_name": "Sai Corporation",
+  "buyer_gstin": "36RCFCI4457R9Z1",
+  "invoice_number": "4628",
+  "invoice_date": "2026-05-13",
+  "place_of_supply": "Telangana (36)",
+  "line_items": [
+    {
+      "description": "Cotton Shirt",
+      "hsn_sac": "6205",
+      "quantity": "3.0",
+      "unit_price": "838.0",
+      "taxable_value": "2514.0",
+      "tax_rate": "5.0"
+    },
+    {
+      "description": "Hand Sanitizer 500ml",
+      "hsn_sac": "3808",
+      "quantity": "25.0",
+      "unit_price": "149.0",
+      "taxable_value": "3725.0",
+      "tax_rate": "18.0"
+    },
+    {
+      "description": "Toor Dal",
+      "hsn_sac": "0713",
+      "quantity": "20.0",
+      "unit_price": "137.2",
+      "taxable_value": "2744.0",
+      "tax_rate": "0.0"
+    },
+    {
+      "description": "Freight Charges (GTA)",
+      "hsn_sac": "996511",
+      "quantity": "2.0",
+      "unit_price": "7346.0",
+      "taxable_value": "14692.0",
+      "tax_rate": "5.0"
+    },
+    {
+      "description": "Refined Sunflower Oil 15L",
+      "hsn_sac": "1512",
+      "quantity": "12.0",
+      "unit_price": "1962.0",
+      "taxable_value": "23544.0",
+      "tax_rate": "5.0"
+    },
+    {
+      "description": "Consulting Services",
+      "hsn_sac": "998311",
+      "quantity": "1.0",
+      "unit_price": "2239.16",
+      "taxable_value": "2239.16",
+      "tax_rate": "18.0"
+    }
+  ],
+  "taxable_value": "49458.16",
+  "cgst": "0.0",
+  "sgst": "0.0",
+  "igst": "3111.05",
+  "cess": null,
+  "round_off": "-0.21",
+  "total": "52569.0"
+}

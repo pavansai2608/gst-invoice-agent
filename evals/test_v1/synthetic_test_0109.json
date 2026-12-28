@@ -1,0 +1,25 @@
+{
+  "supplier_gstin": "27KBHEY5439G1ZI",
+  "vendor_name": "Musi Electrical Stores",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0109/404",
+  "invoice_date": "2025-10-24",
+  "place_of_supply": "Telangana",
+  "line_items": [
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "18",
+      "unit_price": "768.25",
+      "taxable_value": "13828.50",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "13828.50",
+  "cgst": null,
+  "sgst": null,
+  "igst": "2489.13",
+  "cess": null,
+  "round_off": "0.37",
+  "total": "16318.00"
+}

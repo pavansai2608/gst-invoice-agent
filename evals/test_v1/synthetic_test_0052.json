@@ -1,0 +1,49 @@
+{
+  "supplier_gstin": "36HAMWD5653G1Z3",
+  "vendor_name": "Himalaya Scientific Co",
+  "buyer_gstin": "36AAACS1234K1ZI",
+  "invoice_number": "SYN/0052/439",
+  "invoice_date": "2026-10-23",
+  "place_of_supply": "36 - Telangana",
+  "line_items": [
+    {
+      "description": "Extension board",
+      "hsn_sac": "8536",
+      "quantity": "10",
+      "unit_price": "887.84",
+      "taxable_value": "8878.40",
+      "tax_rate": "18"
+    },
+    {
+      "description": "A4 copier paper",
+      "hsn_sac": "4802",
+      "quantity": "13",
+      "unit_price": "235.02",
+      "taxable_value": "3055.26",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Steel fasteners",
+      "hsn_sac": "7318",
+      "quantity": "19",
+      "unit_price": "686.73",
+      "taxable_value": "13047.87",
+      "tax_rate": "18"
+    },
+    {
+      "description": "Ball pens, box",
+      "hsn_sac": "9608",
+      "quantity": "9",
+      "unit_price": "765.05",
+      "taxable_value": "6885.45",
+      "tax_rate": "18"
+    }
+  ],
+  "taxable_value": "31866.98",
+  "cgst": "2868.03",
+  "sgst": "2868.03",
+  "igst": null,
+  "cess": null,
+  "round_off": "-0.04",
+  "total": "37603.00"
+}
