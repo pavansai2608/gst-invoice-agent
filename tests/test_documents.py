@@ -1,4 +1,7 @@
 import random
+import subprocess
+import sys
+from pathlib import Path
 
 import pytest
 
@@ -47,3 +50,27 @@ def test_generated_gstins_have_valid_check_digit(label):
     assert is_valid_gstin(label["supplier_gstin"])
     assert is_valid_gstin(label["buyer_gstin"])
     assert not is_valid_gstin(label["supplier_gstin"][:-1] + "!")
+
+
+def test_pdfs_read_at_the_same_time_do_not_crash_the_process():
+    """PDFium is not thread-safe. Without the lock this ends in a segmentation fault, so it runs
+    in a process of its own."""
+    code = """
+import random
+from concurrent.futures import ThreadPoolExecutor
+from backend.extraction.documents import load_document
+from finetune.data.generate import make_gstin, make_invoice, render_pdf
+from review_app.rendering import pdf_pages
+rng = random.Random(1)
+files = [render_pdf(make_invoice(rng, n, make_gstin(rng, "36")), n % 2) for n in range(4)]
+def read(n):
+    return load_document(files[n % 4], 5, 60).text
+expected = [read(n) for n in range(4)]
+with ThreadPoolExecutor(16) as pool:
+    assert list(pool.map(read, range(800))) == expected * 200
+    assert all(len(pages) == 1 for pages in pool.map(lambda n: pdf_pages(files[n % 4]), range(32)))
+"""
+    root = Path(__file__).resolve().parents[1]
+    command = [sys.executable, "-c", code]
+    done = subprocess.run(command, cwd=root, capture_output=True, text=True)  # noqa: S603 - fixed code
+    assert done.returncode == 0, done.stderr[-500:]
