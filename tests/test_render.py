@@ -1,0 +1,45 @@
+from pathlib import Path
+
+import pytest
+
+from infra.render_start import environments, postgres_settings
+
+ENV = {
+    "PATH": "/bin",
+    "DATABASE_URL": "postgresql://demo:p%40ss@db-host/invoices",
+    "REVIEW_PASSWORD": "x" * 16,
+    "GEMINI_API_KEY": "model-key",
+}
+
+
+def test_database_address_is_split_into_settings():
+    assert postgres_settings("postgresql://demo:p%40ss@db-host:6000/invoices") == {
+        "POSTGRES_HOST": "db-host",
+        "POSTGRES_PORT": "6000",
+        "POSTGRES_USER": "demo",
+        "POSTGRES_PASSWORD": "p@ss",
+        "POSTGRES_DB": "invoices",
+    }
+    with pytest.raises(SystemExit):
+        postgres_settings("")
+
+
+def test_the_public_screen_gets_no_database_or_model_secrets():
+    backend, screen = environments(ENV)
+    assert set(screen) == {"PATH", "PYTHONUNBUFFERED", "BACKEND_URL", "API_KEY", "REVIEW_PASSWORD"}
+    assert backend["API_KEY"] == screen["API_KEY"] != environments(ENV)[0]["API_KEY"]
+    assert "REVIEW_PASSWORD" not in backend
+
+
+@pytest.mark.parametrize("password", ["", "short"])
+def test_it_refuses_to_start_without_a_real_password(password):
+    with pytest.raises(SystemExit, match="REVIEW_PASSWORD"):
+        environments(ENV | {"REVIEW_PASSWORD": password})
+
+
+def test_the_render_file_holds_no_secrets():
+    text = (Path(__file__).resolve().parents[1] / "render.yaml").read_text()
+    for name in ("GEMINI_API_KEY", "GROQ_API_KEY"):
+        assert f"- key: {name}\n        sync: false" in text
+    assert "- key: REVIEW_PASSWORD\n        generateValue: true" in text
+    assert "ipAllowList: []" in text

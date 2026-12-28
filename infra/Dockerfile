@@ -12,6 +12,7 @@ RUN uv sync --frozen --no-dev
 COPY alembic.ini ./
 COPY backend ./backend
 COPY review_app ./review_app
+COPY infra/render_start.py ./infra/render_start.py
 RUN useradd --create-home --uid 10001 app
 USER app
 ENV PATH="/app/.venv/bin:$PATH" PYTHONUNBUFFERED=1

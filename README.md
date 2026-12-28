@@ -9,7 +9,7 @@ unsure, and are saved to Google Sheets. Other agents can use the service through
 intake and Sheet export are in `n8n/` ([setup](docs/SETUP_N8N.md)), checked once with a test Google
 account: an emailed synthetic invoice became a sheet row. All evaluation data is synthetic. See `PLAN.md`,
 [known limitations](docs/KNOWN_LIMITATIONS.md), [design decisions](docs/DECISIONS.md) and the
-[AWS notes](docs/DEPLOYMENT.md) (nothing is deployed).
+[AWS notes](docs/DEPLOYMENT.md) and [free Render demo](docs/RENDER.md) (nothing is deployed).
 
 ## Architecture
 
@@ -63,7 +63,8 @@ Stop with `docker compose -f infra/docker-compose.yml down` (the database is kep
 ## Use
 
 ```bash
-uv run python -m finetune.data.generate --count 10   # synthetic sample invoices
+# Synthetic sample invoices. The buyer must be your COMPANY_GSTIN, or they all go to review.
+uv run python -m finetune.data.generate --count 10 --buyer-gstin 36AAACS1234K1ZI
 curl -H "X-API-Key: $API_KEY" -F file=@finetune/data/out/synthetic_0000.pdf \
     http://127.0.0.1:$BACKEND_PORT/invoices
 curl -H "X-API-Key: $API_KEY" http://127.0.0.1:$BACKEND_PORT/invoices/<id>
@@ -83,10 +84,11 @@ A read by a model that sees only the text (the Groq backup) always goes to revie
 
 ## Review screen
 
-Open `http://127.0.0.1:<REVIEW_PORT>`. It lists flagged invoices with the original beside editable
-fields. Approving re-runs every check; if one still fails, an override reason is required. Rejecting
-needs a reason. Old and new values are kept and returned by `GET /invoices/{id}`. Files that no model
-could read are listed at the top with a "Read again" button (`POST /invoices/{id}/retry`).
+Open `http://127.0.0.1:<REVIEW_PORT>`. "Add an invoice" uploads a file. The screen lists flagged
+invoices with the original beside editable fields. Approving re-runs every check; if one still fails,
+an override reason is required. Rejecting needs a reason. Old and new values are kept and returned by
+`GET /invoices/{id}`. Files that no model could read are listed at the top with a "Read again" button
+(`POST /invoices/{id}/retry`).
 
 ## MCP server
 

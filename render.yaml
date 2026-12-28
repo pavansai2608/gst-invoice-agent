@@ -1,0 +1,34 @@
+# Free demo on Render: synthetic invoices only, no email or Google Sheets. See docs/RENDER.md.
+databases:
+  - name: gst-invoice-demo-db
+    plan: free # deleted by Render some time after 30 days
+    region: singapore
+    postgresMajorVersion: "17"
+    ipAllowList: [] # not reachable from the internet
+
+services:
+  - type: web
+    name: gst-invoice-demo
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./infra/Dockerfile
+    dockerContext: .
+    dockerCommand: python infra/render_start.py
+    healthCheckPath: /_stcore/health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: gst-invoice-demo-db
+          property: connectionString
+      - key: REVIEW_PASSWORD
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false # Render asks for it once, when the Blueprint is created
+      - key: GROQ_API_KEY
+        sync: false
+      - key: COMPANY_GSTIN
+        value: 36AAACS1234K1ZI # the made-up buyer on the synthetic invoices
+      - key: OCR_TIMEOUT_SECONDS
+        value: "240" # the free plan has a tenth of a processor
