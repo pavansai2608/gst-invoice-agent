@@ -11,7 +11,8 @@ from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
 
 from backend.api import exports, invoices
-from backend.api.schemas import InvoiceOut
+from backend.api.limits import LimitBodySize
+from backend.api.schemas import InvoiceDetail, InvoiceOut
 from backend.config import get_settings
 from backend.db.session import build_engine, database_is_up
 from backend.extraction.providers import build_providers
@@ -35,14 +36,8 @@ def create_app() -> FastAPI:
     app.state.limiter = limiter
     app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
-    @app.middleware("http")
-    async def reject_huge_requests(request: Request, call_next):
-        # Stop oversized bodies before they are read. The exact file limit is checked later.
-        length = request.headers.get("content-length", "")
-        if length.isdigit() and int(length) > settings.max_upload_bytes + 64 * 1024:
-            return JSONResponse({"detail": "Request is too large."}, status_code=413)
-        return await call_next(request)
-
+    # A little room for the form around the file. The exact file limit is checked later.
+    app.add_middleware(LimitBodySize, max_bytes=settings.max_upload_bytes + 64 * 1024)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origin_list,
@@ -57,15 +52,17 @@ def create_app() -> FastAPI:
         return JSONResponse({"status": "error", "database": "down"}, status_code=503)
 
     router = invoices.router
-    for path, endpoint in (
-        ("/invoices", invoices.upload_invoice),
-        ("/invoices/email", invoices.upload_email_invoice),
+    # These call a model, so they are rate-limited.
+    for path, endpoint, response_model in (
+        ("/invoices", invoices.upload_invoice, InvoiceOut),
+        ("/invoices/email", invoices.upload_email_invoice, InvoiceOut),
+        ("/invoices/{invoice_id}/retry", invoices.retry_invoice, InvoiceDetail),
     ):
         app.add_api_route(
             path,
             limiter.limit(settings.upload_rate_limit)(endpoint),
             methods=["POST"],
-            response_model=InvoiceOut,
+            response_model=response_model,
             dependencies=router.dependencies,
         )
     app.include_router(router)

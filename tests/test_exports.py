@@ -69,3 +69,44 @@ def test_workflow_files_hold_no_secrets_or_addresses():
             for credential in node.get("credentials", {}).values():
                 assert set(credential) == {"id", "name"}
         assert "@gmail" not in text and "X-API-Key" not in text
+
+
+def test_intake_workflow_does_not_lose_files_silently():
+    path = Path(__file__).resolve().parents[1] / "n8n/workflow-a-intake.json"
+    workflow = json.loads(path.read_text())
+    nodes = {node["name"]: node for node in workflow["nodes"]}
+    send = nodes["Send to backend"]
+    assert send["retryOnFail"]
+    assert send["parameters"]["options"]["batching"]["batch"] == {
+        "batchSize": 1,
+        "batchInterval": 2000,
+    }
+    [[after]] = workflow["connections"]["Send to backend"]["main"]
+    assert "throw new Error" in nodes[after["node"]]["parameters"]["jsCode"]
+    assert "file.fileName" in nodes["One item per attachment"]["parameters"]["jsCode"]
+    # n8n hangs if a form value is a boolean instead of text.
+    fields = {field["name"]: field for field in send["parameters"]["bodyParameters"]["parameters"]}
+    assert fields["verified"]["value"] == "={{ String($json.verified) }}"
+
+
+def test_email_from_an_unverified_address_is_never_auto_approved(client):
+    """Also not after a failed read: the warning is kept until a person decides."""
+    client.app.state.settings.allowed_senders = "vendor@example.com"
+    label = make_label()
+
+    def send(layout, **extra):
+        files = {"file": ("a.pdf", render_pdf(label, layout))}
+        data = {"sender": "vendor@example.com"} | extra
+        return client.post("/invoices/email", files=files, data=data, headers=HEADERS).json()
+
+    use(client, FakeProvider(error="Model is down."))
+    failed = send(0)
+    assert failed["status"] == "failed"
+    use(client, FakeProvider(answer=json.dumps(label)))
+    read = client.post(f"/invoices/{failed['id']}/retry", headers=HEADERS).json()
+    assert read["status"] == "needs_review"
+    assert [issue["code"] for issue in read["issues"]] == ["unverified_sender"]
+    url = f"/invoices/{read['id']}/reject"
+    client.post(url, json={"reason": "forged"}, headers=HEADERS)
+    assert send(1, verified="true")["status"] == "approved"
+    get_settings.cache_clear()

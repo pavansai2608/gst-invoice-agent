@@ -78,7 +78,9 @@ def test_email_intake_to_sheet_row(api, stack, seed):
     refused = api.post("/invoices/email", files=files, data={"sender": "stranger@example.com"})
     assert refused.status_code == 403
     sender = next(iter(settings.allowed_sender_set))
-    body = api.post("/invoices/email", files=files, data={"sender": sender}).json()
+    body = api.post(
+        "/invoices/email", files=files, data={"sender": sender, "verified": "true"}
+    ).json()
     assert body["status"] == "approved", body["issues"]
 
     rows = {row["invoice_id"]: row for row in api.get("/exports/pending").json()}
