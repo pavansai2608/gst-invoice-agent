@@ -5,7 +5,17 @@ import uuid
 from collections.abc import Iterator
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, Form, HTTPException, Query, Request, Response, UploadFile
+from fastapi import (
+    APIRouter,
+    Depends,
+    Form,
+    HTTPException,
+    Path,
+    Query,
+    Request,
+    Response,
+    UploadFile,
+)
 from fastapi.security import APIKeyHeader
 from pydantic import ValidationError
 from sqlalchemy import select
@@ -15,7 +25,13 @@ from backend import review
 from backend.api.schemas import ApproveIn, InvoiceData, InvoiceDetail, InvoiceOut, RejectIn
 from backend.config import Settings
 from backend.db.models import Invoice
-from backend.extraction.documents import Document, DocumentError, load_document
+from backend.extraction.documents import (
+    Document,
+    DocumentError,
+    load_document,
+    page_count,
+    page_image,
+)
 from backend.extraction.service import FAILED, process_invoice
 
 _api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
@@ -146,6 +162,28 @@ def get_file(invoice_id: uuid.UUID, session: SessionDep) -> Response:
         media_type=invoice.mime_type,
         headers={"Content-Disposition": "attachment", "X-Content-Type-Options": "nosniff"},
     )
+
+
+@router.get("/invoices/{invoice_id}/pages")
+def count_pages(invoice_id: uuid.UUID, session: SessionDep) -> dict:
+    try:
+        return {"pages": page_count(_find(session, invoice_id).content)}
+    except DocumentError as error:
+        raise HTTPException(422, str(error)) from error
+
+
+@router.get("/invoices/{invoice_id}/pages/{number}")
+def get_page(
+    invoice_id: uuid.UUID, number: Annotated[int, Path(ge=1, le=100)], session: SessionDep
+) -> Response:
+    try:
+        page = page_image(_find(session, invoice_id).content, number)
+    except DocumentError as error:
+        raise HTTPException(422, str(error)) from error
+    if page is None:
+        raise HTTPException(404, "There is no such page.")
+    content, mime_type = page
+    return Response(content, media_type=mime_type, headers={"X-Content-Type-Options": "nosniff"})
 
 
 @router.post("/invoices/{invoice_id}/approve", response_model=InvoiceDetail)

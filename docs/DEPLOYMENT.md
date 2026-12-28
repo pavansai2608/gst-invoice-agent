@@ -9,7 +9,7 @@ covered: it has only been run on one computer, with a test Google account.
 
 | Part | AWS service |
 |---|---|
-| Backend and review screen | One EC2 `t4g.small` (arm64) running Docker Compose |
+| Backend and web app | One EC2 `t4g.small` (arm64) running Docker Compose |
 | Database, including original files | RDS for PostgreSQL 17, `db.t4g.micro`, not publicly accessible |
 | Secrets | Secrets Manager |
 | HTTPS | Caddy on the instance, with automatic certificates |
@@ -71,7 +71,7 @@ review.example.com {
 }
 ```
 
-**The review screen has only an optional shared password** (`REVIEW_PASSWORD`). Anyone who gets past it
+**The web app has only an optional shared password** (`REVIEW_PASSWORD`). Anyone who gets past it
 can approve invoices, so never publish it without the `basic_auth` block, and use a long random
 password: Caddy does not lock out repeated guesses. If only your own staff need it, do not publish it at all:
 open no inbound port for it and forward it to your computer:

@@ -1,5 +1,6 @@
 """E2E tests run against the started stack (Compose) with the real model."""
 
+import os
 import random
 from pathlib import Path
 
@@ -30,6 +31,8 @@ def stack():
         "settings": settings,
         "api": f"http://127.0.0.1:{env['BACKEND_PORT']}",
         "review": f"http://127.0.0.1:{env['REVIEW_PORT']}",
+        # Compose takes a value from the shell before the one in .env.
+        "password": os.environ.get("REVIEW_PASSWORD", env.get("REVIEW_PASSWORD", "")),
     }
 
 

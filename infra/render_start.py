@@ -1,7 +1,7 @@
-"""Run the backend and the review screen in one container, for the free demo on Render.
+"""Run the backend and the web app in one container, for the free demo on Render.
 
 A free Render service cannot receive private traffic, so two services would need a public backend.
-Here the backend listens inside the container only, and the password-protected screen is all that
+Here the backend listens inside the container only, and the password-protected web app is all that
 visitors can reach. See docs/RENDER.md.
 """
 
@@ -34,7 +34,7 @@ def postgres_settings(url: str) -> dict[str, str]:
 
 
 def environments(env: dict[str, str]) -> tuple[dict[str, str], dict[str, str]]:
-    """Settings for the backend, and the few the public screen needs."""
+    """Settings for the backend, and the few the public web app needs."""
     if len(env.get("REVIEW_PASSWORD", "")) < MIN_PASSWORD_LENGTH:
         raise SystemExit(f"Set REVIEW_PASSWORD to at least {MIN_PASSWORD_LENGTH} characters.")
     # Only these two programs talk to each other, so a new key for every start is enough.
@@ -44,7 +44,11 @@ def environments(env: dict[str, str]) -> tuple[dict[str, str], dict[str, str]]:
         backend.pop(name, None)
     screen = {name: env[name] for name in ("PATH", "HOME", "LANG") if name in env}
     screen |= {
-        "PYTHONUNBUFFERED": "1",
+        "PORT": env.get("PORT", "10000"),  # set by Render
+        "HOSTNAME": "0.0.0.0",  # noqa: S104 - this is the public part
+        "MAX_UPLOAD_MB": env.get("MAX_UPLOAD_MB", "10"),
+        "NODE_ENV": "production",
+        "NEXT_TELEMETRY_DISABLED": "1",
         "BACKEND_URL": BACKEND,
         "API_KEY": api_key,
         "REVIEW_PASSWORD": env["REVIEW_PASSWORD"],
@@ -63,17 +67,6 @@ def wait_until_healthy(backend: subprocess.Popen) -> None:
     raise SystemExit("The backend did not start.")
 
 
-def screen_command() -> list[str]:
-    options = {
-        "server.port": os.environ.get("PORT", "10000"),  # set by Render
-        "server.address": "0.0.0.0",  # noqa: S104 - this is the public part
-        "server.headless": "true",
-        "server.maxUploadSize": os.environ.get("MAX_UPLOAD_MB", "10"),
-        "browser.gatherUsageStats": "false",
-    }
-    return ["streamlit", "run", "review_app/app.py", *(f"--{k}={v}" for k, v in options.items())]
-
-
 def main() -> int:
     backend_env, screen_env = environments(dict(os.environ))
     subprocess.run(["alembic", "upgrade", "head"], env=backend_env, check=True)  # noqa: S607
@@ -82,11 +75,11 @@ def main() -> int:
         env=backend_env,
     )
     wait_until_healthy(backend)
-    screen = subprocess.Popen(screen_command(), env=screen_env)  # noqa: S603 - fixed command
+    screen = subprocess.Popen(["node", "web/server.js"], env=screen_env)  # noqa: S607
     # If either one stops, stop the container, so that Render starts it again.
     while backend.poll() is None and screen.poll() is None:
         time.sleep(1)
-    print("The backend or the review screen stopped.", file=sys.stderr)
+    print("The backend or the web app stopped.", file=sys.stderr)
     return 1
 
 

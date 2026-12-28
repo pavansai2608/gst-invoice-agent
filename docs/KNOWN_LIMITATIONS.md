@@ -34,9 +34,13 @@
   unless `FORWARDED_ALLOW_IPS` names the proxy (docs/DEPLOYMENT.md).
 - The AWS notes have not been tried on AWS, and their cost figures are rough.
 - One business only. There is no tenant separation and there are no user accounts.
-- The review screen has one optional shared password (`REVIEW_PASSWORD`) and no user accounts. Without
-  it, anyone who can open the screen can approve invoices, so it is bound to this computer only.
-  Wrong passwords are slowed down but not locked out, so the password must be long and random.
+- The web app has one optional shared password (`REVIEW_PASSWORD`) and no user accounts. Without it,
+  it answers only to localhost, and anyone on this computer can approve invoices.
+- After ten wrong passwords in a minute, sign-in pauses for everyone, so someone guessing can keep the
+  owner out while they do it. A sign-in lasts 12 hours, and signing out does not cancel a cookie that
+  was copied; changing the password does.
+- The web app was checked only in Chromium, and not with a real screen reader or a real phone. Its
+  lists show the latest 200 invoices.
 - The Tally export has not been imported into TallyPrime. Tally's help pages show no purchase voucher
   sample, so the supplier-invoice fields, the Purchase voucher and re-import behaviour are unverified.
   Try it on a backup company first.
@@ -46,7 +50,7 @@
   list of ledgers in the masters file before importing it.
   Importing the same file twice may add the vouchers twice unless Tally is set to overwrite them.
 - History does not record who made a change, as there are no user accounts.
-- A failed extraction cannot be typed in by hand. It is listed on the review screen, where it can be
+- A failed extraction cannot be typed in by hand. It is listed in the web app, where it can be
   read again; nothing retries it automatically.
 - An email whose file the backend refuses (damaged, too long or too large) shows only as a failed run
   in n8n. Nobody is notified.

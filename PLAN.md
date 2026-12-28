@@ -25,7 +25,7 @@ flowchart LR
     L --> V[Python validation and confidence]
     V -->|sure| OK[(Postgres: approved)]
     V -->|unsure| R[(Postgres: needs_review)]
-    R --> S[Streamlit review app]
+    R --> S[Web app]
     S -->|corrected and approved| OK
     OK --> X[n8n workflow B: export]
     X --> GS[Google Sheets]
@@ -75,7 +75,7 @@ Same as the brief, with the additions marked `+`.
 
 ```
 backend/        api/  extraction/  validation/  + db/
-review_app/     Streamlit (replaced by frontend/ in Phase 11)
+frontend/       Next.js web app (replaced the Streamlit screen in Phase 11)
 mcp_server/
 finetune/       notebook, data/generate.py
 evals/          run.py, frozen test set, results
@@ -195,11 +195,11 @@ Added on 28 December 2026 at the owner's request.
 - An invoice that cannot be written as a balanced voucher is left out and listed with its reason.
 
 **Done when**
-- [ ] The XML follows Tally's documented import format, with the source pages recorded.
-- [ ] Tests cover intra-state, inter-state, round-off, unbalanced invoices, special characters and
+- [x] The XML follows Tally's documented import format, with the source pages recorded.
+- [x] Tests cover intra-state, inter-state, round-off, unbalanced invoices, special characters and
   ledger names that clash.
-- [ ] Every voucher in the file balances to zero.
-- [ ] A real export from the running app is shown. Import into TallyPrime itself is checked only if
+- [x] Every voucher in the file balances to zero.
+- [x] A real export from the running app is shown. Import into TallyPrime itself is checked only if
   Tally is available, and the docs say so if it is not.
 
 ### Phase 11: Web app redesign
@@ -212,11 +212,11 @@ Added on 28 December 2026. The owner chose Next.js in place of the Streamlit scr
 - `review_app/` is removed. Docker Compose, the Render demo, CI and the tests move to the new app.
 
 **Done when**
-- [ ] `npm run lint`, `npx tsc --noEmit`, `npm test` and `npm run build` pass.
-- [ ] Playwright tests sign in, correct and approve an invoice, and download the Tally file.
-- [ ] Everything the Streamlit screen could do still works.
-- [ ] Desktop and mobile screenshots are reviewed against `docs/DESIGN.md` and shown to the owner.
-- [ ] Keyboard use, labels and contrast are checked.
+- [x] `npm run lint`, `npx tsc --noEmit`, `npm test` and `npm run build` pass.
+- [x] Playwright tests sign in, correct and approve an invoice, and download the Tally file.
+- [x] Everything the Streamlit screen could do still works.
+- [x] Desktop and mobile screenshots are reviewed against `docs/DESIGN.md` and shown to the owner.
+- [x] Keyboard use, labels and contrast are checked (in Chromium).
 
 ## 6a. Testing, evals and CI (added after Phase 3)
 
@@ -227,7 +227,7 @@ GitHub Actions is green.
 |---|---|
 | Unit tests | Every module, model calls mocked. |
 | Integration tests | API and migrations against a real Postgres (`-m integration`). No vector store here. |
-| E2E tests | Upload to approval through the API, and Playwright on the review screen, with the real model (`-m e2e`). The email-to-sheet path joins after the Google setup. |
+| E2E tests | Upload to approval through the API, and Playwright on the web app, with the real model (`-m e2e`). The email-to-sheet path joins after the Google setup. |
 | Agent harness | The project has no LLM agent. `backend/extraction/harness.py` owns provider choice, retries, fallback, step limit and caching, with tests. |
 | Red-team tests | Prompt injection, jailbreak, personal-data leak and off-topic cases. |
 | Eval gate | 12 frozen synthetic invoices (`evals/set_v1`). Fails below 95% of fields exactly right, or on any wrong auto-approval. |

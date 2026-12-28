@@ -40,7 +40,7 @@ Apply it with `docker compose -f infra/docker-compose.yml up -d`.
 
 Wait two minutes after publishing: mail that arrived before the workflow's first check is skipped.
 Then email a PDF invoice from an allowed address to the test account. Within about two minutes it is in
-the review screen (if flagged) or in the sheet (if approved).
+the web app (if flagged) or in the sheet (if approved).
 
 While the OAuth app is in "Testing", Google may ask you to sign in again after about a week.
 Open the credential in n8n and reconnect.
