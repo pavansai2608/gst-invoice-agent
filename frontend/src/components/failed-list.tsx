@@ -6,7 +6,7 @@ import type { Invoice } from "@/lib/types";
 
 export function FailedList({ invoices }: { invoices: Invoice[] }) {
   return (
-    <section aria-labelledby="unread" className="border border-destructive/40 bg-problem-bg">
+    <section aria-labelledby="unread" className="rounded-xl border border-destructive/40 bg-problem-bg">
       <h2 id="unread" className="px-4 pt-3 font-semibold text-destructive">
         Could not be read ({invoices.length})
       </h2>

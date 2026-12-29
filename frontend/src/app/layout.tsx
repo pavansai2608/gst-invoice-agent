@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff" };
+export const viewport: Viewport = { themeColor: "#1c1f26" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
