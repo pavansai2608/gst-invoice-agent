@@ -9,8 +9,8 @@ unsure, and are saved to Google Sheets. Other agents can use the service through
 intake and Sheet export are in `n8n/` ([setup](docs/SETUP_N8N.md)), checked once with a test Google
 account: an emailed synthetic invoice became a sheet row. All evaluation data is synthetic. See `PLAN.md`,
 [known limitations](docs/KNOWN_LIMITATIONS.md), [design decisions](docs/DECISIONS.md) and the
-[AWS notes](docs/DEPLOYMENT.md) and [free Render demo](docs/RENDER.md) (the [live demo](https://gst-invoice-demo-wgfu.onrender.com) holds
-made-up invoices only; the AWS notes have not been tried).
+[free Render demo](docs/RENDER.md) (the [live demo](https://gst-invoice-demo-wgfu.onrender.com) holds made-up
+invoices only).
 
 ## Architecture
 

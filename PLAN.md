@@ -179,12 +179,10 @@ least 90% of fields exactly right and no wrong invoice auto-approved.
 - [ ] `docs/` explains where each model fails, with examples, even if fine-tuning loses.
 
 ### Phase 9: Deployment readiness
-- Final arm64 Dockerfiles (non-root user, health checks), AWS deployment notes, README and known limitations.
-- Notes only. Nothing is deployed and no AWS cost is created.
+- Final arm64 Dockerfiles (non-root user, health checks), README and known limitations.
 
 **Done when**
 - [ ] A fresh clone starts by following only the README.
-- [ ] AWS notes cover secrets, database, storage, HTTPS, backups and an estimated monthly cost with its source.
 
 ### Phase 10: Tally export
 Added on 28 December 2026 at the owner's request.

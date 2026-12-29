@@ -61,9 +61,6 @@
   quantity read too high pass (19 read as 49), so a person now decides. Accepting it only when the
   invoice says "discount" was the other choice; this one is simpler and does not depend on the OCR.
   On the 150 validation invoices it adds no review, but none of them has a discounted line.
-- **Deployment plan: one small arm64 instance with a managed database.** The app has one business as
-  its user and keeps files in Postgres, so one instance plus RDS with automated backups is enough. The
-  web app has no user accounts, so it is either not published or put behind the proxy's password.
 - **PDF reading takes turns.** The PDF library (PDFium) is not thread-safe, and parallel uploads crashed
   the process in testing. A lock covers PDFium only; OCR still runs in parallel.
 - **Upload size is counted while the bytes arrive.** A request can leave out its length, and the body is
