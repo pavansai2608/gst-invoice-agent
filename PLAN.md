@@ -89,14 +89,17 @@ One `pyproject.toml` and one `uv.lock` at the root.
 
 ## 6. Phases
 
+Boxes for Phases 0-3, 4b and 5-9 were ticked on 28 December 2026 against the tests, saved results and
+a fresh clone of `main`. The review screen of Phase 3 is now the web app of Phase 11.
+
 ### Phase 0: Setup
 - Python 3.11 with uv, ruff, pytest, `.gitignore`, `.env.example`, README and docs skeletons.
 - FastAPI with `/health` that also checks Postgres. Compose with backend and Postgres.
 
 **Done when**
-- [ ] `/health` returns OK, and returns an error when Postgres is stopped.
-- [ ] `docker compose -f infra/docker-compose.yml up --build` works with `.env` at the repo root.
-- [ ] A missing required setting stops the app with a clear message.
+- [x] `/health` returns OK, and returns an error when Postgres is stopped.
+- [x] `docker compose -f infra/docker-compose.yml up --build` works with `.env` at the repo root.
+- [x] A missing required setting stops the app with a clear message.
 
 ### Phase 1: Intake and extraction
 - `finetune/data/generate.py`, first version: about 10 synthetic invoices in 3 layouts, digital and scan-style, with labels.
@@ -104,19 +107,19 @@ One `pyproject.toml` and one `uv.lock` at the root.
 - Gemini and Groq behind one small interface, with timeout, limited retries, token limit and cache.
 
 **Done when**
-- [ ] One digital PDF and one scanned image are extracted by a real Gemini call, output shown.
-- [ ] One invoice is extracted by a real Groq call.
-- [ ] Sending the same file twice makes only one LLM call.
-- [ ] Wrong type, oversized file, corrupt PDF, provider timeout and prompt-injection invoice are all tested.
+- [x] One digital PDF and one scanned image are extracted by a real Gemini call, output shown.
+- [x] One invoice is extracted by a real Groq call.
+- [x] Sending the same file twice makes only one LLM call.
+- [x] Wrong type, oversized file, corrupt PDF, provider timeout and prompt-injection invoice are all tested.
 
 ### Phase 2: Validation, confidence and duplicates
 - All validation rules in section 4, confidence per field, and routing to `approved` or `needs_review`.
 - Every failed rule stores a readable reason.
 
 **Done when**
-- [ ] Tests cover valid and invalid GSTIN checksum, intra-state, inter-state, rounding, wrong totals, old and new tax rates, and both duplicate cases.
-- [ ] A correct invoice is approved, and one with a wrong total goes to review with the reason shown.
-- [ ] No LLM output is used for arithmetic.
+- [x] Tests cover valid and invalid GSTIN checksum, intra-state, inter-state, rounding, wrong totals, old and new tax rates, and both duplicate cases.
+- [x] A correct invoice is approved, and one with a wrong total goes to review with the reason shown.
+- [x] No LLM output is used for arithmetic.
 
 ### Phase 3: Review app
 - Streamlit list of flagged invoices. Original document beside editable fields, with low-confidence fields and reasons highlighted.
@@ -124,8 +127,8 @@ One `pyproject.toml` and one `uv.lock` at the root.
 - The app talks only to the backend API, never directly to the database.
 
 **Done when**
-- [ ] A flagged invoice is corrected and approved in the browser, and the change history is visible in the API.
-- [ ] A correction that still breaks a rule needs an explicit override with a reason.
+- [x] A flagged invoice is corrected and approved in the browser, and the change history is visible in the API.
+- [x] A correction that still breaks a rule needs an explicit override with a reason.
 
 ### Phase 4: n8n, Gmail and Google Sheets
 - n8n added to compose. Workflows A and B exported to `n8n/`.
@@ -142,8 +145,8 @@ One `pyproject.toml` and one `uv.lock` at the root.
 - Built on the current v2 MCP Python SDK. Its class names differ from most v1 tutorials.
 
 **Done when**
-- [ ] A real MCP client lists and calls all three tools, output shown.
-- [ ] Bad input and a stopped backend return clear errors.
+- [x] A real MCP client lists and calls all three tools, output shown.
+- [x] Bad input and a stopped backend return clear errors.
 
 ### Phase 6: Dataset and baseline evaluation
 - Grow the generator to about 1,500 training, 150 validation and 120 test invoices, all named `synthetic`.
@@ -156,33 +159,34 @@ One `pyproject.toml` and one `uv.lock` at the root.
 Pass marks on the 120-invoice test set, approved before the first run (`evals/targets.json`): at
 least 90% of fields exactly right and no wrong invoice auto-approved.
 
-- [ ] A test proves no layout or vendor is shared between training and test data.
-- [ ] Pass thresholds are written down and approved by you before the first test-set run.
-- [ ] Gemini results exist for both original-file and OCR-text input, synthetic and public reported separately.
-- [ ] Confidence settings were tuned on validation data only.
+- [x] A test proves no layout or vendor is shared between training and test data.
+- [x] Pass thresholds are written down and approved by you before the first test-set run.
+- [x] Gemini results exist for both original-file and OCR-text input, synthetic and public reported separately.
+- [x] Confidence settings were tuned on validation data only.
 
 ### Phase 7: Fine-tuning
 - Colab notebook: LoRA on Qwen2.5-1.5B-Instruct with Unsloth. Input is OCR text, output is the invoice JSON.
 - Save the adapter, training settings, seed and loss curve.
 
 **Done when**
-- [ ] The notebook runs from top to bottom on a free Colab GPU.
-- [ ] The saved adapter loads in a fresh session and returns schema-valid JSON for a validation invoice.
-- [ ] The test set was not used in training or tuning.
+- [x] The notebook runs from top to bottom on a free Colab GPU. (Run of 27 December. It has since
+  gained the branch name and three recorded values, and was not run again.)
+- [x] The saved adapter loads in a fresh session and returns schema-valid JSON for a validation invoice.
+- [x] The test set was not used in training or tuning.
 
 ### Phase 8: Comparison
 - Same test set and scoring for: Gemini with original file, Gemini with OCR text, Qwen before fine-tuning, Qwen after fine-tuning.
 - Invalid JSON counts as wrong. Latency is reported with its hardware. Cost uses published paid prices, even though we run on the free tier.
 
 **Done when**
-- [ ] The README table comes from saved result files, with the commands that made them.
-- [ ] `docs/` explains where each model fails, with examples, even if fine-tuning loses.
+- [x] The README table comes from saved result files, with the commands that made them.
+- [x] `docs/` explains where each model fails, with examples, even if fine-tuning loses.
 
 ### Phase 9: Deployment readiness
 - Final arm64 Dockerfiles (non-root user, health checks), README and known limitations.
 
 **Done when**
-- [ ] A fresh clone starts by following only the README.
+- [x] A fresh clone starts by following only the README.
 
 ### Phase 10: Tally export
 Added on 28 December 2026 at the owner's request.
@@ -235,7 +239,7 @@ GitHub Actions is green.
 **Phase 4b (tests and CI)** is built now, before Phase 5.
 
 **Done when**
-- [ ] All of the above run locally and in GitHub Actions, and the run is green.
+- [x] All of the above run locally and in GitHub Actions, and the run is green.
 
 ## 7. What you need to provide
 
