@@ -1,8 +1,8 @@
 """Run the backend and the web app in one container, for the free demo on Render.
 
 A free Render service cannot receive private traffic, so two services would need a public backend.
-Here the backend listens inside the container only, and the password-protected web app is all that
-visitors can reach. See docs/RENDER.md.
+Here the backend listens inside the container only, and the web app is all that visitors can reach.
+The web app asks for REVIEW_PASSWORD unless PUBLIC_DEMO is true. See docs/RENDER.md.
 """
 
 import os
@@ -35,7 +35,8 @@ def postgres_settings(url: str) -> dict[str, str]:
 
 def environments(env: dict[str, str]) -> tuple[dict[str, str], dict[str, str]]:
     """Settings for the backend, and the few the public web app needs."""
-    if len(env.get("REVIEW_PASSWORD", "")) < MIN_PASSWORD_LENGTH:
+    public = env.get("PUBLIC_DEMO") == "true"
+    if not public and len(env.get("REVIEW_PASSWORD", "")) < MIN_PASSWORD_LENGTH:
         raise SystemExit(f"Set REVIEW_PASSWORD to at least {MIN_PASSWORD_LENGTH} characters.")
     # Only these two programs talk to each other, so a new key for every start is enough.
     api_key = secrets.token_urlsafe(32)
@@ -51,8 +52,11 @@ def environments(env: dict[str, str]) -> tuple[dict[str, str], dict[str, str]]:
         "NEXT_TELEMETRY_DISABLED": "1",
         "BACKEND_URL": BACKEND,
         "API_KEY": api_key,
-        "REVIEW_PASSWORD": env["REVIEW_PASSWORD"],
     }
+    if public:
+        screen["PUBLIC_DEMO"] = "true"
+    else:
+        screen["REVIEW_PASSWORD"] = env["REVIEW_PASSWORD"]
     return backend, screen
 
 

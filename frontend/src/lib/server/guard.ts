@@ -12,9 +12,9 @@ function cookie(request: Request, name: string): string | undefined {
 }
 
 export function guard(request: Request): Response | null {
-  const { password, secret } = config();
+  const { password, publicDemo, secret } = config();
   const host = request.headers.get("host");
-  if (!password && !isLocalHost(host)) return failure(403, "Set REVIEW_PASSWORD to use this from another address.");
+  if (!password && !publicDemo && !isLocalHost(host)) return failure(403, "Set REVIEW_PASSWORD to use this from another address.");
   if (password && !validSession(cookie(request, COOKIE), secret)) return failure(401, "Sign in again.");
   if (request.method !== "GET" && !sameOrigin(request.headers.get("origin"), host)) {
     return failure(403, "This request did not come from the register.");

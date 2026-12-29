@@ -9,8 +9,8 @@ import { config } from "./config";
 export async function isSignedIn(): Promise<boolean> {
   // Read the request first, so that pages are never built ahead of time.
   const [jar, incoming] = [await cookies(), await headers()];
-  const { password, secret } = config();
-  if (!password) return isLocalHost(incoming.get("host"));
+  const { password, publicDemo, secret } = config();
+  if (!password) return publicDemo || isLocalHost(incoming.get("host"));
   return validSession(jar.get(COOKIE)?.value, secret);
 }
 

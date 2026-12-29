@@ -45,6 +45,7 @@ services:
       BACKEND_URL: http://backend:${BACKEND_PORT}
       API_KEY: ${API_KEY:?set API_KEY in .env}
       REVIEW_PASSWORD: ${REVIEW_PASSWORD:-}
+      PUBLIC_DEMO: ${PUBLIC_DEMO:-}
       MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-10}
       PORT: ${REVIEW_PORT:?set REVIEW_PORT in .env}
       HOSTNAME: 0.0.0.0

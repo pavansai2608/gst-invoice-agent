@@ -52,5 +52,12 @@ def test_the_render_file_holds_no_secrets():
     text = (Path(__file__).resolve().parents[1] / "render.yaml").read_text()
     for name in ("GEMINI_API_KEY", "GROQ_API_KEY"):
         assert f"- key: {name}\n        sync: false" in text
-    assert "- key: REVIEW_PASSWORD\n        generateValue: true" in text
+    assert '- key: PUBLIC_DEMO\n        value: "true"' in text
     assert "ipAllowList: []" in text
+
+
+def test_a_public_demo_needs_no_password():
+    env = {name: value for name, value in ENV.items() if name != "REVIEW_PASSWORD"}
+    _, screen = environments(env | {"PUBLIC_DEMO": "true"})
+    assert screen["PUBLIC_DEMO"] == "true"
+    assert "REVIEW_PASSWORD" not in screen
