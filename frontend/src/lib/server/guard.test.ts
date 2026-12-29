@@ -25,6 +25,23 @@ describe("without a password", () => {
   });
 });
 
+describe("as a public demo", () => {
+  beforeEach(() => {
+    vi.stubEnv("PUBLIC_DEMO", "true");
+    vi.stubEnv("REVIEW_PASSWORD", "a-long-password-1234");
+  });
+
+  it("answers anyone without signing in", () => {
+    expect(guard(request({ host: "demo.example.com" }))).toBeNull();
+  });
+
+  it("still refuses changes sent from another site", () => {
+    const from = (origin: string) => guard(request({ host: "demo.example.com", origin }, "POST"));
+    expect(from("https://other.example")?.status).toBe(403);
+    expect(from("https://demo.example.com")).toBeNull();
+  });
+});
+
 describe("with a password", () => {
   const secret = "test-key\na-long-password-1234";
   const signedIn = { host: "demo.example.com", cookie: `${COOKIE}=${createSession(secret)}` };

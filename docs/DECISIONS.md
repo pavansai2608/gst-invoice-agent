@@ -93,3 +93,6 @@
 - **The Tally files follow Tally's help pages**, not guesswork:
   <https://help.tallysolutions.com/sample-xml/>, <https://help.tallysolutions.com/xml-integration/> and
   <https://help.tallysolutions.com/import-data-from-xml-or-json/>. They could not be tried in TallyPrime.
+- **The Render demo has no password** (28 December 2026). It holds only made-up invoices and runs on
+  free limits, so a visitor should be able to try it from the link alone. It is an explicit
+  `PUBLIC_DEMO=true` switch: everywhere else, no password still means localhost only.

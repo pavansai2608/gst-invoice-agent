@@ -6,11 +6,19 @@ temporary, and uploaded files are sent to the model providers.
 ## What runs
 
 One free web service and one free Postgres, described in `render.yaml`. The backend and the web app
-share one container (`infra/render_start.py`). Only the web app is public, and it asks for a
-password. The backend listens inside the container, so its API cannot be reached from outside.
+share one container (`infra/render_start.py`). Only the web app is public. The backend listens inside the container, so its API cannot be reached from outside.
 
 Not included: email intake and the Google Sheet. n8n used about 600 MB of memory here and a free
 service has 512 MB. Free services also sleep, so they could not check mail.
+
+## No password
+
+`render.yaml` sets `PUBLIC_DEMO=true`, so **anyone with the link** can see the invoices, add files,
+change and approve them, and download the Tally file. Each upload uses the model keys' free limit;
+uploads are capped at 30 a minute. Never add a real invoice.
+
+To lock it, set `PUBLIC_DEMO` to `false` and `REVIEW_PASSWORD` to at least 16 characters, both in
+`render.yaml` or on the Environment page. A Blueprint sync puts back what `render.yaml` says.
 
 ## Set it up
 
@@ -18,9 +26,7 @@ service has 512 MB. Free services also sleep, so they could not check mail.
 2. Pick this GitHub repository. Render reads `render.yaml` and lists one web service and one database,
    both on the free plan. Check that before going on.
 3. Enter `GEMINI_API_KEY` and `GROQ_API_KEY` when asked, then apply.
-4. When the deploy is live, open the web service → **Environment** and copy `REVIEW_PASSWORD`, which
-   Render generated.
-5. Open the service's address, sign in, and use "Add invoice" with a synthetic file:
+4. When the deploy is live, open the service's address and use "Add invoice" with a synthetic file:
 
 ```bash
 uv run python -m finetune.data.generate --count 10 --buyer-gstin 36AAACS1234K1ZI

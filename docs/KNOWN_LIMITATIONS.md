@@ -36,6 +36,8 @@
 - One business only. There is no tenant separation and there are no user accounts.
 - The web app has one optional shared password (`REVIEW_PASSWORD`) and no user accounts. Without it,
   it answers only to localhost, and anyone on this computer can approve invoices.
+- The Render demo is open to anyone (`PUBLIC_DEMO`). A visitor can change or approve its invoices,
+  use up the model keys' daily free limit, or upload a real invoice that others then see.
 - After ten wrong passwords in a minute, sign-in pauses for everyone, so someone guessing can keep the
   owner out while they do it. A sign-in lasts 12 hours, and signing out does not cancel a cookie that
   was copied; changing the password does.

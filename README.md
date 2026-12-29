@@ -9,7 +9,8 @@ unsure, and are saved to Google Sheets. Other agents can use the service through
 intake and Sheet export are in `n8n/` ([setup](docs/SETUP_N8N.md)), checked once with a test Google
 account: an emailed synthetic invoice became a sheet row. All evaluation data is synthetic. See `PLAN.md`,
 [known limitations](docs/KNOWN_LIMITATIONS.md), [design decisions](docs/DECISIONS.md) and the
-[AWS notes](docs/DEPLOYMENT.md) and [free Render demo](docs/RENDER.md) (nothing is deployed).
+[AWS notes](docs/DEPLOYMENT.md) and [free Render demo](docs/RENDER.md) (the [live demo](https://gst-invoice-demo-wgfu.onrender.com) holds
+made-up invoices only; the AWS notes have not been tried).
 
 ## Architecture
 
@@ -45,6 +46,7 @@ Fill in these in `.env`. Everything else already has a working default or may st
 | `POSTGRES_PASSWORD` | a long random string: `openssl rand -hex 24` |
 | `BACKEND_PORT`, `REVIEW_PORT` | two free ports, for example `8000` and `8501` (`REVIEW_PORT` is the web app) |
 | `REVIEW_PASSWORD` | optional; the web app asks for it. Needed to open the app from another address |
+| `PUBLIC_DEMO` | optional; `true` opens the app to anyone with no password. Demo data only |
 | `API_KEY` | at least 16 characters: `openssl rand -hex 32` |
 | `COMPANY_GSTIN` | your GSTIN; for the synthetic samples use `36AAACS1234K1ZI` |
 | `GEMINI_API_KEY` | your key; without it uploads are stored but not read |
