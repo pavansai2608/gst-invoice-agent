@@ -46,7 +46,7 @@ Fill in these in `.env`. Everything else already has a working default or may st
 | `POSTGRES_PASSWORD` | a long random string: `openssl rand -hex 24` |
 | `BACKEND_PORT`, `REVIEW_PORT` | two free ports, for example `8000` and `8501` (`REVIEW_PORT` is the web app) |
 | `REVIEW_PASSWORD` | optional; the web app asks for it. Needed to open the app from another address |
-| `PUBLIC_DEMO` | optional; `true` opens the app to anyone with no password. Demo data only |
+| `PUBLIC_DEMO` | optional; `true` opens the app to anyone with no password and adds "Try an example invoice". Demo data only |
 | `API_KEY` | at least 16 characters: `openssl rand -hex 32` |
 | `COMPANY_GSTIN` | your GSTIN; for the synthetic samples use `36AAACS1234K1ZI` |
 | `GEMINI_API_KEY` | your key; without it uploads are stored but not read |

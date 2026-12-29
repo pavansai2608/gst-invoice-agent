@@ -13,6 +13,9 @@ service has 512 MB. Free services also sleep, so they could not check mail.
 
 ## No password
 
+On the first page, "Try an example invoice" uploads one of five made-up invoices at random, so a
+visitor needs no file.
+
 `render.yaml` sets `PUBLIC_DEMO=true`, so **anyone with the link** can see the invoices, add files,
 change and approve them, and download the Tally file. Each upload uses the model keys' free limit;
 uploads are capped at 30 a minute. Never add a real invoice.

@@ -1,11 +1,16 @@
-/** A ruled table on wide screens, a ruled list on phones. */
+/** One strip per bill: a table on wide screens, cards on phones. */
 import Link from "next/link";
 
 import { formatAmount, formatDate, text } from "@/lib/format";
 import { plain } from "@/lib/messages";
 import type { Invoice } from "@/lib/types";
+import { cn } from "cn";
 
 const vendor = (invoice: Invoice) => text(invoice.extraction?.vendor_name) || invoice.filename;
+const rupees = (invoice: Invoice) => {
+  const amount = formatAmount(invoice.extraction?.total);
+  return amount ? `₹ ${amount}` : "";
+};
 
 function toCheck(invoice: Invoice): string {
   const [first, ...rest] = invoice.issues ?? [];
@@ -14,53 +19,99 @@ function toCheck(invoice: Invoice): string {
   return rest.length ? `${words} (and ${rest.length} more)` : words;
 }
 
+function Reason({ invoice }: { invoice: Invoice }) {
+  const duplicate = invoice.issues?.some((issue) => issue.code.includes("duplicate"));
+  return (
+    <span
+      className={cn(
+        "inline-block rounded-md px-2.5 py-1 text-sm font-medium",
+        duplicate ? "bg-problem-bg text-destructive" : "bg-check-bg text-check",
+      )}
+    >
+      {toCheck(invoice)}
+    </span>
+  );
+}
+
+/** A drawing of a sheet of paper. Decoration only. */
+function Sheet() {
+  return (
+    <span
+      aria-hidden
+      className="h-12 w-9 shrink-0 rounded-sm border bg-[repeating-linear-gradient(var(--card)_0_6px,var(--border)_6px_7px)]"
+    />
+  );
+}
+
+const CELL = "border-y bg-card px-4 py-3 group-hover:bg-accent first:rounded-l-xl first:border-l last:rounded-r-xl last:border-r";
+
 export function InvoiceList({ invoices, showChecks = false }: { invoices: Invoice[]; showChecks?: boolean }) {
   return (
-    <div className="border bg-card">
-      <table className="hidden w-full text-left md:table">
-        <thead className="border-b-2 border-foreground text-[0.8125rem] text-muted-foreground">
+    <>
+      <table className="-my-2.5 hidden w-full border-separate border-spacing-y-2.5 text-left md:table">
+        <thead className="sr-only">
           <tr>
-            <th scope="col" className="px-4 py-2 font-medium">Vendor</th>
-            <th scope="col" className="px-4 py-2 font-medium">Invoice number</th>
-            <th scope="col" className="px-4 py-2 font-medium">Date</th>
-            <th scope="col" className="px-4 py-2 text-right font-medium">Total (₹)</th>
-            {showChecks ? <th scope="col" className="px-4 py-2 font-medium">What to check</th> : null}
+            <th scope="col">Vendor, invoice number and date</th>
+            {showChecks ? <th scope="col">What to check</th> : null}
+            <th scope="col">Total</th>
+            <th scope="col">Open</th>
           </tr>
         </thead>
-        <tbody className="divide-y">
+        <tbody>
           {invoices.map((invoice) => (
-            <tr key={invoice.id} className="relative h-12 hover:bg-accent">
-              <td className="max-w-64 px-4 py-2">
-                {/* The link covers the whole row. */}
-                <Link href={`/invoices/${invoice.id}`} className="font-medium text-primary after:absolute after:inset-0">
-                  <span className="break-words">{vendor(invoice)}</span>
-                </Link>
+            <tr key={invoice.id} className="group relative">
+              <td className={CELL}>
+                <div className="flex items-center gap-4">
+                  <Sheet />
+                  <div className="min-w-0">
+                    {/* The link covers the whole row. */}
+                    <Link href={`/invoices/${invoice.id}`} className="font-semibold after:absolute after:inset-0">
+                      <span className="break-words">{vendor(invoice)}</span>
+                    </Link>
+                    <p className="text-sm text-muted-foreground">
+                      {[text(invoice.extraction?.invoice_number), formatDate(invoice.extraction?.invoice_date)]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </p>
+                  </div>
+                </div>
               </td>
-              <td className="px-4 py-2 whitespace-nowrap">{text(invoice.extraction?.invoice_number)}</td>
-              <td className="px-4 py-2 whitespace-nowrap">{formatDate(invoice.extraction?.invoice_date)}</td>
-              <td className="px-4 py-2 text-right">{formatAmount(invoice.extraction?.total)}</td>
-              {showChecks ? <td className="max-w-md px-4 py-2 text-check">{toCheck(invoice)}</td> : null}
+              {showChecks ? (
+                <td className={cn(CELL, "max-w-sm")}>
+                  <Reason invoice={invoice} />
+                </td>
+              ) : null}
+              <td className={cn(CELL, "text-right font-semibold whitespace-nowrap")}>{rupees(invoice)}</td>
+              <td className={cn(CELL, "w-28 text-right")}>
+                <span aria-hidden className="inline-block rounded-lg border border-foreground px-3 py-1.5 text-sm font-medium">
+                  {showChecks ? "Review" : "View"}
+                </span>
+              </td>
             </tr>
           ))}
         </tbody>
       </table>
-      <ul className="divide-y md:hidden">
+      <ul className="space-y-2.5 md:hidden">
         {invoices.map((invoice) => (
           <li key={invoice.id}>
-            <Link href={`/invoices/${invoice.id}`} className="block px-4 py-3 active:bg-accent">
+            <Link href={`/invoices/${invoice.id}`} className="block rounded-xl border bg-card px-4 py-3 active:bg-accent">
               <span className="flex justify-between gap-3">
-                <span className="min-w-0 font-medium break-words text-primary">{vendor(invoice)}</span>
-                <span className="shrink-0 font-medium">{formatAmount(invoice.extraction?.total)}</span>
+                <span className="min-w-0 font-semibold break-words">{vendor(invoice)}</span>
+                <span className="shrink-0 font-semibold">{rupees(invoice)}</span>
               </span>
               <span className="flex justify-between gap-3 text-sm text-muted-foreground">
                 <span className="min-w-0 break-all">{text(invoice.extraction?.invoice_number)}</span>
                 <span className="shrink-0">{formatDate(invoice.extraction?.invoice_date)}</span>
               </span>
-              {showChecks ? <span className="mt-1 block text-sm text-check">{toCheck(invoice)}</span> : null}
+              {showChecks ? (
+                <span className="mt-2 block">
+                  <Reason invoice={invoice} />
+                </span>
+              ) : null}
             </Link>
           </li>
         ))}
       </ul>
-    </div>
+    </>
   );
 }

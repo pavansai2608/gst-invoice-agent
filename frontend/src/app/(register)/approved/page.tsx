@@ -27,13 +27,13 @@ export default async function Approved({ searchParams }: { searchParams: Promise
     return typeof day === "string" && (!from || day >= from) && (!to || day <= to);
   });
   return (
-    <div className="space-y-5">
+    <div className="page space-y-5 pt-6">
       <h1 className="text-2xl font-semibold">Approved</h1>
       <TallyPanel from={from} to={to} summary={summary} />
       {shown.length ? (
         <InvoiceList invoices={shown} />
       ) : (
-        <p className="border bg-card px-4 py-12 text-muted-foreground">
+        <p className="rounded-xl border bg-card px-4 py-12 text-muted-foreground">
           {from || to ? "No approved invoice has a date in this range." : "No invoice has been approved yet."}
         </p>
       )}

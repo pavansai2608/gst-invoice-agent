@@ -93,3 +93,6 @@
 - **The Render demo has no password** (28 December 2026). It holds only made-up invoices and runs on
   free limits, so a visitor should be able to try it from the link alone. It is an explicit
   `PUBLIC_DEMO=true` switch: everywhere else, no password still means localhost only.
+- **Example invoices are offered on the demo only.** A visitor has no bill at hand, so the public
+  demo has five made-up ones. A real installation does not show the button, so none of them can get
+  into its books.

@@ -6,56 +6,60 @@ The owner or accountant of a small Indian business checking supplier bills, ofte
 jobs, sometimes on a phone. The screen has one job: fix and approve a doubtful bill quickly and with
 confidence, then get approved bills into Tally.
 
-## Direction: the purchase register
+## Direction: the front desk
 
-A working register, not a marketing page. A white sheet ruled with thin lines, figures lined up on
-the right, a double rule under the total as accountants write it. Lists are tables, not cards.
-The one memorable element is the amounts column on the invoice page; everything else stays quiet.
+Adding a bill comes first, then the queue. A dark bar holds the navigation; on the first page a
+yellow band carries one sentence about what the app does and a large drop area. Each bill below is a
+strip with a sheet-of-paper mark, the vendor, the reason it is waiting, the amount and a Review mark.
+The yellow band is the one loud element; everything else stays quiet.
+
+Chosen by the owner on 29 December 2026 from three drawn directions (a workbench with a side rail,
+an inbox with the document beside the list, and this one). It replaced a plainer ruled register,
+which the owner did not like.
 
 ## Colour
 
-One light theme. Colour means something; it is never decoration.
+One light theme.
 
 | Token | Value | Use |
 |---|---|---|
-| Page | `#F5F6F4` | behind the sheet |
-| Sheet | `#FFFFFF` | work surface |
-| Ink | `#1B1F24` | text |
-| Quiet ink | `#565E68` | secondary text |
-| Rule | `#D9DEDA` | dividing lines |
-| Field border | `#848E87` | borders of inputs, dark enough to see |
-| Stamp blue | `#1D4E89` | links, buttons, focus ring |
-| Check amber | `#8A5300` on `#FFF3D6` | a value or bill a person must check |
-| Approved green | `#1B6B43` on `#E6F3EB` | approved |
-| Problem red | `#B3261E` on `#FDECEA` | failed reads, rejection, errors |
+| Page | `#FBFBF9` | background |
+| Card | `#FFFFFF` | strips and panels |
+| Ink | `#1A1B1E` | text |
+| Quiet ink | `#57574F` | secondary text |
+| Bar | `#1C1F26` | header and main buttons |
+| Band | `#FFD451` | first-page band, header button, current page mark |
+| Rule | `#E4E2DA` | borders |
+| Field border | `#85847A` | borders of inputs, dark enough to see |
+| Check amber | `#7A4B00` on `#FFF0CC` | a value or bill a person must check |
+| Approved green | `#14603D` on `#DEF2E6` | approved |
+| Problem red | `#B3261E` on `#FDE5E2` | failed reads, duplicates, rejection, errors |
 
 Status is always written in words as well as coloured.
 
 ## Type
 
-IBM Plex Sans (400, 500, 600) with tabular figures for every amount, date and GSTIN. Sizes: 13 for
-table labels, 15 for body, 16 in inputs (so phones do not zoom), 20 and 24 for headings. Sentence
-case everywhere; no all-caps labels.
+IBM Plex Sans (400, 500, 600) with tabular figures for every amount, date and GSTIN. The first-page
+heading is 28 px on phones and 36 px on wide screens. Sentence case everywhere; no all-caps labels.
 
 ## Space and shape
 
-4 px scale. Table rows 48 px, controls 40 px on desktop and 44 px on phones. Corner radius 6 px on
-controls, 0 on the ruled tables. No shadows except on dialogs and the phone action bar.
+4 px scale. Content is at most 1152 px wide. Controls 40 px on desktop and 44 px on phones. Corner
+radius 10 px on panels and strips, 16 px on the drop area. No shadows except on dialogs and the phone
+action bar. The ledger column of amounts keeps its double rule under the total.
 
 ## Layout
 
 ```
-Header   GST purchase register | To review 7 | Approved          Add invoice
-Queue    Vendor            Number      Date       Amount   What to check
-Invoice  [ document pages        ] | [ checks to fix          ]
-         [ (sticky, scrolls)     ] | [ supplier, invoice      ]
-                                     [ amounts, ledger column ]
-                                     [ line items             ]
-                                     [ Reject       Approve   ]
+Bar     GST register | To review 7 | Approved | Tally export          Add invoice
+First   [ band: heading            ] [ drop area: Choose file, Try an example ]
+        [ Sheet  Vendor / number   | reason          | amount | Review        ]
+Invoice [ document pages ] [ checks, supplier, invoice, amounts, lines        ]
+                           [ Reject                                   Approve ]
 ```
 
-On phones the queue becomes a ruled list, the invoice page switches between "Details" and
-"Document", and Approve and Reject stay at the bottom of the screen.
+On phones the band stacks above the drop area, the strips become cards, the invoice page switches
+between "Details" and "Document", and Approve and Reject stay at the bottom.
 
 ## Words
 
@@ -69,6 +73,5 @@ grids, centred body text. Icons are Lucide and always sit beside a word.
 
 ## Sources used
 
-The frontend-design and ui-ux-pro-max skills (their suggested dark dashboard palette was not used),
-shadcn/ui components and Lucide icons. The built screens were reviewed against Vercel's Web
-Interface Guidelines.
+The redesign-existing-projects, frontend-design and ui-ux-pro-max skills, reference screens from
+21st.dev (approval queue and upload patterns), shadcn/ui components and Lucide icons.

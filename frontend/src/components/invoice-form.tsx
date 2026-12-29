@@ -130,7 +130,7 @@ export function InvoiceForm({ invoice }: { invoice: InvoiceDetail }) {
 
   function group(title: string, fields: Field[]) {
     return (
-      <fieldset className="border bg-card p-4">
+      <fieldset className="rounded-xl border bg-card p-4">
         <legend className="sr-only">{title}</legend>
         <h2 aria-hidden className="mb-3 text-lg font-semibold">{title}</h2>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -152,7 +152,7 @@ export function InvoiceForm({ invoice }: { invoice: InvoiceDetail }) {
   return (
     <form onSubmit={approve} onChange={() => setChanged(true)} noValidate className="space-y-4">
       {open ? (
-        <div className="border border-check/40 bg-check-bg px-4 py-3">
+        <div className="rounded-xl border border-check/40 bg-check-bg px-4 py-3">
           <h2 className="flex items-center gap-2 font-semibold text-check">
             <TriangleAlert aria-hidden className="size-4" />
             {issues.length ? "Fix or confirm these" : invoice.issues ? "All checks pass" : "Not checked yet"}
@@ -185,7 +185,7 @@ export function InvoiceForm({ invoice }: { invoice: InvoiceDetail }) {
       {group("Invoice", BILL_FIELDS)}
 
       {/* Set out as in a ledger: figures on the right and a double rule under the total. */}
-      <fieldset className="border bg-card p-4">
+      <fieldset className="rounded-xl border bg-card p-4">
         <legend className="sr-only">Amounts</legend>
         <h2 aria-hidden className="mb-2 text-lg font-semibold">Amounts (₹)</h2>
         {AMOUNT_FIELDS.map((field) => {
@@ -208,7 +208,7 @@ export function InvoiceForm({ invoice }: { invoice: InvoiceDetail }) {
         })}
       </fieldset>
 
-      <fieldset className="border bg-card p-4">
+      <fieldset className="rounded-xl border bg-card p-4">
         <legend className="sr-only">Line items</legend>
         <h2 aria-hidden className="text-lg font-semibold">Line items</h2>
         {form.lines.length ? null : <p className="mt-2 text-muted-foreground">No line was read.</p>}
@@ -254,7 +254,7 @@ export function InvoiceForm({ invoice }: { invoice: InvoiceDetail }) {
       </fieldset>
 
       {open && issues.length ? (
-        <div className="space-y-1 border bg-card p-4">
+        <div className="space-y-1 rounded-xl border bg-card p-4">
           <Label htmlFor="override">Override reason (only if a check still fails)</Label>
           <Input
             id="override"
@@ -269,7 +269,7 @@ export function InvoiceForm({ invoice }: { invoice: InvoiceDetail }) {
       ) : null}
 
       {open ? (
-        <div className="sticky bottom-0 -mx-4 border-t bg-card px-4 py-3 shadow-[0_-2px_8px_rgb(0_0_0/0.06)] lg:mx-0 lg:border lg:shadow-none">
+        <div className="sticky bottom-0 -mx-4 border-t bg-card px-4 py-3 shadow-[0_-2px_8px_rgb(0_0_0/0.06)] lg:mx-0 lg:rounded-xl lg:border lg:shadow-none">
           {problem ? (
             <p role="alert" className="mb-2 flex items-start gap-2 text-destructive">
               <X aria-hidden className="mt-1 size-4 shrink-0" />

@@ -5,6 +5,7 @@ Needs the built app (`npm run build` in frontend/). No model key and no Postgres
 
 import json
 import os
+import re
 import shutil
 import socket
 import subprocess
@@ -72,9 +73,10 @@ def start_web(backend):
         pytest.skip("SKIPPED: the web app is not built (npm run build in frontend/).")
     static = SERVER.parent / ".next" / "static"
     shutil.copytree(FRONTEND / ".next" / "static", static, dirs_exist_ok=True)
+    shutil.copytree(FRONTEND / "public", SERVER.parent / "public", dirs_exist_ok=True)
     running = []
 
-    def start(password: str = "") -> str:
+    def start(password: str = "", **settings: str) -> str:
         port = free_port()
         env = {
             "PATH": os.environ["PATH"],
@@ -83,6 +85,7 @@ def start_web(backend):
             "REVIEW_PASSWORD": password,
             "HOSTNAME": "127.0.0.1",
             "PORT": str(port),
+            **settings,
         }
         process = subprocess.Popen(["node", str(SERVER)], env=env, cwd=SERVER.parent)  # noqa: S603, S607
         running.append(process)
@@ -226,3 +229,21 @@ def test_phone_layout_has_no_sideways_scroll(backend, start_web, page):
         page.goto(url + path)
         expect(page.get_by_role("heading", level=1)).to_be_visible()
         assert no_sideways_scroll(page), path
+
+
+def test_an_example_invoice_can_be_tried_on_the_demo(backend, start_web, page):
+    url = start_web(PUBLIC_DEMO="true")
+    label = make_label(5)
+    reads(backend, label, total="1.00")
+    page.goto(url)
+    page.get_by_role("button", name="Try an example invoice").click()
+    expect(page.get_by_alt_text("Page 1 of the invoice")).to_be_visible()
+    filename = page.get_by_text(re.compile(r"^synthetic_example_[1-5]\.(pdf|jpg)$"))
+    expect(filename).to_be_visible()
+
+
+def test_examples_are_only_offered_on_the_demo(backend, start_web, page):
+    url = start_web()
+    page.goto(url)
+    expect(page.get_by_role("button", name="Choose file")).to_be_visible()
+    expect(page.get_by_role("button", name="Try an example invoice")).to_have_count(0)

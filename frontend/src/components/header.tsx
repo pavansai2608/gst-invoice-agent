@@ -8,14 +8,14 @@ import { AddInvoice } from "@/components/add-invoice";
 import { sendJson } from "@/lib/client";
 import { cn } from "cn";
 
-type Props = { waiting: number; canSignOut: boolean; maxUploadMb: number };
+type Props = { waiting: number; canSignOut: boolean };
 
-export function Header({ waiting, canSignOut, maxUploadMb }: Props) {
+export function Header({ waiting, canSignOut }: Props) {
   const path = usePathname();
-  const link = (href: string) =>
+  const link = (current: boolean) =>
     cn(
-      "flex h-12 items-center gap-2 border-b-2 border-transparent px-1 text-muted-foreground hover:text-foreground",
-      path === href && "border-primary font-medium text-foreground",
+      "flex h-12 items-center gap-2 border-b-[3px] border-transparent text-bar-foreground outline-band hover:text-white focus-visible:outline-2 md:h-16",
+      current && "border-band font-medium text-white",
     );
 
   async function signOut() {
@@ -25,27 +25,33 @@ export function Header({ waiting, canSignOut, maxUploadMb }: Props) {
   }
 
   return (
-    <header className="border-b bg-card">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 px-4 md:px-6">
-        <p className="py-3 font-semibold md:py-0">GST purchase register</p>
-        <nav aria-label="Main" className="order-last flex w-full gap-5 md:order-none md:w-auto">
-          <Link href="/" className={link("/")} aria-current={path === "/" ? "page" : undefined}>
+    <header className="bg-bar text-white">
+      <div className="page flex flex-wrap items-center gap-x-8">
+        <p className="py-3 text-lg font-semibold md:py-0">GST register</p>
+        <nav aria-label="Main" className="order-last flex w-full gap-6 md:order-none md:w-auto">
+          <Link href="/" className={link(path === "/")} aria-current={path === "/" ? "page" : undefined}>
             To review
-            <span className="rounded-sm bg-secondary px-1.5 text-sm font-medium text-foreground">{waiting}</span>
+            <span className="rounded-md bg-white/15 px-1.5 text-sm font-medium text-white">{waiting}</span>
           </Link>
-          <Link href="/approved" className={link("/approved")} aria-current={path === "/approved" ? "page" : undefined}>
+          <Link href="/approved" className={link(path === "/approved")} aria-current={path === "/approved" ? "page" : undefined}>
             Approved
           </Link>
+          <Link href="/approved#tally" className={link(false)}>
+            Tally export
+          </Link>
           {canSignOut ? (
-            <button type="button" onClick={signOut} className={cn(link(""), "ml-auto cursor-pointer md:ml-0")}>
+            <button type="button" onClick={signOut} className={cn(link(false), "ml-auto cursor-pointer md:ml-0")}>
               <LogOut aria-hidden className="size-4" />
               Sign out
             </button>
           ) : null}
         </nav>
-        <div className="ml-auto py-2">
-          <AddInvoice maxUploadMb={maxUploadMb} />
-        </div>
+        {/* The first page has its own drop area. */}
+        {path === "/" ? null : (
+          <div className="ml-auto py-2">
+            <AddInvoice />
+          </div>
+        )}
       </div>
     </header>
   );

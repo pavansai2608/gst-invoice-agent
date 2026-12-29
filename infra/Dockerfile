@@ -23,6 +23,7 @@ COPY backend ./backend
 COPY --from=web /usr/local/bin/node /usr/local/bin/node
 COPY --from=web /web/.next/standalone ./web
 COPY --from=web /web/.next/static ./web/.next/static
+COPY --from=web /web/public ./web/public
 COPY infra/render_start.py ./infra/render_start.py
 RUN useradd --create-home --uid 10001 app
 USER app

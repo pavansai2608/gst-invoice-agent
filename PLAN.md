@@ -283,3 +283,13 @@ Keys go only in `.env` or the n8n credentials screen, never in chat.
 - Groq structured outputs: https://console.groq.com/docs/structured-outputs
 - MCP Python SDK v2: https://py.sdk.modelcontextprotocol.io/migration/
 - n8n Google credentials: https://docs.n8n.io/integrations/builtin/credentials/google
+
+### Phase 12: New look and example invoices
+Added on 29 December 2026 at the owner's request.
+
+- The "front desk" layout in docs/DESIGN.md, chosen from three drawn directions.
+- On the public demo, "Try an example invoice" uploads one of five made-up invoices at random.
+
+**Done when**
+- [x] Browser tests cover the example button, and that it is not offered outside the demo.
+- [x] Screens checked on desktop and phone sizes.

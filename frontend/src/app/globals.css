@@ -10,6 +10,9 @@
   --color-foreground: var(--foreground);
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-sans);
+  --color-band: var(--band);
+  --color-bar: var(--bar);
+  --color-bar-foreground: var(--bar-foreground);
   --color-check: var(--check);
   --color-check-bg: var(--check-bg);
   --color-ok: var(--ok);
@@ -42,30 +45,33 @@
 
 /* One light theme. The values and their uses are in docs/DESIGN.md. */
 :root {
-  --background: #f5f6f4;
-  --foreground: #1b1f24;
+  --background: #fbfbf9;
+  --foreground: #1a1b1e;
   --card: #ffffff;
-  --card-foreground: #1b1f24;
+  --card-foreground: #1a1b1e;
   --popover: #ffffff;
-  --popover-foreground: #1b1f24;
-  --primary: #1d4e89;
+  --popover-foreground: #1a1b1e;
+  --primary: #1c1f26;
   --primary-foreground: #ffffff;
-  --secondary: #eceeea;
-  --secondary-foreground: #1b1f24;
-  --muted: #f0f2ef;
-  --muted-foreground: #565e68;
-  --accent: #eaf0f8;
-  --accent-foreground: #1b1f24;
+  --secondary: #f0efea;
+  --secondary-foreground: #1a1b1e;
+  --muted: #f4f3ee;
+  --muted-foreground: #57574f;
+  --accent: #fff7da;
+  --accent-foreground: #1a1b1e;
   --destructive: #b3261e;
-  --border: #d9deda;
-  --input: #848e87;
-  --ring: #1d4e89;
-  --check: #8a5300;
-  --check-bg: #fff3d6;
-  --ok: #1b6b43;
-  --ok-bg: #e6f3eb;
-  --problem-bg: #fdecea;
-  --radius: 0.375rem;
+  --border: #e4e2da;
+  --input: #85847a;
+  --ring: #1c1f26;
+  --band: #ffd451;
+  --bar: #1c1f26;
+  --bar-foreground: #b9bfcc;
+  --check: #7a4b00;
+  --check-bg: #fff0cc;
+  --ok: #14603d;
+  --ok-bg: #def2e6;
+  --problem-bg: #fde5e2;
+  --radius: 0.625rem;
   color-scheme: light;
 }
 
@@ -89,6 +95,13 @@
   button,
   input {
     touch-action: manipulation;
+  }
+}
+
+@layer components {
+  /* The width every screen's content keeps. */
+  .page {
+    @apply mx-auto w-full max-w-6xl px-4 md:px-6;
   }
 }
 

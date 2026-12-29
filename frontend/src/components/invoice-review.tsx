@@ -22,9 +22,9 @@ export function InvoiceReview({ invoice, pages }: { invoice: InvoiceDetail; page
   const last = invoice.history.at(-1);
 
   return (
-    <div className="space-y-4">
+    <div className="page space-y-4 pt-4">
       <div>
-        <Link href={back[0]} className="inline-flex h-8 items-center gap-1 text-primary">
+        <Link href={back[0]} className="inline-flex h-8 items-center gap-1 text-muted-foreground hover:text-foreground">
           <ChevronLeft aria-hidden className="size-4" />
           {back[1]}
         </Link>
@@ -57,14 +57,14 @@ export function InvoiceReview({ invoice, pages }: { invoice: InvoiceDetail; page
         </div>
         <div className={cn("min-w-0 space-y-4 lg:block", view !== "details" && "hidden")}>
           {invoice.status === "failed" ? (
-            <div className="space-y-3 border border-destructive/40 bg-problem-bg p-4">
+            <div className="space-y-3 rounded-xl border border-destructive/40 bg-problem-bg p-4">
               <p>{invoice.error}</p>
               <ReadAgain id={invoice.id} />
             </div>
           ) : (
             <>
               {last ? (
-                <p className="border bg-card px-4 py-3">
+                <p className="rounded-xl border bg-card px-4 py-3">
                   {last.action === "rejected" ? "Rejected" : "Approved"} by a person on {formatDay(last.created_at)}.
                   {last.reason ? ` Reason: ${last.reason}` : ""}
                 </p>

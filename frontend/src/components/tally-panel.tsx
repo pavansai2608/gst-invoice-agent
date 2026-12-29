@@ -17,7 +17,7 @@ const STEPS = [
 
 export function TallyPanel({ from, to, summary }: Props) {
   return (
-    <section aria-labelledby="tally" className="border bg-card">
+    <section aria-labelledby="tally" className="overflow-hidden rounded-xl border bg-card">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b px-4 py-4">
         <div>
           <h2 id="tally" className="text-lg font-semibold">Download for Tally</h2>

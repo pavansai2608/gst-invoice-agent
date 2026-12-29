@@ -11,8 +11,9 @@ export default async function SignIn() {
   if (await isSignedIn()) redirect("/");
   return (
     <main className="mx-auto w-full max-w-sm px-4 py-16">
-      <div className="border-b-4 border-double border-foreground pb-3">
-        <h1 className="text-2xl font-semibold">GST purchase register</h1>
+      <div className="rounded-xl bg-band px-4 py-5">
+        <h1 className="text-2xl font-semibold">GST register</h1>
+        <p className="mt-1">Sign in to check supplier bills.</p>
       </div>
       {config().password ? (
         <SignInForm />
