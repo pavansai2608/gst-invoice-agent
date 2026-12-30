@@ -74,8 +74,8 @@ processor and 512 MB. This ran on a Mac, not on Render, whose processors may be 
 | Highest memory use seen | 218 MiB |
 | Health checks failed while reading | 0 of 10 |
 
-Both files were read by Gemini. If the Gemini limit is used up, the Groq fallback reads them, and Groq
-reads always go to review.
+Both files were read by the main Gemini model. If it is busy or its limit is used up, the second Gemini
+model reads the file. If that fails too, Groq reads the text, and Groq reads always go to review.
 
 ## Stop it
 
