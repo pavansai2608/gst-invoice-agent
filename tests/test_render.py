@@ -12,6 +12,14 @@ ENV = {
 }
 
 
+def test_ssl_rules_in_the_address_reach_the_database_driver():
+    url = "postgresql://demo:secret@ep-x.neon.tech/invoices?sslmode=require&channel_binding=require"
+    settings = postgres_settings(url)
+    assert settings["PGSSLMODE"] == "require"
+    assert settings["PGCHANNELBINDING"] == "require"
+    assert settings["POSTGRES_DB"] == "invoices"
+
+
 def test_database_address_is_split_into_settings():
     assert postgres_settings("postgresql://demo:p%40ss@db-host:6000/invoices") == {
         "POSTGRES_HOST": "db-host",
@@ -50,10 +58,11 @@ def test_it_refuses_to_start_without_a_real_password(password):
 
 def test_the_render_file_holds_no_secrets():
     text = (Path(__file__).resolve().parents[1] / "render.yaml").read_text()
-    for name in ("GEMINI_API_KEY", "GROQ_API_KEY"):
+    for name in ("DATABASE_URL", "GEMINI_API_KEY", "GROQ_API_KEY"):
         assert f"- key: {name}\n        sync: false" in text
     assert '- key: PUBLIC_DEMO\n        value: "true"' in text
-    assert "ipAllowList: []" in text
+    assert "postgresql://" not in text
+    assert "\ndatabases:" not in text
 
 
 def test_a_public_demo_needs_no_password():

@@ -96,3 +96,7 @@
 - **Example invoices are offered on the demo only.** A visitor has no bill at hand, so the public
   demo has five made-up ones. A real installation does not show the button, so none of them can get
   into its books.
+- **The demo's database is at Neon** (29 December 2026). Render deletes a free database after about
+  six weeks; Neon's free plan does not expire. The address is entered in Render by hand and never
+  committed. SSL rules written in the address are passed on to the database driver, because this
+  connection crosses the internet.

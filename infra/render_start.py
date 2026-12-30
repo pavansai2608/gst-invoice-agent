@@ -12,19 +12,24 @@ import sys
 import time
 import urllib.error
 import urllib.request
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 BACKEND = "http://127.0.0.1:8000"
 MIN_PASSWORD_LENGTH = 16
 START_SECONDS = 600
+# Connection rules an address may carry, and the variable the Postgres driver reads each one from.
+ADDRESS_OPTIONS = {"sslmode": "PGSSLMODE", "channel_binding": "PGCHANNELBINDING"}
 
 
 def postgres_settings(url: str) -> dict[str, str]:
-    """Render gives one connection address; the backend takes the parts."""
+    """The host gives one connection address; the backend takes the parts."""
     parts = urlsplit(url)
     if not (parts.hostname and parts.username and parts.password and parts.path.strip("/")):
         raise SystemExit("DATABASE_URL is not a complete Postgres address.")
-    return {
+    query = parse_qs(parts.query)
+    # A database reached over the internet (Neon) asks for SSL in its address. Keep that.
+    options = {name: query[key][-1] for key, name in ADDRESS_OPTIONS.items() if key in query}
+    return options | {
         "POSTGRES_HOST": parts.hostname,
         "POSTGRES_PORT": str(parts.port or 5432),
         "POSTGRES_USER": unquote(parts.username),
