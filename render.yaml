@@ -1,11 +1,4 @@
 # Free demo on Render: synthetic invoices only, no email or Google Sheets. See docs/RENDER.md.
-databases:
-  - name: gst-invoice-demo-db
-    plan: free # deleted by Render some time after 30 days
-    region: singapore
-    postgresMajorVersion: "17"
-    ipAllowList: [] # not reachable from the internet
-
 services:
   - type: web
     name: gst-invoice-demo
@@ -19,9 +12,9 @@ services:
     autoDeployTrigger: checksPass
     envVars:
       - key: DATABASE_URL
-        fromDatabase:
-          name: gst-invoice-demo-db
-          property: connectionString
+        sync: false # a Postgres connection address, for example from Neon (see docs/RENDER.md)
+      - key: DB_CONNECT_TIMEOUT_SECONDS
+        value: "15" # a sleeping Neon database needs a moment to wake
       - key: PUBLIC_DEMO
         value: "true" # no password: anyone with the link can use the demo
       - key: GEMINI_API_KEY

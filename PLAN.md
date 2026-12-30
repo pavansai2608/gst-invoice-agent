@@ -293,3 +293,13 @@ Added on 29 December 2026 at the owner's request.
 **Done when**
 - [x] Browser tests cover the example button, and that it is not offered outside the demo.
 - [x] Screens checked on desktop and phone sizes.
+
+### Phase 13: A database that does not expire
+Added on 29 December 2026 at the owner's request.
+
+- `render.yaml` takes `DATABASE_URL` from the owner instead of creating a Render database.
+- The demo's start script keeps the address's SSL rules.
+
+**Done when**
+- [x] A test covers the SSL rules, and the image connects to a Postgres that requires SSL.
+- [ ] The owner has entered the Neon address and the live demo works with it.
