@@ -31,7 +31,7 @@ flowchart LR
 
 Needs [uv](https://docs.astral.sh/uv/) and Docker. Running the tests also needs Tesseract
 (`brew install tesseract`). Reading invoices needs a Gemini API key from
-[Google AI Studio](https://aistudio.google.com/apikey); a Groq key is an optional fallback.
+[Google AI Studio](https://aistudio.google.com/apikey); a Groq key is an optional last fallback.
 
 ```bash
 cp .env.example .env
@@ -49,7 +49,8 @@ Fill in these in `.env`. Everything else already has a working default or may st
 | `PUBLIC_DEMO` | optional; `true` opens the app to anyone with no password and adds "Try an example invoice". Demo data only |
 | `API_KEY` | at least 16 characters: `openssl rand -hex 32` |
 | `COMPANY_GSTIN` | your GSTIN; for the synthetic samples use `36AAACS1234K1ZI` |
-| `GEMINI_API_KEY` | your key; without it uploads are stored but not read |
+| `GEMINI_API_KEY` | your key, used for both Gemini models; without any model key uploads are stored but not read |
+| `GROQ_API_KEY` | optional; used when both Gemini models are busy |
 | `N8N_PORT` | a free port for n8n, for example `5678`; not `5679`, which n8n uses itself |
 | `N8N_ENCRYPTION_KEY` | `openssl rand -hex 24`; keep it, it protects saved Google credentials |
 
@@ -95,13 +96,17 @@ Open `http://127.0.0.1:<REVIEW_PORT>`. It is written in Next.js (TypeScript) wit
 `frontend/`; the design choices are in [docs/DESIGN.md](docs/DESIGN.md).
 
 - **To review** lists the flagged invoices and what to check. Files that no model could read are
-  listed first, with a "Read again" button. "Add invoice" uploads a file.
+  listed first, with a "Read again" button. Drop a file on the yellow band to add an invoice. On the
+  public demo, "Try an example invoice" uploads one of five made-up ones.
 - **An invoice** shows the original beside its values, with doubtful ones marked. Approving re-runs
   every check; if one still fails, an override reason is required. Rejecting needs a reason. Old and
   new values are kept and returned by `GET /invoices/{id}`.
-- **Approved** lists approved invoices and downloads the two Tally files for a date range.
+- **Approved** lists approved invoices. Its **Tally export** panel downloads the two Tally files for a
+  date range.
 
 The browser talks only to the web app's own server, which holds the API key.
+
+![The first page on a desktop screen, with synthetic data](docs/screenshots/first_page_synthetic.png)
 
 ![The invoice page on a desktop screen, with synthetic data](docs/screenshots/invoice_synthetic.png)
 
@@ -167,7 +172,17 @@ the review and auto-approval columns are not those of the current rules.
 
 The pass marks (at least 90% of fields, no wrong auto-approval on the 120 invoices) are met with the
 original file, which is what the app sends to Gemini, and **not met** with text only. Synthetic invoices are far cleaner
-than real ones, so do not read 100% as real-world accuracy. All runs: `evals/baseline.md`.
+than real ones, so do not read 100% as real-world accuracy. All runs in these two tables:
+`evals/baseline.md`.
+
+The backup model, `gemini-3.1-flash-lite`, was run on the same 120 **synthetic** invoices with the
+original file on 30 December 2026, under the current rules: 100.0% of fields right, 93 approved
+automatically, none of them wrong. It was often busy, so that run used longer retries
+(`LLM_MAX_RETRIES`).
+
+```bash
+GEMINI_MODEL=gemini-3.1-flash-lite uv run python evals/run.py --set evals/test_v1 --no-record
+```
 
 ```bash
 uv run python evals/baseline.py --set evals/test_v1 --provider gemini --input file --rpm 12
