@@ -302,4 +302,4 @@ Added on 29 December 2026 at the owner's request.
 
 **Done when**
 - [x] A test covers the SSL rules, and the image connects to a Postgres that requires SSL.
-- [ ] The owner has entered the Neon address and the live demo works with it.
+- [x] The owner has entered the Neon address and the live demo works with it.
