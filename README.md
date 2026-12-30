@@ -86,6 +86,9 @@ quantity x unit price, so discounted lines go to review. An invoice is `approved
 failed check and enough confidence in every field; otherwise it is `needs_review` with reasons.
 A read by a model that sees only the text (the Groq backup) always goes to review.
 
+Models are tried in this order: `GEMINI_MODEL`, then `GEMINI_BACKUP_MODEL` when the first is busy (both
+read the original file), then Groq from the text.
+
 ## Web app
 
 Open `http://127.0.0.1:<REVIEW_PORT>`. It is written in Next.js (TypeScript) with shadcn/ui, in

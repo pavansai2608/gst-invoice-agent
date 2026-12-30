@@ -5,6 +5,15 @@
   passwords with special characters need no manual escaping.
 - **Health checks the database.** The service cannot do useful work without it, so it returns 503.
 - **Gemini first, Groq as fallback.** Gemini reads PDFs and images directly. The choice is a setting.
+- **A second Gemini model before Groq** (30 December 2026). Google often answers 503, "high demand", for
+  the main model: 10 of the 45 CI run attempts since 26 December failed on Gemini errors. The backup
+  reads the original file too, so its answers can be approved; Groq's cannot. Measured before it was
+  allowed to: 100% of fields on the 120-invoice synthetic test set, 93 auto-approved, 0 wrong
+  (`GEMINI_MODEL=gemini-3.1-flash-lite uv run python evals/run.py --set evals/test_v1 --no-record`,
+  with longer retries because it was often busy too). Groq's own image model
+  (`qwen/qwen3.8-27b`) was tried on the 12 synthetic invoices and got 71.3% of fields, so it is not used.
+- **CI waits longer for a busy model, the gate stays the same.** The eval step retries five times over
+  150 seconds. The eval set, the 95% threshold and "main model only" are unchanged.
 - **The model copies text, Python converts it.** Amounts and dates arrive as strings and are parsed in
   code, so the model never calculates.
 - **Strict output schema.** Extra fields are rejected, so text in a document cannot add values such as

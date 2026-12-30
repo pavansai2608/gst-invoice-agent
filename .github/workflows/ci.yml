@@ -96,6 +96,10 @@ jobs:
         run: echo "::warning::GEMINI_API_KEY is not available. E2E tests and the eval gate are SKIPPED."
       - run: uv run pytest -m e2e -rs
       - name: Eval gate
+        # Only waits longer for a busy model (150 seconds in all). The gate itself is unchanged.
+        env:
+          LLM_MAX_RETRIES: "5"
+          LLM_MAX_STEPS: "10"
         run: uv run python evals/run.py --no-record --skip-without-key
       - name: Service logs
         if: failure()

@@ -46,8 +46,8 @@ class GeminiProvider:
     name = "gemini"
     reads_file = True
 
-    def __init__(self, settings: Settings) -> None:
-        self.model = settings.gemini_model
+    def __init__(self, settings: Settings, model: str = "") -> None:
+        self.model = model or settings.gemini_model
         self._api_key = settings.gemini_api_key.get_secret_value()
         self._max_tokens = settings.llm_max_output_tokens
         self._http = types.HttpOptions(
@@ -135,10 +135,14 @@ class GroqProvider:
 
 
 def build_providers(settings: Settings) -> list[Provider]:
-    """The configured provider first, then the other one if it has a key."""
-    primary, fallback = GeminiProvider(settings), GroqProvider(settings)
-    fallback_key = settings.groq_api_key
+    """The configured provider first, then the other one if it has a key.
+
+    Gemini is two models: the second is asked when the first is busy.
+    """
+    gemini: list[Provider] = [GeminiProvider(settings)]
+    if settings.gemini_backup_model not in ("", settings.gemini_model):
+        gemini.append(GeminiProvider(settings, settings.gemini_backup_model))
+    text_only: list[Provider] = [GroqProvider(settings)]
     if settings.llm_provider == "groq":
-        primary, fallback = fallback, primary
-        fallback_key = settings.gemini_api_key
-    return [primary, fallback] if fallback_key.get_secret_value() else [primary]
+        return text_only + (gemini if settings.gemini_api_key.get_secret_value() else [])
+    return gemini + (text_only if settings.groq_api_key.get_secret_value() else [])

@@ -59,10 +59,17 @@ def test_non_retryable_error_goes_straight_to_fallback():
 
 
 def test_step_limit_covers_retries_and_fallback():
-    first, second = Scripted("gemini", TIMEOUT), Scripted("groq", TIMEOUT)
+    models = Scripted("gemini", TIMEOUT), Scripted("backup", TIMEOUT), Scripted("groq", TIMEOUT)
     with pytest.raises(ProviderError, match="Step limit"):
-        run(first, second)
-    assert first.calls + second.calls == get_settings().llm_max_steps == 4
+        run(*models)
+    assert [model.calls for model in models] == [3, 3, 1]
+    assert sum(model.calls for model in models) == get_settings().llm_max_steps
+
+
+def test_groq_still_gets_a_try_when_both_gemini_models_are_busy():
+    busy = ProviderError("Gemini call failed: ServerError 503")
+    outcome = run(Scripted("gemini", busy), Scripted("backup", busy), Scripted("groq", GOOD))
+    assert outcome.provider == "groq"
 
 
 def test_each_call_is_logged_with_tokens_and_cost(caplog):
