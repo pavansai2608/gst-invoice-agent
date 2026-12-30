@@ -55,12 +55,14 @@ class Settings(BaseSettings):
     llm_provider: Literal["gemini", "groq"] = "gemini"
     gemini_api_key: SecretStr = SecretStr("")
     gemini_model: str = "gemini-3.5-flash-lite"
+    # Tried when gemini_model is busy. Also reads the file. Empty turns it off.
+    gemini_backup_model: str = "gemini-3.1-flash-lite"
     groq_api_key: SecretStr = SecretStr("")
     groq_model: str = "openai/gpt-oss-20b"
     llm_timeout_seconds: int = Field(default=60, ge=1)
     llm_max_retries: int = Field(default=2, ge=0, le=5)
     llm_max_output_tokens: int = Field(default=8192, ge=256)
-    llm_max_steps: int = Field(default=4, ge=1, le=10)
+    llm_max_steps: int = Field(default=7, ge=1, le=10)
     llm_retry_delay_seconds: float = Field(default=2.0, ge=0, le=60)
     # USD per million tokens, paid tier, checked 26 December 2026. Used only for cost estimates.
     gemini_input_price: Decimal = Decimal("0.30")

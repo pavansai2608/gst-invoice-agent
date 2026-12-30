@@ -303,3 +303,13 @@ Added on 29 December 2026 at the owner's request.
 **Done when**
 - [x] A test covers the SSL rules, and the image connects to a Postgres that requires SSL.
 - [x] The owner has entered the Neon address and the live demo works with it.
+
+### Phase 14: A second Gemini model for busy times
+Added on 30 December 2026 at the owner's request.
+
+- When the main Gemini model is busy, a second one (`GEMINI_BACKUP_MODEL`) reads the file before Groq is asked.
+- The CI eval step waits longer for a busy model. The eval set and the threshold do not change.
+
+**Done when**
+- [x] Tests cover the order of the models and the step limit.
+- [x] The backup model has been measured on the 120-invoice synthetic test set with no wrong auto-approval.

@@ -168,11 +168,20 @@ def test_gemini_timeout_becomes_provider_error(monkeypatch):
         GeminiProvider(get_settings()).extract(Document(b"%PDF-", "application/pdf", "text"))
 
 
-def test_fallback_needs_its_own_key(monkeypatch):
-    assert [p.name for p in build_providers(get_settings())] == ["gemini"]
-    monkeypatch.setenv("GROQ_API_KEY", "fake-key")
-    get_settings.cache_clear()
-    assert [p.name for p in build_providers(get_settings())] == ["gemini", "groq"]
+def test_models_are_tried_in_order_and_groq_needs_its_own_key(monkeypatch):
+    def models(**env):
+        for name, value in env.items():
+            monkeypatch.setenv(name, value)
+        get_settings.cache_clear()
+        return [p.model for p in build_providers(get_settings())]
+
+    main, backup, groq = "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "openai/gpt-oss-20b"
+    assert models() == [main, backup]
+    assert models(GROQ_API_KEY="fake-key") == [main, backup, groq]
+    assert models(GEMINI_BACKUP_MODEL="") == [main, groq]
+    assert models(GEMINI_BACKUP_MODEL=main) == [main, groq]
+    assert models(LLM_PROVIDER="groq") == [groq]
+    assert models(GEMINI_API_KEY="fake-key", GEMINI_BACKUP_MODEL=backup) == [groq, main, backup]
 
 
 def test_schema_is_strict_and_values_are_parsed_in_python():

@@ -10,6 +10,9 @@
   recognised by those words in the document text, so one that OCR misreads can be missed, and an
   invoice that merely mentions a credit note is also sent to review.
 - Extraction has only been tried on synthetic invoices, which are cleaner than real ones.
+- Both Gemini models can be busy at once. Then Groq reads the text and the invoice goes to review.
+- Google may shut down the backup model, `gemini-3.1-flash-lite`, from 7 May 2027. CI only measures the
+  main model.
 - Groq receives OCR text only, so scans are only as good as the OCR.
 - Text-only extraction can auto-approve a wrong invoice. On the 120-invoice synthetic test set, a
   model given only the text (Gemini) got 2 of 91 auto-approved invoices wrong; given the original
